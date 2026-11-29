@@ -1,7 +1,13 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-11-25
+Last updated: 2026-11-29
+
+## 🟠 DO MON 30 NOV MORNING — not before (Nikhil, 29 Nov 2026)
+- [ ] **Search box on /admin** — ✅ already live (23 Nov): name, phone, email, UTR, CricHeroes link, team; vetters can't search email/UTR.
+- [ ] **Age bar chart on /admin (playful-site)**: count of SLL-2 registrants **Under 35 · 35–39 · 40+** (age on Sun 7 Mar 2027, Rule 3.1), each bar split **paid vs not paid** (awaiting payment / stopped at payment), with a **target line per bracket** for a successful auction.
+  - Targets from SLL-2 Rules §4 (14 teams × squad of 18 = **252** players sold): Under 35 = all A+, max 2 per squad → **28**; 35–39 = max 4 in the XII + cover → ~6 per squad → **84**; 40+ = the rest → **140** (includes the up-to-2 Legends per squad). Add a ~15% surplus so the auction has unsold depth (≈ 32 · 97 · 161, **≈ 290 total**). **Confirm these numbers with Nikhil before shipping.**
+  - Keep it out of the vetter view if it shows payment split (vetters see no payments).
 
 ## 🔴 TOP PRIORITY — owners' page (Nikhil, 25 Nov 2026) · owner logins go out EOD 25 Nov
 - [ ] **AI feature + suggestions chat bot for owners** — link it (ANTHROPIC_API_KEY on Vercel, AIChat on every owners' tab) **by Wed 16 Dec 2026, 3 days before the 19 Dec auction**. Cloud reminder set for 16 Dec 10:00 IST (claude.ai/code/routines/trig_01AxpbTAbmC7qYA7ahEnKoSp).

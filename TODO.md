@@ -1,7 +1,29 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-11-29
+Last updated: 2026-11-29 (owner comms plan added)
+
+## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
+**Mails to owners**
+- [ ] Mail 1 — Welcome
+- [ ] Mail 2 — Video shoot
+- [ ] Mail 3 — Submission of team name
+- [ ] Mail 4 — Submission of owner name with a brief profile
+- [ ] Mail 5 — Submission of retention player list
+- [ ] Mail 6 — Jersey selection and freezing
+- [ ] Mail 7 — Women engagement update to owners
+
+**Session topics**
+- [ ] Topic 0 — Registration closes **6 Dec**, no extension (⚠ the site, rules, TODO and the ₹5,000 video still say 7 Dec — align)
+- [ ] Topic 1 — Revisit the SLL-2 rules
+- [ ] Topic 2 — Auction portal
+- [ ] Topic 3 — Analytics tool
+- [ ] Topic 4 — Owner combination: 3 owners + 2 retained (3 A + 2 B)
+- [ ] Topic 5 — ₹20 lakh winning prize split Owner 60 : Player 40 (= ₹12L owners, ₹8L players — matches the ₹8L on the register page)
+
+**Sessions**
+- [ ] Session 0 — **Wed 2 Dec, 9 pm**: owner kick-off meeting, minimum 1 owner per team
+- [ ] Session 1 — MWF sessions: **Fri 4, Mon 7, Wed 9, Fri 11 Dec**
 
 ## 🟠 DO MON 30 NOV MORNING — not before (Nikhil, 29 Nov 2026)
 - [x] **Search box on /admin** — already live (23 Nov): name, phone, email, UTR, CricHeroes link, team; vetters can't search email/UTR.

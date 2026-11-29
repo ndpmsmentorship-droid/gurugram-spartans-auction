@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
+import AgeChart, { emptyAgeCounts } from "@/components/AgeChart";
 
 // Season 2 registrations as they come in, with the league's call on each:
 // new, one check done, in the pool, or rejected. Refreshes every 30 s.
@@ -159,6 +160,17 @@ export default function LivePool() {
       if (p.recommend) c.recommend += 1;
     }
     return c;
+  }, [pool]);
+  // Age chart (Nikhil, 29 Nov 2026): registrations only (not form starts), rejected left out — same count as /admin.
+  const ages = useMemo(() => {
+    const c = emptyAgeCounts();
+    let unknown = 0;
+    for (const p of pool ?? []) {
+      if (p.status === "rejected" || p.id.startsWith("start:")) continue;
+      if (!p.ageBand) { unknown++; continue; }
+      c[p.ageBand][p.status === "unpaid" ? "unpaid" : "paid"]++;
+    }
+    return { c, unknown };
   }, [pool]);
   // Payment pending goes to the very bottom (Nikhil, 27 Nov 2026), then players who haven't given their
   // role (25 Nov 2026); order otherwise unchanged (newest first).
@@ -321,6 +333,7 @@ export default function LivePool() {
         The league vets every registration. Contact details stay with the league office.
         {team ? " Recommend a player who needs one; the league makes the final call." : ""}
       </p>
+      {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />
     </section>
   );

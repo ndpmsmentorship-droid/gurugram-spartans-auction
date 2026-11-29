@@ -6,7 +6,7 @@ Last updated: 2026-11-29
 ## 🟠 DO MON 30 NOV MORNING — not before (Nikhil, 29 Nov 2026)
 - [x] **Search box on /admin** — already live (23 Nov): name, phone, email, UTR, CricHeroes link, team; vetters can't search email/UTR.
 - [ ] **Age bar chart on /admin (playful-site)**: count of SLL-2 registrants **Under 35 · 35–39 · 40+** (age on Sun 7 Mar 2027, Rule 3.1), each bar split **paid vs not paid** (awaiting payment / stopped at payment), with a **target line per bracket** for a successful auction.
-  - Targets from SLL-2 Rules §4 (14 teams × squad of 18 = **252** players sold): Under 35 = all A+, max 2 per squad → **28**; 35–39 = max 4 in the XII + cover → ~6 per squad → **84**; 40+ = the rest → **140** (includes the up-to-2 Legends per squad). Add a ~15% surplus so the auction has unsold depth (≈ 32 · 97 · 161, **≈ 290 total**). **Confirm these numbers with Nikhil before shipping.**
+  - Targets — **10 teams** (Nikhil, 29 Nov: "consider 10 team ... 2 are of diplomats"), SLL-2 Rules §4 squad of 18 → **180** players: Under 35 (all A+, max 2 per squad) → **20**; 35–39 (max 4 in XII, ~6 per squad with cover) → **60**; 40+ the rest, incl. ≤2 Legends per squad → **100**. With ~15% surplus for unsold depth: ≈ **23 · 69 · 115, ≈ 207 total**. Ask Nikhil: do the 2 Diplomats teams buy from the pool like the other 8? If not, the pool target is 8 × 18 = 144 (16 · 48 · 80; +15% ≈ 18 · 55 · 92).
   - Keep it out of the vetter view if it shows payment split (vetters see no payments).
 
 ## 🔴 TOP PRIORITY — owners' page (Nikhil, 25 Nov 2026) · owner logins go out EOD 25 Nov

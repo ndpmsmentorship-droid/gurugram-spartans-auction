@@ -5,7 +5,7 @@ Last updated: 2026-11-29 (owner comms plan added)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**
-- [ ] Mail 1 — Welcome
+- [ ] Mail 1 — Welcome · drafted per team 30 Nov (~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1 - Welcome (one per team).md); waiting for Session 0 link + 5 missing emails
 - [ ] Mail 2 — Video shoot
 - [ ] Mail 3 — Submission of team name
 - [ ] Mail 4 — Submission of owner name with a brief profile
@@ -14,16 +14,16 @@ Last updated: 2026-11-29 (owner comms plan added)
 - [ ] Mail 7 — Women engagement update to owners
 
 **Session topics**
-- [ ] Topic 0 — Registration closes **6 Dec**, no extension (⚠ the site, rules, TODO and the ₹5,000 video still say 7 Dec — align)
+- [x] Topic 0 — Registration closes **Mon 7 Dec**, no extension (Nikhil 30 Nov: 7 Dec, matches site/rules/video)
 - [ ] Topic 1 — Revisit the SLL-2 rules
 - [ ] Topic 2 — Auction portal
 - [ ] Topic 3 — Analytics tool
-- [ ] Topic 4 — Owner combination: 3 owners + 2 retained (3 A + 2 B)
+- [ ] Topic 4 — Owner combination: up to 5 own players (owners + retained) start the auction, 3 A + 2 B; only ONE of the five may be under 40; exceptions case by case, only if fair to every franchise (Nikhil 30 Nov)
 - [ ] Topic 5 — ₹20 lakh winning prize split Owner 60 : Player 40 (= ₹12L owners, ₹8L players — matches the ₹8L on the register page)
 
 **Sessions**
 - [ ] Session 0 — **Wed 2 Dec, 9 pm**: owner kick-off meeting, minimum 1 owner per team
-- [ ] Session 1 — MWF sessions: **Fri 4, Mon 7, Wed 9, Fri 11 Dec**
+- [ ] Session 1 — MWF sessions: **Fri 4, Mon 7, Wed 9, Fri 11 Dec** (kept out of Mail 1, Nikhil 30 Nov)
 
 ## 🟠 DO MON 30 NOV MORNING — not before (Nikhil, 29 Nov 2026)
 - [x] **Search box on /admin** — already live (23 Nov): name, phone, email, UTR, CricHeroes link, team; vetters can't search email/UTR.

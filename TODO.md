@@ -33,6 +33,9 @@ Last updated: 2026-11-29 (owner comms plan added)
   - [x] LIVE 30 Nov · **Same chart on the owners' Live pool page too, towards the bottom** (Nikhil, 29 Nov) — src/app/war-room/LivePool.tsx, above the marker key. Owners already see paid / payment-pending in the Live pool, so the paid split is fine there; counts only, never DOBs. Build one shared component for both apps' data (registrations + player_master DOB fallback, age on 7 Mar 2027).
   - Keep it out of the vetter view if it shows payment split (vetters see no payments).
 
+## 💸 BILLING
+- [ ] **Supabase: DON'T RENEW PRO** — org 'Nikhil Dhingra' upgraded to Pro on 30 Nov 2026 for one month only (free-plan egress hit 11.98 GB / 5.5 GB; cause = Live pool re-downloading photos every 30 s, fixed 30 Nov). Downgrade to Free after the 19 Dec auction, before ~30 Dec renewal; check Usage egress < 5 GB first. Cloud reminders 22 Dec + 28 Dec 10:00 IST.
+
 ## 🔴 TOP PRIORITY — owners' page (Nikhil, 25 Nov 2026) · owner logins go out EOD 25 Nov
 - [ ] **AI feature + suggestions chat bot for owners** — link it (ANTHROPIC_API_KEY on Vercel, AIChat on every owners' tab) **by Wed 16 Dec 2026, 3 days before the 19 Dec auction**. Cloud reminder set for 16 Dec 10:00 IST (claude.ai/code/routines/trig_01AxpbTAbmC7qYA7ahEnKoSp).
 - [x] **Plan = the owner's own squad of 18** (LIVE 25 Nov): playing XII in batting order grouped Top order · Middle order · Lower-order hitters · Bowlers, **+ 6 bench (squad of 18 is mandatory)**. Old strategy cards / batting order / bowling attack / to-buy removed.

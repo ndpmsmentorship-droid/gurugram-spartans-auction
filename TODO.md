@@ -5,7 +5,7 @@ Last updated: 2026-11-29 (owner comms plan added)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**
-- [ ] Mail 1 — Welcome · drafted per team 30 Nov (~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1 - Welcome (one per team).md); Session 0 Meet link added to the mails; waiting for 5 missing emails
+- [ ] Mail 1 — Welcome · drafted per team 30 Nov (~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1 - Welcome (one per team).md); Session 0 Meet link added to the mails; all emails in (Anubhav, Prateek omitted; Sandeep, Mandeep, Bhupinder no email — skipped); ready to send
 - [ ] Mail 2 — Video shoot
 - [ ] Mail 3 — Submission of team name
 - [ ] Mail 4 — Submission of owner name with a brief profile

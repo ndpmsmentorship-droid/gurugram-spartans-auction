@@ -5,7 +5,7 @@ Last updated: 2026-11-29 (owner comms plan added)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**
-- [ ] Mail 1 — Welcome · drafted per team 30 Nov (~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1 - Welcome (one per team).md); waiting for Session 0 link + 5 missing emails
+- [ ] Mail 1 — Welcome · drafted per team 30 Nov (~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1 - Welcome (one per team).md); Session 0 Meet link added to the mails; waiting for 5 missing emails
 - [ ] Mail 2 — Video shoot
 - [ ] Mail 3 — Submission of team name
 - [ ] Mail 4 — Submission of owner name with a brief profile
@@ -22,7 +22,7 @@ Last updated: 2026-11-29 (owner comms plan added)
 - [ ] Topic 5 — ₹20 lakh winning prize split Owner 60 : Player 40 (= ₹12L owners, ₹8L players — matches the ₹8L on the register page)
 
 **Sessions**
-- [ ] Session 0 — **Wed 2 Dec, 9 pm**: owner kick-off meeting, minimum 1 owner per team
+- [ ] Session 0 — **Wed 2 Dec, 9 pm**: owner kick-off meeting, minimum 1 owner per team · Google Meet link is in Mail 1
 - [ ] Session 1 — MWF sessions: **Fri 4, Mon 7, Wed 9, Fri 11 Dec** (kept out of Mail 1, Nikhil 30 Nov)
 
 ## 🟠 DO MON 30 NOV MORNING — not before (Nikhil, 29 Nov 2026)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
@@ -93,22 +93,40 @@ export function usePool() {
   const [at, setAt] = useState<string | null>(null);
   const [team, setTeam] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
+  // Supabase egress (Nikhil, 30 Nov 2026: "Supabase is sending over-usage emails"): every 30 s pull came back with
+  // freshly signed photo links, so the browser re-downloaded every visible photo each time, even in a background
+  // tab. Now a player's photo link is kept for 50 minutes (links are signed for an hour), so the browser reuses its
+  // cached image, and nothing is pulled while the tab is hidden (one pull as soon as it's visible again).
+  const photos = useRef(new Map<string, { url: string; at: number }>());
   useEffect(() => {
     let alive = true;
     const pull = async () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       const r = await fetch("/spartansscout/api/owner-pool", { cache: "no-store" }).catch(() => null);
       const j = r?.ok ? await r.json().catch(() => null) : null;
       if (alive && j?.pool) {
-        setPool(j.pool);
+        const now = Date.now();
+        const keep = photos.current;
+        const next = (j.pool as PoolEntry[]).map((p) => {
+          if (!p.photo) return p;
+          const old = keep.get(p.id);
+          if (old && now - old.at < 50 * 60 * 1000) return { ...p, photo: old.url };
+          keep.set(p.id, { url: p.photo, at: now });
+          return p;
+        });
+        setPool(next);
         setAt(j.at);
         setTeam(j.team ?? null);
       }
     };
     pull();
     const id = setInterval(pull, 30000);
+    const onShow = () => { if (document.visibilityState === "visible") pull(); };
+    document.addEventListener("visibilitychange", onShow);
     return () => {
       alive = false;
       clearInterval(id);
+      document.removeEventListener("visibilitychange", onShow);
     };
   }, [tick]);
   return { pool, at, team, setPool, refresh: () => setTick((t) => t + 1) };

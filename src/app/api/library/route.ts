@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { getCurrentProfile } from "@/lib/auth";
 import { ownTeam } from "@/lib/auction/owner-team";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 // "Ball Library" on the owners' portal (Nikhil, 27 Nov 2026): a signed-in owner (or the league admin)
 // goes to the ball library on ndpms.in already signed in, with full access — no second login.
@@ -17,6 +18,7 @@ export async function GET() {
   const secret = process.env.SLL_OWNER_SSO_SECRET;
   if (!secret || (profile.role !== "owner" && profile.role !== "admin")) return Response.redirect(`${LIBRARY}/spartans?from=owners`, 303);
   const team = await ownTeam(profile);
+  await logOwnerActivity(profile, "library");
   const payload = {
     u: profile.id,
     n: (profile as { display_name?: string | null }).display_name || team?.name || "SLL owner",

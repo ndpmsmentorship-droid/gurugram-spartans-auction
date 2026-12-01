@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getCurrentProfile } from "@/lib/auth";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 // War Room AI scout: an owner asks who to go for and Claude answers from a
 // snapshot of their War Room (purse, max safe bid, category slots, squad gaps,
@@ -40,6 +41,8 @@ export async function POST(req: Request) {
   if (!turns.length || turns[0].role !== "user" || turns[turns.length - 1].role !== "user")
     return Response.json({ error: "Ask a question." }, { status: 400 });
   const snapshot = String(body?.snapshot ?? "").slice(0, MAX_SNAPSHOT);
+  // Only that a question was asked, never its text: an owner's auction thinking stays theirs.
+  await logOwnerActivity(profile, "ai_chat");
 
   // The live snapshot rides on the latest question, so the instructions above stay a stable, cacheable prefix.
   const messages: Anthropic.MessageParam[] = turns.map((m, i) =>

@@ -5,6 +5,9 @@ Last updated: 2026-11-29 (owner comms plan added)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**
+- [x] Owners' portal Live pool: **Download Excel** (every stage, no phone/email/photos) — 1 Dec
+- [x] /admin/owner-activity: owner sign-ins, minutes, tabs, Excel downloads, recommendations, XII saves, AI, library + Excel report — 1 Dec
+- [ ] Paste supabase/owner_activity.sql into the Supabase SQL Editor once (activity log stays off until then)
 - [x] Mail 1 — Welcome · SENT 30 Nov from kanishk.sheel@ (cc nikhildhingra@ndpms.in, admin@) to 10 teams; Anubhav + Prateek not sent this time; Mandeep/Bhupinder via Bharat
 - [ ] Mail 2 — Video shoot
 - [ ] Mail 3 — Submission of team name

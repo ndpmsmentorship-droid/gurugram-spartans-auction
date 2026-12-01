@@ -1,5 +1,6 @@
 import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 // An owner's wishlist playing XII (Plan tab, DreamXII.tsx), kept on the server so the same XII
 // shows on the owner's phone and laptop (Nikhil, 25 Nov 2026). One small JSON file per login and
@@ -45,5 +46,6 @@ export async function PUT(req: Request) {
     )
     .catch(() => ({ error: true }));
   if (error) return Response.json({ error: "Couldn't save your XII. Please try again." }, { status: 500 });
+  await logOwnerActivity(profile, "xii_save", `${slots.filter(Boolean).length} of ${SLOTS} picked`);
   return Response.json({ ok: true, at });
 }

@@ -10,6 +10,7 @@ import { type WRPlayer, type WRTeam } from "./WarRoom";
 import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { selectAll } from "@/lib/supabase/select-all";
 import { inRegistrationPool } from "@/lib/auction/reg-pool";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   const profile = await getCurrentProfile();
   if (!profile) redirect("/login?next=/owners");
   const { team: teamParam, tab } = await searchParams;
+  void logOwnerActivity(profile, "visit", tab ?? "plan");
 
   const seasonId = await getAuctionSeasonId();
   const sb = createAdminClient() as unknown as { from: (t: string) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any

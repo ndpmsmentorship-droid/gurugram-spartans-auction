@@ -284,7 +284,15 @@ export default function LivePool() {
           ))}
           <span className="ml-1 text-muted">at a time</span>
         </span>
-        {pool && matching.length > 0 && <span className="text-[0.78rem] text-muted">{matching.length} players</span>}
+        <span className="flex items-center gap-2">
+          {pool && matching.length > 0 && <span className="text-[0.78rem] text-muted">{matching.length} players</span>}
+          {/* Excel of the whole pool, every stage (Nikhil, 1 Dec 2026). No phone or email in it. */}
+          {pool && pool.length > 0 && (
+            <a href="/spartansscout/api/owner-pool/export" className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[0.78rem] font-medium hover:border-ink" download>
+              <span aria-hidden>⬇</span> Download Excel
+            </a>
+          )}
+        </span>
       </div>
 
       {pool === null ? (

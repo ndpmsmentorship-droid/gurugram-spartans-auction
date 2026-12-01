@@ -2,6 +2,7 @@ import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownTeam } from "@/lib/auction/owner-team";
 import { DEMO_DIVISION } from "@/lib/auction/target";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 // An owner recommends (or withdraws a recommendation for) a player whose corporate profiling asked for a
 // franchise owner's recommendation (Nikhil, 23 Nov 2026). One per team per player; the league admin sees
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   if (body?.on === false) {
     const { error } = await sb.from("owner_recommendations").delete().eq("registration_id", id).eq("team_id", team.id);
     if (error) return Response.json({ error: "Couldn't withdraw it. Please try again." }, { status: 500 });
+    await logOwnerActivity(profile, "withdraw", await regName(sb, id));
     return Response.json({ ok: true, on: false });
   }
   const { data: reg } = await sb.from("registrations").select("status").eq("id", id).maybeSingle();
@@ -32,5 +34,12 @@ export async function POST(req: Request) {
     .from("owner_recommendations")
     .upsert({ registration_id: id, team_id: team.id, team_name: team.name, profile_id: profile.id, note }, { onConflict: "registration_id,team_id" });
   if (error) return Response.json({ error: "Couldn't save the recommendation. Please try again." }, { status: 500 });
+  await logOwnerActivity(profile, "recommend", await regName(sb, id));
   return Response.json({ ok: true, on: true });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function regName(sb: any, id: string): Promise<string | null> {
+  const { data } = await sb.from("registrations").select("full_name").eq("id", id).maybeSingle();
+  return data?.full_name ?? null;
 }

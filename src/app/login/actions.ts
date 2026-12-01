@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { usernameToEmail } from "@/lib/owner-auth";
 import { usclClosed } from "@/lib/league";
+import { logOwnerActivity } from "@/lib/owner-activity";
 
 export type AuthActionState = { error: string } | null;
 
@@ -42,6 +43,10 @@ export async function signIn(
       .eq("id", user.id)
       .maybeSingle();
     if (profile?.role === "owner") dest = "/owners";
+  }
+  if (user) {
+    const { data: who } = await supabase.from("profiles").select("id, role").eq("id", user.id).maybeSingle();
+    if (who?.role === "owner") await logOwnerActivity(who, "login");
   }
 
   redirect(dest);

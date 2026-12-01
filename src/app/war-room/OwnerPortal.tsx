@@ -16,6 +16,10 @@ const TABS: { key: PortalTab; label: string }[] = [
   { key: "live", label: "War Zone" },
 ];
 
+function ping(kind: "tab" | "heartbeat", tab: PortalTab) {
+  fetch("/spartansscout/api/owner-activity", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, tab }), keepalive: true }).catch(() => {});
+}
+
 export default function OwnerPortal({
   tab: initial,
   warRoom,
@@ -34,6 +38,23 @@ export default function OwnerPortal({
     u.searchParams.set("tab", tab);
     window.history.replaceState(null, "", u);
   }, [tab]);
+
+  // Owner activity for the league admin (/admin/owner-activity, Nikhil 1 Dec 2026): each tab switch, and a
+  // heartbeat every 2 minutes while the portal is open and on screen (time spent). The first view is logged by
+  // the page itself. The server ignores anyone who isn't a franchise owner. Tiny writes, no egress to speak of.
+  const firstTab = useRef(true);
+  const tabNow = useRef(tab);
+  useEffect(() => {
+    tabNow.current = tab;
+    if (firstTab.current) { firstTab.current = false; return; }
+    ping("tab", tab);
+  }, [tab]);
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") ping("heartbeat", tabNow.current);
+    }, 2 * 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <main className="flex-1">

@@ -30,6 +30,9 @@ export default async function AdminLayout({
         <Link href="/admin/owners" className="font-medium hover:text-primary">
           Team Owners
         </Link>
+        <Link href="/admin/owner-activity" className="font-medium hover:text-primary">
+          Owner Activity
+        </Link>
         <Link href="/admin/schedule" className="font-medium hover:text-primary">
           Schedule
         </Link>

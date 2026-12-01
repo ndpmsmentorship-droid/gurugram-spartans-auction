@@ -5,6 +5,9 @@ Last updated: 2026-11-29 (owner comms plan added)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**
+- [ ] ON HOLD (Nikhil, 1 Dec): Mail 1b owner welcome — Haryana Hammers (Bharat, Mandeep, Bhupender: welcome as owners + correction "you're already registered") and Anubhav Attri (Lucknow). Draft: ~/Downloads/SDLL/Teams & Owners/SLL-2 Mail 1b - Owner welcome (Haryana + Anubhav).md. Open: OK to mail Anubhav? owners "not put up for auction" correct? one-line clarification for Vishal, Tokyo ×3, Prashant (got both pool + owner mails)?
+- [ ] ON HOLD: Player welcome mail to the ~111 approved pool players (owners excluded). Draft: ~/Downloads/SDLL/Teams & Owners/SLL-2 Mail - Player welcome (pool).md. Open: wording, Bcc admin@ only, re-send to later approvals
+- [x] Owners tagged on the portal: Prashant Yadav, Anubhav Attri (Lucknow); Bharat Sharma, Mandeep Sangwan, Bhupender Singh (Haryana) — 1 Dec
 - [x] Owners' portal Live pool: **Download Excel** (every stage, no phone/email/photos) — 1 Dec
 - [x] /admin/owner-activity: owner sign-ins, minutes, tabs, Excel downloads, recommendations, XII saves, AI, library + Excel report — 1 Dec
 - [ ] Paste supabase/owner_activity.sql into the Supabase SQL Editor once (activity log stays off until then)

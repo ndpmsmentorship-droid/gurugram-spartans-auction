@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useRef } from "react";
+import { clipsUrl } from "@/lib/scout/clips";
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
@@ -28,6 +29,26 @@ const Dot = ({ c, dashed }: { c: string; dashed?: boolean }) => (
 );
 
 // The card's status: a tinted stage pill, then the two checks as ticks.
+// Players on film in the CricVideos ball library get a lady-pink tag that opens their clips
+// (Nikhil, 2 Dec 2026). Same pool-name → library map as the War Room's library panel.
+function LibraryTag({ name }: { name: string }) {
+  const href = clipsUrl(name);
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open his clips in the CricVideos ball library"
+      className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.65rem] font-semibold transition-opacity hover:opacity-80"
+      style={{ background: "#F4C2C2", color: "#8E2D4F" }}
+    >
+      <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      Ball Library
+    </a>
+  );
+}
+
 function Stage({ p }: { p: PoolEntry }) {
   const st = STAGE[p.status];
   const prof = p.status === "pool" || p.status === "fee_pending";
@@ -195,7 +216,7 @@ export default function LivePool() {
   const noRole = (p: PoolEntry) => (p.status === "unpaid" ? 2 : 0) + (/^role not given/i.test(p.role) ? 1 : 0);
   const matching = (pool ?? [])
     .filter(
-      (p) => (tab === "all" || (tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")}`.toLowerCase().includes(q.trim().toLowerCase())),
+      (p) => (tab === "all" || (tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
     )
     .sort((a, b) => Number(noRole(a)) - Number(noRole(b)));
   // Players per page: 10, 20 or 50 (Nikhil, 25 Nov 2026). A new tab, search or page size starts at page 1.
@@ -325,6 +346,7 @@ export default function LivePool() {
               <span className="col-start-3 row-start-1 flex flex-col items-end gap-1.5 lg:col-start-4">
                 <Stage p={p} />
                 <CricHeroesLink href={p.chLink} />
+                <LibraryTag name={p.name} />
                 {p.recommend && (
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.65rem] font-semibold" style={{ background: "color-mix(in srgb, #7c3aed 10%, transparent)", color: "#7c3aed" }}>
                     <Dot c="#7c3aed" /> Needs a recommendation

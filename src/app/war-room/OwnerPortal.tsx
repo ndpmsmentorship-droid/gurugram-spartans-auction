@@ -5,14 +5,17 @@ import WarRoom from "./WarRoom";
 import OwnerPlan, { type PlanTeam, type PoolPlayer } from "./OwnerPlan";
 import LivePool from "./LivePool";
 import AIChat from "./AIChat";
+import OwnersCircle from "./OwnersCircle";
+import type { CircleTeam } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "plan" | "pool" | "live";
+export type PortalTab = "plan" | "pool" | "owners" | "live";
 const TABS: { key: PortalTab; label: string }[] = [
   { key: "plan", label: "Plan" },
   { key: "pool", label: "Live pool" },
+  { key: "owners", label: "Owners’ Circle" },
   { key: "live", label: "War Zone" },
 ];
 
@@ -24,10 +27,12 @@ export default function OwnerPortal({
   tab: initial,
   warRoom,
   plan,
+  circle,
 }: {
   tab: PortalTab;
   warRoom: Omit<React.ComponentProps<typeof WarRoom>, "onSnapshot">;
   plan: { seasonId: string; profileId: string; team: PlanTeam; players: PoolPlayer[]; leagueName?: string };
+  circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null> };
 }) {
   const [tab, setTab] = useState<PortalTab>(initial);
   const snapshot = useRef<(() => string) | null>(null);
@@ -98,6 +103,9 @@ export default function OwnerPortal({
         </div>
         <div hidden={tab !== "pool"}>
           <LivePool />
+        </div>
+        <div hidden={tab !== "owners"}>
+          <OwnersCircle {...circle} />
         </div>
         <div hidden={tab !== "live"}>
           {/* Work in progress for owners until auction night is ready (Nikhil, 25 Nov 2026); the league admin still sees it. */}

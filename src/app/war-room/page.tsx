@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
+import { getAuctionSeasonId, OWNER_DIVISIONS, DEMO_DIVISION } from "@/lib/auction/target";
 import { readLiveLot } from "@/lib/auction/read";
 import { LEAGUE_NAME, LEAGUE } from "@/lib/league";
 import { SPI_PUBLISHED } from "@/lib/scout/tier";
@@ -11,6 +11,7 @@ import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { selectAll } from "@/lib/supabase/select-all";
 import { inRegistrationPool } from "@/lib/auction/reg-pool";
 import { logOwnerActivity } from "@/lib/owner-activity";
+import { loadOwnersDirectory } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
 export const dynamic = "force-dynamic";
@@ -30,12 +31,12 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   const sb = createAdminClient() as unknown as { from: (t: string) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 
   const [{ data: teams }, { data: pool }, lot] = await Promise.all([
-    sb.from("teams").select("id, name, purse_total, purse_max, owner_profile_id, logo_url").eq("season_id", seasonId).in("division", OWNER_DIVISIONS).order("name"),
+    sb.from("teams").select("id, name, division, purse_total, purse_max, owner_profile_id, logo_url").eq("season_id", seasonId).in("division", OWNER_DIVISIONS).order("name"),
     selectAll(sb, "scout_players", "id, source_id, cricheroes_link, full_name, photo_url, age, primary_role, batting_style, bowling_style, is_keeper, auction_category, bat_matches, runs, bat_avg, bat_sr, wickets, economy, bowl_sr, bat_index, bowl_index, overall_index, team_id, sold_price, acquired, rtm_against, is_rejected"),
     readLiveLot(seasonId),
   ]);
 
-  const list = (teams ?? []) as (WRTeam & { owner_profile_id: string | null })[];
+  const list = (teams ?? []) as (WRTeam & { owner_profile_id: string | null; division: string | null })[];
   // Owners see their own team; admins can look at any (?team=<name>),
   // defaulting to Gurugram Spartans.
   const mine =
@@ -63,9 +64,14 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     if (!byPerson.has(k)) byPerson.set(k, p);
   }
   const planPlayers = [...byPerson.values()].map((p) => (SPI_PUBLISHED || p.team_id ? p : { ...p, auction_category: null })) as WRPlayer[];
+  // Owners' Circle contacts: franchise owners and admins only, never the shared demo login (Demo XI).
+  const seesCircle = profile.role === "admin" || (profile.role === "owner" && mine.division !== DEMO_DIVISION && mine.owner_profile_id === profile.id);
+  const circleTeams = seesCircle ? await loadOwnersDirectory() : null;
+  const logos = Object.fromEntries(list.map((t) => [t.name, t.logo_url ?? null]));
   return (
     <OwnerPortal
-      tab={(["plan", "pool", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
+      circle={{ teams: circleTeams, myTeam: mine.name, logos }}
+      tab={(["plan", "pool", "owners", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

@@ -5,7 +5,7 @@ import { logOwnerActivity } from "@/lib/owner-activity";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const TABS = new Set(["plan", "pool", "live"]);
+const TABS = new Set(["plan", "pool", "owners", "live"]);
 
 export async function POST(req: Request) {
   const profile = await getCurrentProfile();

@@ -4,16 +4,16 @@
 //   playful-site              src/components/AgeChart.tsx (league /admin)
 // Age = completed years on Sun 7 Mar 2027 (Rule 3.1). Brand kit v2 "Midnight Stadium": crimson bars,
 // royal blue ONLY for Under 35, midnight target line, gold hatch for the 15% spare.
-// Targets: 10 teams × squad of 18 = 180 (Rule 4). Under 35 = 2 A+ per squad, 35–39 ≈ 6 per squad
+// Targets: 14 teams × squad of 18 = 252 (Rule 4; 12 → 14 teams on 3 Dec 2026). Under 35 = 2 A+ per squad, 35–39 ≈ 6 per squad
 // (max 4 in the XII), 40+ = the rest incl. Legends; +15% so the auction has unsold depth.
 export type AgeBandKey = "Under 35" | "35–39" | "40+";
 export type AgeCounts = Record<AgeBandKey, { paid: number; unpaid: number }>;
 
-export const AGE_TEAMS = 10;
+export const AGE_TEAMS = 14;
 export const AGE_TARGETS: { k: AgeBandKey; sub: string; need: number; spare: number }[] = [
-  { k: "Under 35", sub: "All A+", need: 20, spare: 23 },
-  { k: "35–39", sub: "A / B", need: 60, spare: 69 },
-  { k: "40+", sub: "A / B · Legends", need: 100, spare: 115 },
+  { k: "Under 35", sub: "All A+", need: 28, spare: 32 },
+  { k: "35–39", sub: "A / B", need: 84, spare: 97 },
+  { k: "40+", sub: "A / B · Legends", need: 140, spare: 161 },
 ];
 
 export function emptyAgeCounts(): AgeCounts {

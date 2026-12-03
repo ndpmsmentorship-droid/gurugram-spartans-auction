@@ -3,6 +3,16 @@
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
 Last updated: 2026-12-04 (auction-day plan added)
 
+## ✅ DONE 4 Dec 2026
+- [x] Owners' Circle tab (photos, intros, phone/WhatsApp/email; contacts in private bucket owners-private, never git) — Ravinder Nandal added to Punjab Royals
+- [x] Plan: all batting owners incl. all-rounders in the top order
+- [x] Auction board/console skip Diplomats + "(name TBA)" teams (`onAuctionBoard`)
+- [x] Owner sign-in page: no site menu; share card for /owners; pink Ball Library button
+- [x] playfulventures.co.in/admin/owners analytics; www.cricvideos.in front page redesign with SLL Owners Log In card
+- [ ] OPEN: 6 older owner logins force a password change, 5 new ones don't — Nikhil to decide
+- [ ] OPEN: set SLL_OWNER_SSO_SECRET on ycwism-lms + gurugram-spartans-auction (Vercel) so Ball Library signs owners in
+- [ ] OPEN: Franchise 10/13/14 names + owners; Franchise 10 owners (Saransh Sharma, Saurabh Malik) into the Owners' Circle; schedule for groups of 7
+
 ## 🔴 AUCTION DAY — Sat 19 Dec (Nikhil, 4 Dec 2026: plan later, not today)
 - [ ] Run the auction LOCALLY on a separate machine (offline-safe: no dependence on venue Wi-Fi or Vercel/Supabase during bidding). Decide: local Next.js build + local Supabase, or online with a local fallback; sync results back to Supabase after.
 - [ ] Ball Library showcase for every player in the auction: pre-download each listed player's clips to that machine and play them locally, instantly (no YouTube/streaming). Ties in with the daily clip prep (registrants' clips) — build the per-player local index + a big-screen player view.

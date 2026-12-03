@@ -33,7 +33,9 @@ const C = {
 };
 
 export default function AgeChart({ counts, unknown = 0, showPaid = true }: { counts: AgeCounts; unknown?: number; showPaid?: boolean }) {
-  const total = AGE_TARGETS.reduce((a, t) => a + counts[t.k].paid + counts[t.k].unpaid, 0);
+  const unpaidAll = AGE_TARGETS.reduce((a, t) => a + counts[t.k].unpaid, 0);
+  // Header total = every live registration, so it matches the admin (players without a date of birth included).
+  const total = AGE_TARGETS.reduce((a, t) => a + counts[t.k].paid, 0) + unpaidAll + unknown;
   const need = AGE_TARGETS.reduce((a, t) => a + t.need, 0);
   const spare = AGE_TARGETS.reduce((a, t) => a + t.spare, 0);
   const max = Math.max(120, ...AGE_TARGETS.map((t) => counts[t.k].paid + counts[t.k].unpaid + 5));
@@ -44,7 +46,7 @@ export default function AgeChart({ counts, unknown = 0, showPaid = true }: { cou
       <div style={{ background: "linear-gradient(160deg,#14274e,#0b1630)", color: "#fff8ec", borderBottom: "4px solid #e8352b", padding: "12px 16px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", alignItems: "baseline" }}>
         <h3 className="font-display" style={{ margin: 0, fontSize: 18, textTransform: "uppercase", letterSpacing: ".03em" }}>Players by age · 7 Mar 2027</h3>
         <p style={{ margin: 0, fontSize: 13, color: "#e2e2e4" }}>
-          <b style={{ color: "#fff" }}>{total}</b> registered · need <b style={{ color: "#fff" }}>{need}</b> for {AGE_TEAMS} squads of 18 · <b style={{ color: "#fff" }}>{spare}</b> with 15% spare
+          <b style={{ color: "#fff" }}>{total}</b> players{showPaid && unpaidAll > 0 ? `, incl. ${unpaidAll} payment pending` : ""} · target <b style={{ color: "#fff" }}>{need}</b> for {AGE_TEAMS} squads of 18, {spare} with a 15% buffer
         </p>
       </div>
       <div style={{ padding: "26px 16px 10px", display: "grid", gap: 22 }}>

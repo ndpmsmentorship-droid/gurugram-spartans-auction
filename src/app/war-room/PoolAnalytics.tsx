@@ -244,7 +244,12 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
     const ownerIds = new Set(owners.map((o) => o.id));
     const next = slots.map((id) => (id && !ownerIds.has(id) && (byId.has(id) || !pool) ? id : null));
     const displaced: string[] = [];
-    const want = (o: Row) => (o.roleN === "Bowler" ? [9, 10, 11] : o.roleN === "All-rounder" ? [7, 8] : o.roleN === "Keeper" ? [5] : [0, 1, 2, 3, 4]);
+    // Owners Nikhil has named as top-order batters whatever CricHeroes says (4 Dec 2026: Parakh Kapoor is an
+    // "All-Rounder" there; Chetan Sharma joins the same way once he registers — until then he isn't in the pool).
+    const TOP_ORDER_OWNERS = new Set(["parakhkapoor", "chetansharma"]); // norm() form
+    const want = (o: Row) =>
+      TOP_ORDER_OWNERS.has(norm(o.name)) ? [0, 1, 2, 3, 4]
+      : o.roleN === "Bowler" ? [9, 10, 11] : o.roleN === "All-rounder" ? [7, 8] : o.roleN === "Keeper" ? [5] : [0, 1, 2, 3, 4];
     for (const o of owners) {
       const order = [...want(o), ...[...Array(XII).keys()]];
       let at = order.find((i) => !next[i] || !ownerIds.has(next[i]!)) ?? -1;

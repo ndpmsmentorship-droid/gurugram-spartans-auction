@@ -22,6 +22,14 @@ export const AUCTION_DIVISIONS = ["Group A", "Group B", "USCL"];
 export const DEMO_DIVISION = "Demo";
 export const OWNER_DIVISIONS = [...AUCTION_DIVISIONS, DEMO_DIVISION];
 
+// Teams that play the season but sit out the auction board and console for now (Nikhil, 4 Dec 2026):
+// the two Diplomat teams don't take part in the auction, and "(name TBA)" placeholders aren't real yet.
+// They keep their owner logins, portal and fixtures. Rename a placeholder and it joins the board by itself.
+export function onAuctionBoard(t: { name?: string | null }): boolean {
+  const n = t.name ?? "";
+  return !/^diplomats\b/i.test(n) && !/\(name tba\)/i.test(n);
+}
+
 export async function getAuctionSeasonId(): Promise<string | null> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sb = createAdminClient() as unknown as { from: (t: string) => any };

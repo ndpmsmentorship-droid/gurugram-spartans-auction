@@ -2,7 +2,7 @@ import "server-only";
 import type { StaticImageData } from "next/image";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readLiveLot, type LiveLot } from "./read";
-import { getAuctionSeasonId, AUCTION_DIVISIONS } from "./target";
+import { getAuctionSeasonId, AUCTION_DIVISIONS, onAuctionBoard } from "./target";
 import { normCategory } from "@/lib/scout/tier";
 import { findFranchise } from "@/app/franchises";
 import type { LotPlayerDetail } from "@/app/auction/PlayerIdentity";
@@ -152,7 +152,7 @@ export async function loadBoard(opts: { queue?: number } = {}): Promise<BoardDat
       cats.set(p.team_id, m);
     }
   }
-  const screenTeams: ScreenTeam[] = ((teams ?? []) as any[]).map((t) => ({
+  const screenTeams: ScreenTeam[] = ((teams ?? []) as any[]).filter(onAuctionBoard).map((t) => ({
     id: t.id,
     name: t.name,
     logo: t.logo_url ?? findFranchise(t.name)?.logo ?? null,

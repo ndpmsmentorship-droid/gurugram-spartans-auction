@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readLiveLot } from "@/lib/auction/read";
-import { getAuctionSeasonId, AUCTION_DIVISIONS } from "@/lib/auction/target";
+import { getAuctionSeasonId, AUCTION_DIVISIONS, onAuctionBoard } from "@/lib/auction/target";
 import { rankPlayers } from "@/lib/scout/ranks";
 import { normCategory } from "@/lib/scout/tier";
 import type { ScoutPlayerRow } from "@/lib/supabase/types";
@@ -100,7 +100,7 @@ export default async function AdminAuctionPage() {
     }
   }
 
-  const lotTeams: LotTeam[] = ((teams ?? []) as ConsoleTeam[]).map((t) => ({
+  const lotTeams: LotTeam[] = ((teams ?? []) as ConsoleTeam[]).filter(onAuctionBoard).map((t) => ({
     id: t.id,
     name: t.name,
     purse_total: t.purse_total,
@@ -120,7 +120,7 @@ export default async function AdminAuctionPage() {
       </div>
       <LotControl lot={lot} teams={lotTeams} available={available} />
       <AuctionConsole
-        teams={(teams ?? []) as ConsoleTeam[]}
+        teams={((teams ?? []) as ConsoleTeam[]).filter(onAuctionBoard)}
         players={rows as ConsolePlayer[]}
         lastSoldId={lastSell?.player_id ?? null}
       />

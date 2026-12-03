@@ -1,6 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readLiveLot } from "@/lib/auction/read";
-import { getAuctionSeasonId, AUCTION_DIVISIONS } from "@/lib/auction/target";
+import { getAuctionSeasonId, AUCTION_DIVISIONS, onAuctionBoard } from "@/lib/auction/target";
 import { loadRosters } from "@/lib/auction/roster";
 import SquadsBoard, { type BoardPlayer, type BoardTeam } from "./SquadsBoard";
 import type { BlockState } from "./OnTheBlock";
@@ -38,7 +38,7 @@ export default async function AuctionPage() {
   // board while staying real franchises everywhere else (they keep their
   // fixtures and points-table rows on /schedule under their own names).
   const boardTeams = ((teams ?? []) as any[]).filter(
-    (t) => t.source_team_id != null || roster.some((p: any) => p.team_id === t.id)
+    (t) => onAuctionBoard(t) && (t.source_team_id != null || roster.some((p: any) => p.team_id === t.id))
   );
 
   // our rank across everyone shown (1 = best by overall index)

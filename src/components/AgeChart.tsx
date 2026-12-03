@@ -39,25 +39,26 @@ export default function AgeChart({ counts, unknown = 0, showPaid = true }: { cou
   const total = AGE_TARGETS.reduce((a, t) => a + counts[t.k].paid, 0) + unpaidAll + unknown;
   const need = AGE_TARGETS.reduce((a, t) => a + t.need, 0);
   const spare = AGE_TARGETS.reduce((a, t) => a + t.spare, 0);
-  const max = Math.max(120, ...AGE_TARGETS.map((t) => counts[t.k].paid + counts[t.k].unpaid + 5));
+  // Scale to the biggest spare (or count), rounded up to a tick, so no hatch runs past the bar end.
+  const max = Math.ceil(Math.max(...AGE_TARGETS.map((t) => Math.max(t.spare, counts[t.k].paid + counts[t.k].unpaid + 5))) / 20) * 20;
   const pct = (n: number) => `${(n / max) * 100}%`;
   const ticks = Array.from({ length: Math.floor(max / 20) + 1 }, (_, i) => i * 20);
   return (
     <section aria-label="Registrations by age bracket" style={{ marginTop: 24, border: `1px solid ${C.line}`, borderRadius: 12, overflow: "hidden", background: "#fff" }}>
-      <div style={{ background: "linear-gradient(160deg,#14274e,#0b1630)", color: "#fff8ec", borderBottom: "4px solid #e8352b", padding: "12px 16px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", alignItems: "baseline" }}>
+      <div style={{ background: "linear-gradient(160deg,#14274e,#0b1630)", color: "#fff8ec", borderBottom: "4px solid #e8352b", padding: "12px 24px 12px 16px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", alignItems: "baseline" }}>
         <h3 className="font-display" style={{ margin: 0, fontSize: 18, textTransform: "uppercase", letterSpacing: ".03em" }}>Players by age · 7 Mar 2027</h3>
         <p style={{ margin: 0, fontSize: 13, color: "#e2e2e4" }}>
           <b style={{ color: "#fff" }}>{total}</b> players{showPaid && unpaidAll > 0 ? `, incl. ${unpaidAll} payment pending` : ""} · target <b style={{ color: "#fff" }}>{need}</b> for {AGE_TEAMS} squads of 18, {spare} with a 15% buffer
         </p>
       </div>
-      <div style={{ padding: "26px 16px 10px", display: "grid", gap: 22 }}>
+      <div style={{ padding: "26px 24px 10px 16px", display: "grid", gap: 22 }}>
         {AGE_TARGETS.map((t) => {
           const { paid, unpaid } = counts[t.k];
           const tot = paid + unpaid, short = t.need - tot;
           const u35 = t.k === "Under 35";
           const solid = u35 ? C.royal : C.crimson, fill = u35 ? C.royalFill : C.crimsonFill;
           return (
-            <div key={t.k} style={{ display: "grid", gridTemplateColumns: "minmax(64px,88px) 1fr minmax(70px,104px)", gap: 12, alignItems: "center" }}>
+            <div key={t.k} style={{ display: "grid", gridTemplateColumns: "minmax(72px,120px) 1fr minmax(84px,112px)", columnGap: 20, rowGap: 12, alignItems: "center" }}>
               <div>
                 <b className="font-display" style={{ display: "block", fontSize: 16, textTransform: "uppercase", color: C.midnight }}>{t.k}</b>
                 <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: C.muted }}>{t.sub}</span>
@@ -81,7 +82,7 @@ export default function AgeChart({ counts, unknown = 0, showPaid = true }: { cou
             </div>
           );
         })}
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(64px,88px) 1fr minmax(70px,104px)", gap: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(72px,120px) 1fr minmax(84px,112px)", columnGap: 20, rowGap: 12 }}>
           <span />
           <div style={{ position: "relative", height: 14, fontSize: 11, color: C.muted, fontVariantNumeric: "tabular-nums" }}>
             {ticks.map((x) => <span key={x} style={{ position: "absolute", left: pct(x), transform: "translateX(-50%)" }}>{x}</span>)}
@@ -89,7 +90,7 @@ export default function AgeChart({ counts, unknown = 0, showPaid = true }: { cou
           <span />
         </div>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: 12, color: C.muted, borderTop: `1px solid ${C.line}`, padding: "10px 16px", background: "#eef3fb" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: 12, color: C.muted, borderTop: `1px solid ${C.line}`, padding: "10px 24px 10px 16px", background: "#eef3fb" }}>
         <span><i style={{ display: "inline-block", width: 12, height: 10, background: C.royal, borderRadius: 2, marginRight: 6 }} />Under 35</span>
         <span><i style={{ display: "inline-block", width: 12, height: 10, background: C.crimson, borderRadius: 2, marginRight: 6 }} />35 and over</span>
         {showPaid && <span><i style={{ display: "inline-block", width: 12, height: 10, background: C.crimsonFill, borderRadius: 2, marginRight: 6 }} />Payment pending</span>}

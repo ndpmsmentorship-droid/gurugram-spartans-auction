@@ -49,25 +49,24 @@ const SITE_NAME = USCL ? "USCL Auction" : "Shanti Devi Legend’s League";
 const crest = USCL ? usclCrest : sdllCrest;
 const SITE_DESCRIPTION = USCL
   ? "Urban Sports Champions League Season 2 — live auction, squads and the franchise war room."
-  : "Rank, analyse and buy players on auction day — Shanti Devi Legend’s League.";
+  : "SLL Season 2 owners’ portal: plan your squad of 18, scout the live player pool and watch every player’s balls in the library. Auction Sat 19 Dec.";
 
 // Icons + share card live in public/brand/meta and are referenced by FULL path:
 // the app is served under /spartansscout on www.ndpms.in, and Next's file-based
 // icon/OG routes emitted "/icon", which on ndpms.in is the SMIFE site's icon.
 const META = `/spartansscout/brand/meta/${USCL ? "uscl" : "sdll"}`;
-const SHARE_TITLE = USCL ? SITE_NAME : `${SITE_NAME} — Auction`;
-// The SDLL build is Playful Ventures' internal owners' portal, so it shares
-// the Playful card (same file as playfulventures.co.in/admin).
+const SHARE_TITLE = USCL ? SITE_NAME : "Owners’ Portal — Shanti Devi Legend’s League";
+// The SDLL build is the owners' portal, shared as www.cricvideos.in/owners: its own card (3 Dec 2026).
 const OG_IMAGE = {
-  url: USCL ? `${META}-og.png` : "/spartansscout/brand/meta/pv-share.png",
+  url: USCL ? `${META}-og.png` : "/spartansscout/brand/meta/sdll-owners-og.jpg",
   width: 1200,
   height: 630,
-  alt: USCL ? "USCL Auction — Urban Sports Champions League Season 2" : "Playful Ventures",
+  alt: USCL ? "USCL Auction — Urban Sports Champions League Season 2" : "Shanti Devi Legend’s League owners’ portal: Plan XII, live player pool, ball library. Auction Sat 19 Dec.",
 };
 
 export const metadata: Metadata = {
   // shared as www.ndpms.in/spartansscout — makes the OG/icon URLs absolute
-  metadataBase: new URL("https://www.ndpms.in"),
+  metadataBase: new URL(USCL ? "https://www.ndpms.in" : "https://www.cricvideos.in"),
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,

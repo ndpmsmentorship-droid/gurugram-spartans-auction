@@ -37,6 +37,8 @@ export type PoolEntry = {
   hasData: boolean; // match stats on record
   // CricHeroes career headline (player_master.stats). Cricket numbers only.
   stats: { m: number | null; runs: number | null; avg: number | null; sr: number | null; hs: string | null; wk: number | null; econ: number | null; best: string | null; ct: number | null; stp: number | null } | null;
+  // The full CricHeroes career (Plan tab analytics, 3 Dec 2026): every number from the four stat tabs. Cricket only.
+  cs: Record<string, number | string> | null;
   checkedOn: string | null; // ISO date the league team last entered them from CricHeroes
   at: string; // registered
   feePaid: boolean; // the league's accounts team verified the registration fee (never the amount or UTR)
@@ -207,6 +209,15 @@ export async function loadOwnerPool({
       stp: num(st.stumpings),
     };
   };
+  const CS_KEYS = ["matches","innings","not_outs","runs","highest","bat_avg","bat_sr","thirties","fifties","hundreds","fours","sixes","ducks","bat_won","bat_lost",
+    "bowl_innings","overs","maidens","wickets","bowl_runs","best_bowling","three_w","five_w","economy","bowl_sr","bowl_avg","wides","noballs","dot_balls","bowl_fours","bowl_sixes",
+    "catches","caught_behind","run_outs","stumpings","assisted_run_outs","captain_matches","captain_toss_won","captain_win_pct","captain_loss_pct"];
+  const career = (m?: Master): PoolEntry["cs"] => {
+    if (!statsOn(m)) return null;
+    const st = m!.stats as Record<string, unknown>, o: Record<string, number | string> = {};
+    for (const k of CS_KEYS) { const v = st[k]; if (v == null || v === "") continue; const n = Number(v); o[k] = Number.isFinite(n) && !/[*/]/.test(String(v)) ? n : String(v); }
+    return o;
+  };
   // Only the league team's own CricHeroes entry earns the "checked" mark (same rule as the admin red tick).
   const checked = (m?: Master) => {
     const st = (m?.stats ?? {}) as Record<string, unknown>;
@@ -263,6 +274,7 @@ export async function loadOwnerPool({
       lastTeam: m?.last_team ?? null,
       hasData: statsOn(m),
       stats: headline(m),
+      cs: career(m),
       checkedOn: checked(m),
       at: x.last_active_at ?? x.created_at,
       feePaid: false,
@@ -294,6 +306,7 @@ export async function loadOwnerPool({
       lastTeam: m?.last_team ?? null,
       hasData: statsOn(m),
       stats: headline(m),
+      cs: career(m),
       checkedOn: checked(m),
       at: r.created_at,
       feePaid: r.fee_status === "verified",

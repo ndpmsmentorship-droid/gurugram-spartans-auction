@@ -9,7 +9,7 @@ import type { PlanPlayer } from "@/lib/auction/planner";
 import { catLabel } from "@/lib/scout/tier";
 import TeamCrest from "@/app/TeamCrest";
 import { Tile } from "./WarRoom";
-import DreamXII from "./DreamXII";
+import PoolAnalytics from "./PoolAnalytics";
 import { MarkerKey } from "./Markers";
 
 export type PlanTeam = { id: string; name: string; purse_total: number; purse_max: number | null; logo_url?: string | null };
@@ -94,7 +94,8 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
       </div>
 
 
-      <DreamXII profileId={props.profileId} team={team.name} />
+      {/* Pool analytics + squad builder (Nikhil, 3 Dec 2026); replaces the DreamXII builder. */}
+      <PoolAnalytics profileId={props.profileId} team={team.name} />
 
       {/* Purse cards at the foot of the page (Nikhil, 25 Nov 2026): the squad comes first. */}
       <p className="eyebrow mt-10">Purse &amp; squad on auction night</p>

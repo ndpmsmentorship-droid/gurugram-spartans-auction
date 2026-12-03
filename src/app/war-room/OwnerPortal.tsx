@@ -75,7 +75,7 @@ export default function OwnerPortal({
           {/* The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
               book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
           <span className="ml-auto flex shrink-0 items-center gap-1 self-center">
-            <a href="/spartansscout/api/library" className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-2 text-sm font-medium hover:border-ink">
+            <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-2 text-sm font-medium hover:border-ink">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>
               <span className="sm:hidden">Library</span>

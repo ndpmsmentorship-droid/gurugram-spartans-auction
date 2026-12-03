@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useRef } from "react";
-import { clipsUrl } from "@/lib/scout/clips";
+import { clipsUrl, ownerClipsUrl } from "@/lib/scout/clips";
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
@@ -32,7 +32,7 @@ const Dot = ({ c, dashed }: { c: string; dashed?: boolean }) => (
 // Players on film in the CricVideos ball library get a lady-pink tag that opens their clips
 // (Nikhil, 2 Dec 2026). Same pool-name → library map as the War Room's library panel.
 function LibraryTag({ name }: { name: string }) {
-  const href = clipsUrl(name);
+  const href = ownerClipsUrl(name, "pool");
   if (!href) return null;
   return (
     <a

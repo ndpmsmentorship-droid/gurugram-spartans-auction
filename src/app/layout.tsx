@@ -250,7 +250,7 @@ export default async function RootLayout({
         </header>
         {/* SDLL's partners — not USCL's, so hidden while USCL is switched in */}
         {!USCL && <SponsorBar />}
-        {!OWNER && <Crumbs />}
+        {!OWNER && <HideOnOwners><Crumbs /></HideOnOwners>}
         <div className="flex flex-1 flex-col">{children}</div>
       </body>
     </html>

@@ -1,7 +1,13 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-11-29 (owner comms plan added)
+Last updated: 2026-12-04 (auction-day plan added)
+
+## 🔴 AUCTION DAY — Sat 19 Dec (Nikhil, 4 Dec 2026: plan later, not today)
+- [ ] Run the auction LOCALLY on a separate machine (offline-safe: no dependence on venue Wi-Fi or Vercel/Supabase during bidding). Decide: local Next.js build + local Supabase, or online with a local fallback; sync results back to Supabase after.
+- [ ] Ball Library showcase for every player in the auction: pre-download each listed player's clips to that machine and play them locally, instantly (no YouTube/streaming). Ties in with the daily clip prep (registrants' clips) — build the per-player local index + a big-screen player view.
+- [ ] Dry run on the auction machine (projector/big screen, operator pad, owners' War Zone) well before 19 Dec.
+- [ ] Open the War Zone tab to owners before auction night.
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**

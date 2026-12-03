@@ -94,35 +94,41 @@ export default function OwnersCircle({
               </div>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {t.owners.map((o) => (
-                  <li key={o.name} className="flex gap-3 rounded-[14px] border border-line p-3">
-                    {o.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={o.photo} alt={o.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover" />
-                    ) : (
-                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-chip font-bold">{initials(o.name)}</span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold leading-tight">{o.name}</p>
-                      {o.role && <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted">{o.role}</p>}
-                      {o.bio && <p className="mt-1 text-[0.8rem] leading-snug text-muted">{o.bio}</p>}
-                      <div className="mt-2 flex flex-wrap gap-1.5 text-[0.75rem]">
-                        {o.phone && (
-                          <>
-                            <a href={`tel:+91${o.phone}`} className="rounded-full border border-line px-2.5 py-1 font-medium tabular-nums hover:border-ink">
-                              {fmtPhone(o.phone)}
-                            </a>
-                            <a href={`https://wa.me/91${o.phone}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] px-2.5 py-1 font-semibold text-white">
-                              WhatsApp
-                            </a>
-                          </>
-                        )}
-                        {o.email && (
-                          <a href={`mailto:${o.email}`} className="max-w-full truncate rounded-full border border-line px-2.5 py-1 hover:border-ink">
-                            {o.email}
-                          </a>
-                        )}
-                        {!o.phone && !o.email && <span className="text-muted">Contact coming soon</span>}
+                  // Card = intro on top, contact buttons pinned to the bottom, so every button in a row of cards
+                  // lines up whatever the bio length (Nikhil, 4 Dec 2026). One height, centred labels.
+                  <li key={o.name} className="flex h-full flex-col rounded-[14px] border border-line p-3">
+                    <div className="flex gap-3">
+                      {o.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={o.photo} alt={o.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-chip font-bold">{initials(o.name)}</span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold leading-tight">{o.name}</p>
+                        {o.role && <p className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted">{o.role}</p>}
+                        {o.bio && <p className="mt-1 text-[0.8rem] leading-snug text-muted">{o.bio}</p>}
                       </div>
+                    </div>
+                    <div className="mt-auto grid grid-cols-2 gap-2 pt-3 text-[0.78rem]">
+                      {o.phone && (
+                        <>
+                          <a href={`tel:+91${o.phone}`} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 font-medium leading-none tabular-nums hover:border-ink">
+                            <span aria-hidden>☎</span>
+                            {fmtPhone(o.phone)}
+                          </a>
+                          <a href={`https://wa.me/91${o.phone}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center justify-center rounded-full bg-[#25D366] px-3 font-semibold leading-none text-white hover:brightness-95">
+                            WhatsApp
+                          </a>
+                        </>
+                      )}
+                      {o.email && (
+                        <a href={`mailto:${o.email}`} title={o.email} className="col-span-2 inline-flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-full border border-line px-3 leading-none hover:border-ink">
+                          <span aria-hidden>✉</span>
+                          <span className="truncate">{o.email}</span>
+                        </a>
+                      )}
+                      {!o.phone && !o.email && <span className="col-span-2 text-muted">Contact coming soon</span>}
                     </div>
                   </li>
                 ))}

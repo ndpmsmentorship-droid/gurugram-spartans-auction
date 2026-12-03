@@ -238,18 +238,15 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
   const isOwner = (id: string | null) => !!id && owners.some((o) => o.id === id);
 
   // Owners always sit in the squad (Nikhil, 3 Dec 2026): a batting owner opens (top order first), a bowling owner
-  // takes the top bowler's slot (No. 10 first), an all-rounder the all-rounder slots, a keeper No. 6. Owners are
+  // takes the top bowler's slot (No. 10 first), a keeper No. 6. Owners are
   // re-placed every time, so the rule holds even for squads saved earlier; anyone displaced moves to a free slot.
   const placed = useMemo(() => {
     const ownerIds = new Set(owners.map((o) => o.id));
     const next = slots.map((id) => (id && !ownerIds.has(id) && (byId.has(id) || !pool) ? id : null));
     const displaced: string[] = [];
-    // Owners Nikhil has named as top-order batters whatever CricHeroes says (4 Dec 2026: Parakh Kapoor is an
-    // "All-Rounder" there; Chetan Sharma joins the same way once he registers — until then he isn't in the pool).
-    const TOP_ORDER_OWNERS = new Set(["parakhkapoor", "chetansharma"]); // norm() form
-    const want = (o: Row) =>
-      TOP_ORDER_OWNERS.has(norm(o.name)) ? [0, 1, 2, 3, 4]
-      : o.roleN === "Bowler" ? [9, 10, 11] : o.roleN === "All-rounder" ? [7, 8] : o.roleN === "Keeper" ? [5] : [0, 1, 2, 3, 4];
+    // Any owner who bats opens — batters AND all-rounders (Nikhil, 4 Dec 2026: "if an owner is a batter irrespective
+    // of all-rounder, place him in top order"). Bowlers take the bowling slots, keepers No. 6.
+    const want = (o: Row) => (o.roleN === "Bowler" ? [9, 10, 11] : o.roleN === "Keeper" ? [5] : [0, 1, 2, 3, 4]);
     for (const o of owners) {
       const order = [...want(o), ...[...Array(XII).keys()]];
       let at = order.find((i) => !next[i] || !ownerIds.has(next[i]!)) ?? -1;
@@ -371,7 +368,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
           <span className={s.note}>{sync === "saving" ? "Saving…" : sync === "saved" ? "Saved on all your devices" : sync === "offline" ? "Saved on this device; will sync when online" : ""}</span>
         </div>
         <ol className={s.steps}>
-          <li>Your owners are already in: batting owners at the top of the order, bowling owners as your first bowler.</li>
+          <li>Your owners are already in: batting owners (all-rounders too) at the top of the order, bowling owners as your first bowler.</li>
           <li>Tap an empty slot. The table ranks the whole pool for that role (the <b>Fit</b> column).</li>
           <li>Press <b>+ Add</b> on a player. He goes into that slot and the next empty slot opens.</li>
           <li>Repeat until all 12 and the 6 bench are filled and the rules check is green. × takes a player out.</li>

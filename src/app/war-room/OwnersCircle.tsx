@@ -113,8 +113,8 @@ export default function OwnersCircle({
                     <div className="mt-auto grid grid-cols-2 gap-2 pt-3 text-[0.78rem]">
                       {o.phone && (
                         <>
-                          <a href={`tel:+91${o.phone}`} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 font-medium leading-none tabular-nums hover:border-ink">
-                            <span aria-hidden>☎</span>
+                          <a href={`tel:+91${o.phone}`} className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2 font-medium leading-none tabular-nums hover:border-ink sm:px-3">
+                            <span aria-hidden className="hidden sm:inline">☎</span>
                             {fmtPhone(o.phone)}
                           </a>
                           <a href={`https://wa.me/91${o.phone}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center justify-center rounded-full bg-[#25D366] px-3 font-semibold leading-none text-white hover:brightness-95">

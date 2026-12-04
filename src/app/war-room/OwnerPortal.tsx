@@ -80,10 +80,10 @@ export default function OwnerPortal({
           {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
               book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
           <span className="ml-auto flex shrink-0 items-center gap-1 self-center">
-            <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3.5 py-2 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A]">
+            <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3 py-2 sm:px-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A]">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>
-              <span className="sm:hidden">Library</span>
+              <span className="sr-only sm:hidden">Library</span>
             </a>
             <a
               href="https://playfulventures.co.in/rules"

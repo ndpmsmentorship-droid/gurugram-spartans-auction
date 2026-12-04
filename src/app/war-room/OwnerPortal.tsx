@@ -74,7 +74,7 @@ export default function OwnerPortal({
               className={`flex-1 rounded-full px-3 py-2 text-sm font-medium sm:flex-none sm:px-5 ${tab === t.key ? "bg-ink text-white" : "text-muted hover:text-ink"}`}
             >
               {t.label}
-              {t.key === "live" && <span className="ml-1.5 rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold">soon</span>}
+              {(t.key === "live" || t.key === "owners") && <span className="ml-1.5 rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold">soon</span>}
             </button>
           ))}
           {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
@@ -105,7 +105,28 @@ export default function OwnerPortal({
           <LivePool />
         </div>
         <div hidden={tab !== "owners"}>
-          <OwnersCircle {...circle} />
+          {/* Work in progress for owners (Nikhil, 4 Dec 2026); only the league admin sees the directory. */}
+          {warRoom.canRecord ? (
+            <>
+              <p className="mx-auto mb-3 max-w-[1280px] rounded-[10px] border border-dashed border-gold-line bg-gold-fill px-3 py-2 text-[0.78rem] text-gold">
+                Work in progress — owners see a &ldquo;coming soon&rdquo; page here; only the league admin sees the Owners&rsquo; Circle.
+              </p>
+              <OwnersCircle {...circle} />
+            </>
+          ) : (
+            <section className="mx-auto max-w-[640px] rounded-[18px] border border-line bg-surface p-6 text-center shadow-[var(--elev-sm)] sm:p-10">
+              <p className="eyebrow">Owners&rsquo; Circle · coming soon</p>
+              <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight">Meet your fellow owners</h2>
+              <p className="mx-auto mt-3 max-w-[46ch] text-sm text-muted">
+                Every franchise owner&rsquo;s introduction and how to reach them. We&rsquo;re still putting it together and will open it soon.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={() => setTab("plan")} className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white">
+                  Plan your squad
+                </button>
+              </div>
+            </section>
+          )}
         </div>
         <div hidden={tab !== "live"}>
           {/* Work in progress for owners until auction night is ready (Nikhil, 25 Nov 2026); the league admin still sees it. */}

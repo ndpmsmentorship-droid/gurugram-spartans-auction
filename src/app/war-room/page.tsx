@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getAuctionSeasonId, OWNER_DIVISIONS, DEMO_DIVISION } from "@/lib/auction/target";
+import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
 import { readLiveLot } from "@/lib/auction/read";
 import { LEAGUE_NAME, LEAGUE } from "@/lib/league";
 import { SPI_PUBLISHED } from "@/lib/scout/tier";
@@ -65,7 +65,8 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   }
   const planPlayers = [...byPerson.values()].map((p) => (SPI_PUBLISHED || p.team_id ? p : { ...p, auction_category: null })) as WRPlayer[];
   // Owners' Circle contacts: franchise owners and admins only, never the shared demo login (Demo XI).
-  const seesCircle = profile.role === "admin" || (profile.role === "owner" && mine.division !== DEMO_DIVISION && mine.owner_profile_id === profile.id);
+  // Work in progress (Nikhil, 4 Dec 2026): admins only for now; owners get a coming-soon card and no contact data.
+  const seesCircle = profile.role === "admin";
   const circleTeams = seesCircle ? await loadOwnersDirectory() : null;
   const logos = Object.fromEntries(list.map((t) => [t.name, t.logo_url ?? null]));
   return (

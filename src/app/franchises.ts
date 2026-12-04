@@ -24,7 +24,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },
   { name: "Gurugram Knights", group: "B", owners: ["Ayush Jagga", "Prateek Suneja"] },
   { name: "Jaipur Royals", group: "B", logo: jaipurRoyals, owners: ["Saurav Suneja", "Hemant Kumar"] },
-  { name: "Punjab Royals", group: "B", logo: punjabRoyals, owners: ["Sunil Bansal"] },
+  { name: "Punjab Royals Legends", group: "B", logo: punjabRoyals, owners: ["Sunil Bansal", "Ravinder Nandal"] }, // renamed 4 Dec 2026 (login stays punjabroyals)
   { name: "Diplomats 2", group: "B", owners: [] },
   { name: "SLL 13", group: "B", owners: ["Puneet"] },
   { name: "Srinagar", group: "B", owners: [] }, // was placeholder SLL 14; confirmed 27 Nov 2026, owners TBA

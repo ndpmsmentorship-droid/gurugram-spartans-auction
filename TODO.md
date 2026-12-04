@@ -12,6 +12,7 @@ Last updated: 2026-12-04 (auction-day plan added)
 - [x] All 11 owner logins force a password change after the first sign-in (Nikhil, 4 Dec)
 - [x] Kanishk Sheel full-admin login `kanishksheel`; Punjab Royals renamed Punjab Royals Legends (login unchanged); Plan-tab how-to video (Downloads/SDLL)
 - [ ] OPEN: set SLL_OWNER_SSO_SECRET on ycwism-lms + gurugram-spartans-auction (Vercel) so Ball Library signs owners in
+- [ ] Owners' Circle is ADMIN-ONLY (work in progress, 4 Dec). Open it to owners once the last 3 teams' owners are added: in war-room/page.tsx set `seesCircle` back to admin || own-team owner (not Demo), and in OwnerPortal.tsx drop the canRecord switch + "soon" badge on the owners tab.
 - [ ] OPEN: Franchise 10/13/14 names + owners; Franchise 10 owners (Saransh Sharma, Saurabh Malik) into the Owners' Circle; schedule for groups of 7
 
 ## 🔴 AUCTION DAY — Sat 19 Dec (Nikhil, 4 Dec 2026: plan later, not today)

@@ -19,6 +19,7 @@ export type AgeBand = "Under 35" | "35–39" | "40+";
 // A / B by SPI rank, published after registration closes — until then "A/B" (SPI pending).
 export type Category = "A+" | "Legend" | "A/B";
 export const AGE_CUTOFF = "2027-03-07";
+export const RETAIN_MIN_AGE = 35; // minimum age on AGE_CUTOFF for a retained player
 export type PoolEntry = {
   id: string;
   name: string;
@@ -247,6 +248,15 @@ export async function loadOwnerPool({
     if (Number.isNaN(b.getTime())) return null;
     return c.getFullYear() - b.getFullYear() - (c.getMonth() < b.getMonth() || (c.getMonth() === b.getMonth() && c.getDate() < b.getDate()) ? 1 : 0);
   };
+  // Retention check (Nikhil, 7 Dec 2026): no one under 35 on the cut-off date can be retained. A player marked in
+  // retentions.json who is under 35 gets no Retained mark and stays an ordinary pool player. With no date of
+  // birth on file the age cannot be checked, so the mark stands until the date arrives.
+  const retainedFor = (masterId: string | null | undefined, dob: string | null): string | null => {
+    const team = (masterId && retainedByMaster.get(masterId)) || null;
+    if (!team) return null;
+    const y = ageOn(dob);
+    return y != null && y < RETAIN_MIN_AGE ? null : team;
+  };
   const band = (dob: string | null): AgeBand | null => {
     const y = ageOn(dob);
     if (y == null) return null;
@@ -298,7 +308,7 @@ export async function loadOwnerPool({
       ageBand: band(m?.dob ?? null),
       cat: catOf(m?.dob ?? null, headline(m)),
       owner: (x.master_id && ownerByMaster.get(x.master_id)) || null,
-      retained: (x.master_id && retainedByMaster.get(x.master_id)) || null,
+      retained: retainedFor(x.master_id, m?.dob ?? null),
       keeper: /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
       chLink: chUrl(m?.cricheroes_link),
@@ -331,7 +341,7 @@ export async function loadOwnerPool({
       ageBand: band(r.dob ?? m?.dob ?? null),
       cat: catOf(r.dob ?? m?.dob ?? null, headline(m)),
       owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
-      retained: r.owner_team ? null : ((r.master_id && retainedByMaster.get(r.master_id)) || null),
+      retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
       chLink: chUrl(m?.cricheroes_link, r.cricheroes_link),

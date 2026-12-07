@@ -15,7 +15,7 @@ confirmed._
 | 4 | Punjab Warriors | Sunil Bansal | 1 | `punjab` | Renamed from Punjab Royals | New logo (old one is Punjab Royals) |
 | 5 | Tokyo Drifters | Vikram Chaddha, Saurabh Anand, Sumit Talwar | 3 | `tokyodrifters` | — | Logo |
 | 6 | Gurgaon Knights | Ayush Jagga, Sajal Sharma | 2 | `gknights` | Was "Gurugram Knights"; Sajal Sharma added | Logo; see note on Sajal |
-| 7 | UP Warriors | Sandeep Kumar, Bharat Sharma | 2 | `upwarriors` | — | Logo |
+| 7 | UP Chandigarh Warriors (was UP Warriors until 7 Dec) | Sandeep Kumar, Bharat Sharma | 2 | `upwarriors` | — | Logo |
 | 8 | Jaipur Royals | Saurav Suneja | 1 | `jaipur` | Hemant Kumar no longer listed | Confirm Hemant Kumar is out |
 | 9 | Team 9 (name awaited) | Puneet Jain, Sandeep Bharadwaj | 2 | none | Was "Puneet's team / SLL 13"; Sandeep Bharadwaj added | Team name, logo, login |
 | 10 | Team 10 | _in consideration_ | 0 | none | Was "SLL 14 / name awaited" | Franchise, owners, name, logo |

@@ -38,7 +38,7 @@ const USERNAME: Record<string, string> = {
   "Lucknow Strikers": "lucknow",
   "Punjab Royals": "punjab",
   "Tokyo Drifters": "tokyodrifters",
-  "UP Warriors": "upwarriors",
+  "UP Chandigarh Warriors": "upwarriors", // was UP Warriors until 7 Dec 2026
 };
 // Teams whose owners aren't confirmed yet get no login (Diplomats 1/2, SLL 13/14).
 const usernameOf = (team: string) => USERNAME[team] ?? team.toLowerCase().replace(/[^a-z0-9]/g, "");

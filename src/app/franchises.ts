@@ -18,7 +18,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Bengal Tigers", group: "A", logo: bengalTigers, owners: ["Dipak Kumar Singh", "K. Raj Bhansali"] },
   { name: "Chennai Thalaiva", group: "A", logo: chennaiThalaivas, owners: ["Vasant Kumar"] },
   { name: "Lucknow Strikers", group: "A", logo: lucknowStrikers, owners: ["Prashant Yadav", "Luvi Grover"] },
-  { name: "UP Warriors", group: "A", owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] },
+  { name: "UP Chandigarh Warriors", group: "A", owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] }, // renamed from UP Warriors 7 Dec 2026 (login stays upwarriors)
   { name: "Tokyo Drifters", group: "A", owners: ["Vikram Chaddha", "Sumit Talwar", "Saurabh Anand"] },
   { name: "Diplomats 1", group: "A", owners: [] },
   { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },

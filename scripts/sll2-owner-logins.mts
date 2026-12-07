@@ -33,7 +33,7 @@ const USERNAME: Record<string, string> = {
   "Bengal Tigers": "thebengaltigers",
   "Chennai Thalaiva": "chennai",
   "Goan Monks": "goanmonks",
-  "Gurugram Knights": "gknights",
+  "Gurugram Gladiators": "gknights", // was Gurugram Knights until 7 Dec 2026
   "Jaipur Royals": "jaipur",
   "Lucknow Strikers": "lucknow",
   "Punjab Royals": "punjab",

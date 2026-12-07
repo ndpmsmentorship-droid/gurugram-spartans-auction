@@ -175,7 +175,7 @@ export default function DreamXII({ profileId, team }: { profileId: string; team:
   }, [storeKey, api]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const byId = useMemo(() => new Map((pool ?? []).map((p) => [p.id, p])), [pool]);
-  const owners = useMemo(() => (pool ?? []).filter((p) => p.status !== "rejected" && norm(p.owner) === norm(team)), [pool, team]);
+  const owners = useMemo(() => (pool ?? []).filter((p) => p.status !== "rejected" && norm(p.owner ?? p.retained) === norm(team)), [pool, team]);
   const unregistered = useMemo(() => {
     const listed = findFranchise(team)?.owners ?? [];
     return listed.filter((n) => !owners.some((o) => norm(o.name).startsWith(norm(n).slice(0, 5))));
@@ -398,7 +398,7 @@ function Panel({
   const avail = useMemo(
     () =>
       pool.filter(
-        (p) => p.status !== "rejected" && (!p.owner || norm(p.owner) === norm(team)) && (!band || p.ageBand === band) && (!catF || p.cat === catF) && (!paidOnly || p.status !== "unpaid"),
+        (p) => p.status !== "rejected" && (!(p.owner ?? p.retained) || norm(p.owner ?? p.retained) === norm(team)) && (!band || p.ageBand === band) && (!catF || p.cat === catF) && (!paidOnly || p.status !== "unpaid"),
       ),
     [pool, team, band, catF, paidOnly],
   );

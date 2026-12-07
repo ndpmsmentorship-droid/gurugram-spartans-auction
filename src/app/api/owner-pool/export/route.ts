@@ -46,6 +46,7 @@ export async function GET() {
       Category: p.cat ?? "",
       "Age bracket (7 Mar 2027)": p.ageBand ?? "",
       "Franchise owner of": p.owner ?? "",
+      "Retained by": p.retained ?? "",
       Designation: p.designation ?? "",
       Company: p.employer ?? "",
       Matches: n(p.stats?.m),

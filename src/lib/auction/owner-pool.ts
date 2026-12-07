@@ -45,6 +45,7 @@ export type PoolEntry = {
   ageBand: AgeBand | null; // SPI age bracket only; owners never see the date of birth
   cat: Category | null; // null = no date of birth on file yet
   owner: string | null; // franchise this player owns (owner marker on the league admin)
+  retained: string | null; // franchise that retained him before the auction (owners-private/retentions.json)
   keeper: boolean;
   tags: string[]; // CricHeroes player-type tags, e.g. Hard Hitter · Economist
   chLink: string | null; // public CricHeroes profile (https://cricheroes.com/… only)
@@ -154,6 +155,22 @@ export async function loadOwnerPool({
   const stalled = starts.filter((x) => !haveRegPhone.has((x.phone ?? "").replace(/\D/g, "").slice(-10)));
 
   const ids = [...rows.map((r) => r.master_id), ...stalled.map((x) => x.master_id)].filter(Boolean) as string[];
+
+  // Retentions and owners who have not finished registering (Nikhil, 7 Dec 2026): one private JSON, keyed by
+  // player_master id, so a mark also holds for someone still at the payment step and switches on by itself the
+  // day an unregistered player registers. Shape: { "<team>": { owners: [masterId], retained: [masterId] } }.
+  const ownerByMaster = new Map<string, string>();
+  const retainedByMaster = new Map<string, string>();
+  try {
+    const { data: f } = await sb.storage.from("owners-private").download("retentions.json");
+    if (f) {
+      const j = JSON.parse(await f.text()) as Record<string, { owners?: string[]; retained?: string[] }>;
+      for (const [t, v] of Object.entries(j)) {
+        for (const id of v.owners ?? []) ownerByMaster.set(id, t);
+        for (const id of v.retained ?? []) retainedByMaster.set(id, t);
+      }
+    }
+  } catch {}
   const masters = new Map<string, Master>();
   if (ids.length) {
     const { data: ms } = await sb
@@ -280,7 +297,8 @@ export async function loadOwnerPool({
       feePaid: false,
       ageBand: band(m?.dob ?? null),
       cat: catOf(m?.dob ?? null, headline(m)),
-      owner: null,
+      owner: (x.master_id && ownerByMaster.get(x.master_id)) || null,
+      retained: (x.master_id && retainedByMaster.get(x.master_id)) || null,
       keeper: /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
       chLink: chUrl(m?.cricheroes_link),
@@ -312,7 +330,8 @@ export async function loadOwnerPool({
       feePaid: r.fee_status === "verified",
       ageBand: band(r.dob ?? m?.dob ?? null),
       cat: catOf(r.dob ?? m?.dob ?? null, headline(m)),
-      owner: r.owner_team ?? null,
+      owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
+      retained: r.owner_team ? null : ((r.master_id && retainedByMaster.get(r.master_id)) || null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
       chLink: chUrl(m?.cricheroes_link, r.cricheroes_link),

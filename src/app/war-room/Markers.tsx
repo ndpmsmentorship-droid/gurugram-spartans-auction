@@ -64,6 +64,15 @@ export function OwnerChip({ team }: { team: string | null }) {
   );
 }
 
+export function RetainedChip({ team }: { team: string | null }) {
+  if (!team) return null;
+  return (
+    <span className={`${pill} text-white`} style={{ background: "#0f766e" }} title={`Retained by ${team} before the auction. He plays for ${team} and is not in the auction.`}>
+      Retained · {team}
+    </span>
+  );
+}
+
 // Category per the SLL-2 rules: under 35 = A+; Legend = 60+ or career avg < 10 and SR < 100;
 // everyone else A or B by SPI rank once grading is published ("A/B · SPI pending" until then).
 const CAT_STYLE: Record<Category, { bg: string; fg: string; label: string; title: string }> = {
@@ -123,6 +132,7 @@ export function MarkRow({ p, showCategory = true, inPool = false }: { p: PoolEnt
     <span className="mt-1 flex flex-wrap items-center gap-1">
       {!inPool && p.status === "unpaid" && <PaymentPending />}
       <OwnerChip team={p.owner} />
+      <RetainedChip team={p.retained} />
       <AgeChip band={p.ageBand} />
       {showCategory && <CategoryChip cat={p.cat} />}
       <TagChips tags={p.tags} />
@@ -168,6 +178,7 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
         text: "Under 35 is A+. Legend: 60+, or average under 10 and SR under 100. Others A or B once SPI is out.",
       },
       { mark: <OwnerChip team="Team" />, name: "Owner", text: "Plays for his own franchise; placed in its XII first." },
+      { mark: <RetainedChip team="Team" />, name: "Retained", text: "Kept by his franchise before the auction; not up for bidding." },
     ],
   },
   {

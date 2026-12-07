@@ -234,7 +234,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
 
   const rows = useMemo(() => (pool ?? []).filter((p) => p.status !== "rejected").map(derive), [pool]);
   const byId = useMemo(() => new Map(rows.map((p) => [p.id, p])), [rows]);
-  const owners = useMemo(() => rows.filter((p) => norm(p.owner) === norm(team)), [rows, team]);
+  const owners = useMemo(() => rows.filter((p) => norm(p.owner ?? p.retained) === norm(team)), [rows, team]);
   const isOwner = (id: string | null) => !!id && owners.some((o) => o.id === id);
 
   // Owners always sit in the squad (Nikhil, 3 Dec 2026): a batting owner opens (top order first), a bowling owner
@@ -295,7 +295,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows
-      .filter((p) => !(p.owner && norm(p.owner) !== norm(team))) // other franchises' owners aren't available
+      .filter((p) => !((p.owner ?? p.retained) && norm(p.owner ?? p.retained) !== norm(team))) // other franchises' owners and retained players aren't available
       .filter((p) => stage === "All" || STAGE[p.status] === stage)
       .filter((p) => role === "All" || p.roleN === role)
       .filter((p) => band === "Any age" || p.ageBand === band)
@@ -485,7 +485,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
               {sorted.slice(0, shown).map((p) => (
                 <tr key={p.id} className={pins.includes(p.id) ? s.pinned : ""} onClick={() => togglePin(p.id)}>
                   <td className={s.name}>
-                    <span className={s.nameRow}>{xbtn(p)}<span className={s.nm}>{p.name}{p.owner && <em className={s.tagOwn}>Owner</em>}{ownerClipsUrl(p.name, "plan") && <a className={s.lib} href={ownerClipsUrl(p.name, "plan")!} target="_blank" rel="noopener noreferrer" title="His clips in the ball library" onClick={(e) => e.stopPropagation()}>▶ Clips</a>}{p.status === "unpaid" && <em className={s.tagUnpaid}>Unpaid</em>}</span></span>
+                    <span className={s.nameRow}>{xbtn(p)}<span className={s.nm}>{p.name}{p.owner && <em className={s.tagOwn}>Owner</em>}{p.retained && <em className={s.tagOwn}>Retained</em>}{ownerClipsUrl(p.name, "plan") && <a className={s.lib} href={ownerClipsUrl(p.name, "plan")!} target="_blank" rel="noopener noreferrer" title="His clips in the ball library" onClick={(e) => e.stopPropagation()}>▶ Clips</a>}{p.status === "unpaid" && <em className={s.tagUnpaid}>Unpaid</em>}</span></span>
                     <small>{p.roleN}{p.ageBand ? ` · ${p.ageBand}` : ""}{p.lastTeam ? ` · S1 ${p.lastTeam}` : ""}</small>
                   </td>
                   {cols.map((c) => {

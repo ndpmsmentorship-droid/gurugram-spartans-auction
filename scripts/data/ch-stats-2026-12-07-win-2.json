@@ -1,0 +1,57 @@
+{
+  "source": "Screen recordings 2026-12-07 18:36 and 18:37 (Windows PC), CricHeroes profiles, read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked for every player.",
+  "players": [
+    {
+      "ch_id": "1014393", "ch_name": "Sittu", "names": ["Ranjeet Kasana", "Sittu"], "share": "gV4FdW",
+      "link": "https://cricheroes.com/player-profile/1014393/Sittu",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Aspirant"],
+        "matches": 182, "innings": 169, "not_outs": 18, "runs": 3327, "highest": "111*", "bat_avg": 22.03, "bat_sr": 125.64,
+        "thirties": 30, "fifties": 15, "hundreds": 2, "fours": 358, "sixes": 140, "ducks": 11, "bat_won": 122, "bat_lost": 57,
+        "bowl_innings": 17, "overs": 41.4, "maidens": 2, "wickets": 16, "bowl_runs": 254, "best_bowling": "3/17", "three_w": 1, "five_w": 0,
+        "economy": 6.1, "bowl_sr": 15.62, "bowl_avg": 15.88, "wides": 17, "noballs": 2, "dot_balls": 123, "bowl_fours": 20, "bowl_sixes": 6,
+        "catches": 28, "caught_behind": 0, "run_outs": 8, "stumpings": 0, "assisted_run_outs": 1,
+        "captain_matches": 2, "captain_toss_won": 2, "captain_win_pct": 0, "captain_loss_pct": 100
+      }
+    },
+    {
+      "ch_id": "864178", "ch_name": "Sajal Sharma", "names": ["Sajal Sharma"],
+      "link": "https://cricheroes.com/player-profile/864178/sajal-sharma-(c)",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Spearhead"],
+        "matches": 740, "innings": 591, "not_outs": 118, "runs": 10325, "highest": "98", "bat_avg": 21.83, "bat_sr": 128.74,
+        "thirties": 91, "fifties": 35, "hundreds": 0, "fours": 1007, "sixes": 395, "ducks": 44, "bat_won": 429, "bat_lost": 300,
+        "bowl_innings": 615, "overs": 1861.1, "maidens": 37, "wickets": 746, "bowl_runs": 14089, "best_bowling": "6/3", "three_w": 71, "five_w": 7,
+        "economy": 7.57, "bowl_sr": 14.97, "bowl_avg": 18.89, "wides": 639, "noballs": 72, "dot_balls": 5311, "bowl_fours": 1306, "bowl_sixes": 536,
+        "catches": 211, "caught_behind": 0, "run_outs": 21, "stumpings": 1, "assisted_run_outs": 14,
+        "captain_matches": 398, "captain_toss_won": 183, "captain_win_pct": 61.54, "captain_loss_pct": 38.46
+      }
+    },
+    {
+      "ch_id": "5036541", "ch_name": "Tarun Singh Chhonker", "names": ["Tarun Singh Chhonker"],
+      "link": "https://cricheroes.com/player-profile/5036541/Tarun-Singh-Chhonker",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Economist"],
+        "matches": 325, "innings": 290, "not_outs": 46, "runs": 9286, "highest": "130", "bat_avg": 38.06, "bat_sr": 150.02,
+        "thirties": 63, "fifties": 59, "hundreds": 9, "fours": 766, "sixes": 506, "ducks": 14, "bat_won": 174, "bat_lost": 145,
+        "bowl_innings": 258, "overs": 720.4, "maidens": 7, "wickets": 195, "bowl_runs": 5989, "best_bowling": "5/22", "three_w": 15, "five_w": 1,
+        "economy": 8.31, "bowl_sr": 22.17, "bowl_avg": 30.71, "wides": 268, "noballs": 18, "dot_balls": 1966, "bowl_fours": 687, "bowl_sixes": 194,
+        "catches": 122, "caught_behind": 0, "run_outs": 12, "stumpings": 1, "assisted_run_outs": 10,
+        "captain_matches": 105, "captain_toss_won": 49, "captain_win_pct": 55.34, "captain_loss_pct": 44.66
+      }
+    },
+    {
+      "ch_id": "942071", "ch_name": "Vished Banger", "names": ["Vished Banger"],
+      "link": "https://cricheroes.com/player-profile/942071/vished-banger",
+      "stats": {
+        "ch_tags": ["Destroyer", "Economist"],
+        "matches": 481, "innings": 440, "not_outs": 109, "runs": 18079, "highest": "172*", "bat_avg": 54.62, "bat_sr": 165.63,
+        "thirties": 95, "fifties": 116, "hundreds": 31, "fours": 1728, "sixes": 931, "ducks": 19, "bat_won": 313, "bat_lost": 163,
+        "bowl_innings": 336, "overs": 926.4, "maidens": 14, "wickets": 301, "bowl_runs": 8114, "best_bowling": "6/12", "three_w": 20, "five_w": 3,
+        "economy": 8.76, "bowl_sr": 18.47, "bowl_avg": 26.96, "wides": 408, "noballs": 13, "dot_balls": 2373, "bowl_fours": 858, "bowl_sixes": 301,
+        "catches": 244, "caught_behind": 0, "run_outs": 35, "stumpings": 4, "assisted_run_outs": 11, "byes": 9,
+        "captain_matches": 112, "captain_toss_won": 56, "captain_win_pct": 71.82, "captain_loss_pct": 28.18
+      }
+    }
+  ]
+}

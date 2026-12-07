@@ -1,0 +1,96 @@
+{
+  "source": "Screen recording 2026-12-07 18:16 (Windows PC), CricHeroes profiles, read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked for every player.",
+  "players": [
+    {
+      "ch_id": "11634828", "ch_name": "Aanuj", "names": ["Anuj Gupta", "Aanuj"],
+      "link": "https://cricheroes.com/player-profile/11634828/anuj",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Wildcard"],
+        "matches": 299, "innings": 282, "not_outs": 22, "runs": 4345, "highest": "79*", "bat_avg": 16.71, "bat_sr": 130.56,
+        "thirties": 32, "fifties": 19, "hundreds": 0, "fours": 549, "sixes": 134, "ducks": 36, "bat_won": 92, "bat_lost": 202,
+        "bowl_innings": 117, "overs": 214.3, "maidens": 0, "wickets": 88, "bowl_runs": 2144, "best_bowling": "4/42", "three_w": 5, "five_w": 0,
+        "economy": 10.0, "bowl_sr": 14.62, "bowl_avg": 24.36, "wides": 131, "noballs": 13, "dot_balls": 446, "bowl_fours": 196, "bowl_sixes": 91,
+        "catches": 40, "caught_behind": 31, "run_outs": 13, "stumpings": 26, "assisted_run_outs": 21, "byes": 64,
+        "captain_matches": 84, "captain_toss_won": 44, "captain_win_pct": 40.24, "captain_loss_pct": 59.76
+      }
+    },
+    {
+      "ch_id": "458509", "ch_name": "Deepak Sharma", "names": ["Deepak Sharma"],
+      "link": "https://cricheroes.com/player-profile/458509/Deepak-Sharma",
+      "stats": {
+        "ch_tags": ["Destroyer", "Aspirant"],
+        "matches": 291, "innings": 272, "not_outs": 33, "runs": 8007, "highest": "137*", "bat_avg": 33.5, "bat_sr": 175.32,
+        "thirties": 42, "fifties": 50, "hundreds": 11, "fours": 857, "sixes": 451, "ducks": 23, "bat_won": 197, "bat_lost": 89,
+        "bowl_innings": 15, "overs": 22.2, "maidens": 0, "wickets": 11, "bowl_runs": 188, "best_bowling": "3/3", "three_w": 1, "five_w": 0,
+        "economy": 8.42, "bowl_sr": 12.18, "bowl_avg": 17.09, "wides": 9, "noballs": 2, "dot_balls": 58, "bowl_fours": 17, "bowl_sixes": 8,
+        "catches": 146, "caught_behind": 0, "run_outs": 17, "stumpings": 0, "assisted_run_outs": 0,
+        "captain_matches": 247, "captain_toss_won": 120, "captain_win_pct": 68.6, "captain_loss_pct": 31.4
+      }
+    },
+    {
+      "ch_id": "1128858", "ch_name": "Gaganpreet Singh", "names": ["Gaganpreet Singh"],
+      "link": "https://cricheroes.com/player-profile/1128858/gaganpreet-singh",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Wildcard"],
+        "matches": 518, "innings": 455, "not_outs": 67, "runs": 10550, "highest": "114*", "bat_avg": 27.19, "bat_sr": 138.11,
+        "thirties": 65, "fifties": 57, "hundreds": 7, "fours": 1241, "sixes": 401, "ducks": 33, "bat_won": 336, "bat_lost": 167,
+        "bowl_innings": 213, "overs": 478.1, "maidens": 1, "wickets": 154, "bowl_runs": 3975, "best_bowling": "5/17", "three_w": 10, "five_w": 2,
+        "economy": 8.31, "bowl_sr": 18.63, "bowl_avg": 25.81, "wides": 107, "noballs": 4, "dot_balls": 945, "bowl_fours": 314, "bowl_sixes": 156,
+        "catches": 136, "caught_behind": 12, "run_outs": 20, "stumpings": 7, "assisted_run_outs": 7, "byes": 24,
+        "captain_matches": 61, "captain_toss_won": 27, "captain_win_pct": 85.0, "captain_loss_pct": 15.0
+      }
+    },
+    {
+      "ch_id": "2636336", "ch_name": "Gurmeet Singh", "names": ["Gurmeet Singh"],
+      "link": "https://cricheroes.com/player-profile/2636336/Gurmeet-Singh",
+      "stats": {
+        "ch_tags": ["Destroyer", "Economist"],
+        "matches": 301, "innings": 261, "not_outs": 92, "runs": 10454, "highest": "210", "bat_avg": 61.86, "bat_sr": 230.16,
+        "thirties": 57, "fifties": 59, "hundreds": 19, "fours": 724, "sixes": 884, "ducks": 6, "bat_won": 241, "bat_lost": 57,
+        "bowl_innings": 272, "overs": 813.0, "maidens": 23, "wickets": 304, "bowl_runs": 5997, "best_bowling": "6/20", "three_w": 28, "five_w": 1,
+        "economy": 7.38, "bowl_sr": 16.05, "bowl_avg": 19.73, "wides": 268, "noballs": 7, "dot_balls": 2461, "bowl_fours": 730, "bowl_sixes": 155,
+        "catches": 197, "caught_behind": 3, "run_outs": 21, "stumpings": 1, "assisted_run_outs": 6, "byes": 4,
+        "captain_matches": 19, "captain_toss_won": 8, "captain_win_pct": 57.89, "captain_loss_pct": 42.11
+      }
+    },
+    {
+      "ch_id": "977060", "ch_name": "Rohit Rathi", "names": ["Rohit Rathi"],
+      "link": "https://cricheroes.com/player-profile/977060/rohit-rathi",
+      "stats": {
+        "ch_tags": ["Destroyer", "Spearhead"],
+        "matches": 461, "innings": 409, "not_outs": 93, "runs": 15564, "highest": "184*", "bat_avg": 49.25, "bat_sr": 174.33,
+        "thirties": 65, "fifties": 96, "hundreds": 32, "fours": 1630, "sixes": 848, "ducks": 28, "bat_won": 324, "bat_lost": 130,
+        "bowl_innings": 422, "overs": 1490.2, "maidens": 59, "wickets": 613, "bowl_runs": 9236, "best_bowling": "6/8", "three_w": 73, "five_w": 2,
+        "economy": 6.2, "bowl_sr": 14.59, "bowl_avg": 15.07, "wides": 337, "noballs": 15, "dot_balls": 4651, "bowl_fours": 907, "bowl_sixes": 275,
+        "catches": 199, "caught_behind": 2, "run_outs": 32, "stumpings": 1, "assisted_run_outs": 9,
+        "captain_matches": 60, "captain_toss_won": 34, "captain_win_pct": 73.33, "captain_loss_pct": 26.67
+      }
+    },
+    {
+      "ch_id": "1701287", "ch_name": "Russell, The American Cricketer", "names": ["Russell Stamets", "Russell A Stamets", "Russel A."],
+      "link": "https://cricheroes.com/player-profile/1701287/russell,-the-american-cricketer",
+      "stats": {
+        "ch_tags": ["Classicist"],
+        "matches": 475, "innings": 416, "not_outs": 79, "runs": 5593, "highest": "99", "bat_avg": 16.6, "bat_sr": 88.81,
+        "thirties": 41, "fifties": 19, "hundreds": 0, "fours": 598, "sixes": 30, "ducks": 61, "bat_won": 205, "bat_lost": 260,
+        "bowl_innings": 21, "overs": 30.2, "maidens": 0, "wickets": 7, "bowl_runs": 329, "best_bowling": "2/18", "three_w": 0, "five_w": 0,
+        "economy": 10.85, "bowl_sr": 26.0, "bowl_avg": 47.0, "wides": 23, "noballs": 6, "dot_balls": 68, "bowl_fours": 33, "bowl_sixes": 13,
+        "catches": 51, "caught_behind": 1, "run_outs": 10, "stumpings": 1, "assisted_run_outs": 1, "byes": 8,
+        "captain_matches": 119, "captain_toss_won": 51, "captain_win_pct": 64.96, "captain_loss_pct": 35.04
+      }
+    },
+    {
+      "ch_id": "39150916", "ch_name": "Lokesh Kumar Yadav", "names": ["Lokesh Kumar", "Lokesh Kumar Yadav"], "share": "fyiBpG",
+      "link": "https://cricheroes.com/player-profile/39150916/Lokesh-Kumar-Yadav",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Wildcard"],
+        "matches": 76, "innings": 50, "not_outs": 12, "runs": 496, "highest": "46", "bat_avg": 13.05, "bat_sr": 131.56,
+        "thirties": 4, "fifties": 0, "hundreds": 0, "fours": 33, "sixes": 30, "ducks": 7, "bat_won": 43, "bat_lost": 30,
+        "bowl_innings": 72, "overs": 252.2, "maidens": 1, "wickets": 92, "bowl_runs": 2028, "best_bowling": "4/11", "three_w": 14, "five_w": 0,
+        "economy": 8.04, "bowl_sr": 16.46, "bowl_avg": 22.04, "wides": 114, "noballs": 9, "dot_balls": 705, "bowl_fours": 151, "bowl_sixes": 101,
+        "catches": 29, "caught_behind": 0, "run_outs": 0, "stumpings": 0, "assisted_run_outs": 1,
+        "captain_matches": 6, "captain_toss_won": 3, "captain_win_pct": 50.0, "captain_loss_pct": 50.0
+      }
+    }
+  ]
+}

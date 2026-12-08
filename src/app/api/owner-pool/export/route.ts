@@ -44,7 +44,7 @@ export async function GET() {
       Role: p.role,
       Keeper: p.keeper ? "Yes" : "",
       Category: p.cat ?? "",
-      "Age bracket (7 Mar 2027)": p.ageBand ?? "",
+      "Age bracket (31 Jul 2027)": p.ageBand ?? "",
       "Franchise owner of": p.owner ?? "",
       "Retained by": p.retained ?? "",
       Designation: p.designation ?? "",

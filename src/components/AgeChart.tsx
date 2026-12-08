@@ -2,7 +2,7 @@
 // Same component in both apps — keep them identical:
 //   gurugram-spartans-auction src/components/AgeChart.tsx (owners' Live pool, bottom)
 //   playful-site              src/components/AgeChart.tsx (league /admin)
-// Age = completed years on Sun 7 Mar 2027 (Rule 3.1). Brand kit v2 "Midnight Stadium": crimson bars,
+// Age = completed years on Sat 31 Jul 2027 (Rule 3.1). Brand kit v2 "Midnight Stadium": crimson bars,
 // royal blue ONLY for Under 35, midnight target line, gold hatch for the 15% spare.
 // Targets: 12 auction teams × squad of 18 = 216 (Rule 4). 14 teams play, but the 2 Diplomat teams
 // don't take part in the auction (Nikhil, 3 Dec 2026). Under 35 = 2 A+ per squad, 35–39 ≈ 6 per squad
@@ -46,7 +46,7 @@ export default function AgeChart({ counts, unknown = 0, showPaid = true }: { cou
   return (
     <section aria-label="Registrations by age bracket" style={{ marginTop: 24, border: `1px solid ${C.line}`, borderRadius: 12, overflow: "hidden", background: "#fff" }}>
       <div style={{ background: "linear-gradient(160deg,#14274e,#0b1630)", color: "#fff8ec", borderBottom: "4px solid #e8352b", padding: "12px 24px 12px 16px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 16px", alignItems: "baseline" }}>
-        <h3 className="font-display" style={{ margin: 0, fontSize: 18, textTransform: "uppercase", letterSpacing: ".03em" }}>Players by age · 7 Mar 2027</h3>
+        <h3 className="font-display" style={{ margin: 0, fontSize: 18, textTransform: "uppercase", letterSpacing: ".03em" }}>Players by age · 31 Jul 2027</h3>
         <p style={{ margin: 0, fontSize: 13, color: "#e2e2e4" }}>
           <b style={{ color: "#fff" }}>{total}</b> players{showPaid && unpaidAll > 0 ? `, incl. ${unpaidAll} payment pending` : ""} · target <b style={{ color: "#fff" }}>{need}</b> for {AGE_TEAMS} squads of 18, {spare} with a 15% buffer
         </p>

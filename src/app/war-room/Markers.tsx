@@ -44,12 +44,12 @@ export function PaymentPending() {
   );
 }
 
-// Age bracket only (SPI brackets, age on Sun 7 Mar 2027); never the exact age or date of birth.
+// Age bracket only (SPI brackets, age on Sat 31 Jul 2027); never the exact age or date of birth.
 export const AGE_COLOUR: Record<AgeBand, string> = { "Under 35": "#bc2423", "35–39": "#1d4ed8", "40+": "#15803d" };
 export function AgeChip({ band }: { band: AgeBand | null }) {
   if (!band) return null;
   return (
-    <span className={`${pill} text-white`} style={{ background: AGE_COLOUR[band] }} title="Age bracket on Sun 7 Mar 2027 (SLL-2 rules, Article 2)">
+    <span className={`${pill} text-white`} style={{ background: AGE_COLOUR[band] }} title="Age bracket on Sat 31 Jul 2027 (SLL-2 rules, Article 2)">
       {band}
     </span>
   );
@@ -76,7 +76,7 @@ export function RetainedChip({ team }: { team: string | null }) {
 // Category per the SLL-2 rules: under 35 = A+; Legend = 55+ on 31 Jul 2027 (SPI-rank Legends added once the pool is final);
 // everyone else A or B by SPI rank once grading is published ("A/B · SPI pending" until then).
 const CAT_STYLE: Record<Category, { bg: string; fg: string; label: string; title: string }> = {
-  "A+": { bg: "#0b1630", fg: "#fff", label: "A+", title: "Category A+ — every player under 35 on 7 Mar 2027" },
+  "A+": { bg: "#0b1630", fg: "#fff", label: "A+", title: "Category A+ — every player under 35 on 31 Jul 2027" },
   Legend: { bg: "var(--gold)", fg: "#fff", label: "Legend", title: "Legend — aged 55+ on 31 July 2027. The lowest-ranked SPI players are added once the final pool is confirmed" },
   "A/B": { bg: "transparent", fg: "var(--muted)", label: "A/B · SPI pending", title: "A or B by SPI rank in his age bracket, published after registration closes" },
 };
@@ -165,7 +165,7 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
           </span>
         ),
         name: "Age bracket",
-        text: "Age on Sun 7 Mar 2027. Exact ages stay with the league.",
+        text: "Age on Sat 31 Jul 2027. Exact ages stay with the league.",
       },
       {
         mark: (

@@ -12,14 +12,14 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // "unpaid" (25 Nov 2026, Nikhil): page 1 of the form saved, fee not paid yet. Owners now see them too,
 // clearly tagged "Payment pending", so they know the player is not in the pool yet.
 export type PoolStatus = "unpaid" | "new" | "fee_pending" | "profiling_pending" | "pool" | "rejected";
-// SLL-2 Rules, Article 2 (SPI): age = completed years on Sun 7 Mar 2027 (the last league match).
+// SLL-2 Rules, Article 2 (SPI): age = completed years on Sat 31 Jul 2027 (cut-off moved from 7 Mar 2027, Nikhil 8 Dec 2026).
 export type AgeBand = "Under 35" | "35–39" | "40+";
 // Category from the rules: every under-35 is A+. Legend (rule 2.17, amended 8 Dec 2026): (b) aged 55+ on
-// 31 July 2027 (its own cut-off date, not AGE_CUTOFF), or (a) the lowest-ranked on the Overall SPI Index.
+// 31 July 2027 (since 8 Dec the same date as AGE_CUTOFF), or (a) the lowest-ranked on the Overall SPI Index.
 // Only (b) is marked here: the number of SPI Legends is set once the final pool is confirmed (Nikhil, 8 Dec).
 // 35–39 and 40+ split A / B by SPI rank, published after registration closes — until then "A/B" (SPI pending).
 export type Category = "A+" | "Legend" | "A/B";
-export const AGE_CUTOFF = "2027-03-07";
+export const AGE_CUTOFF = "2027-07-31";
 export const LEGEND_AGE_CUTOFF = "2027-07-31";
 export const LEGEND_MIN_AGE = 55;
 export const RETAIN_MIN_AGE = 35; // minimum age on AGE_CUTOFF for a retained player

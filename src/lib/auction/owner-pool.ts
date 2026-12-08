@@ -21,6 +21,9 @@ export type AgeBand = "Under 35" | "35–39" | "40+";
 export type Category = "A+" | "Legend" | "A/B";
 export const AGE_CUTOFF = "2027-07-31";
 export const LEGEND_AGE_CUTOFF = "2027-07-31";
+// League decisions on one player's age bracket, whatever his date of birth gives (keyed by player_master id).
+// Dr. Shobhit Sharma plays in the 40+ bracket (Nikhil, 8-9 Dec 2026). The same map is in playful-site src/lib/age.ts.
+export const AGE_BAND_OVERRIDE: Record<string, AgeBand> = { "945561f0-27f2-45c1-bb41-ad30df36254c": "40+" };
 export const LEGEND_MIN_AGE = 55;
 export const RETAIN_MIN_AGE = 35; // minimum age on AGE_CUTOFF for a retained player
 export type PoolEntry = {
@@ -260,7 +263,8 @@ export async function loadOwnerPool({
     const y = ageOn(dob);
     return y != null && y < RETAIN_MIN_AGE ? null : team;
   };
-  const band = (dob: string | null): AgeBand | null => {
+  const band = (dob: string | null, masterId?: string | null): AgeBand | null => {
+    if (masterId && AGE_BAND_OVERRIDE[masterId]) return AGE_BAND_OVERRIDE[masterId];
     const y = ageOn(dob);
     if (y == null) return null;
     return y < 35 ? "Under 35" : y < 40 ? "35–39" : "40+";
@@ -307,7 +311,7 @@ export async function loadOwnerPool({
       checkedOn: checked(m),
       at: x.last_active_at ?? x.created_at,
       feePaid: false,
-      ageBand: band(m?.dob ?? null),
+      ageBand: band(m?.dob ?? null, x.master_id),
       cat: catOf(m?.dob ?? null),
       owner: (x.master_id && ownerByMaster.get(x.master_id)) || null,
       retained: retainedFor(x.master_id, m?.dob ?? null),
@@ -340,7 +344,7 @@ export async function loadOwnerPool({
       checkedOn: checked(m),
       at: r.created_at,
       feePaid: r.fee_status === "verified",
-      ageBand: band(r.dob ?? m?.dob ?? null),
+      ageBand: band(r.dob ?? m?.dob ?? null, r.master_id),
       cat: catOf(r.dob ?? m?.dob ?? null),
       owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
       retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),

@@ -22,7 +22,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Diplomats 1", group: "A", owners: [] },
   { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },
   { name: "Gurugram Gladiators", group: "B", owners: ["Ayush Jagga", "Prateek Suneja"] }, // renamed from Gurugram Knights 7 Dec 2026 (login stays gknights)
-  { name: "Jaipur Blasters", group: "B", owners: ["Ankit", "Nikhil Raina", "Siddharth Juneja"] }, // Jaipur Royals slot; Jaipur Blasters confirmed 8 Dec 2026 (login jaipurblasters; teams row was "Franchise 14 (name TBA)")
+  { name: "Jaipur Blasters", group: "B", owners: ["Ankit Bajpai", "Nikhil Raina", "Siddharth Juneja"] }, // Jaipur Royals slot; Jaipur Blasters confirmed 8 Dec 2026 (login jaipurblasters; teams row was "Franchise 14 (name TBA)")
   { name: "Punjab Royals Legends", group: "B", logo: punjabRoyals, owners: ["Sunil Bansal", "Ravinder Nandal"] }, // renamed 4 Dec 2026 (login stays punjabroyals)
   { name: "Diplomats 2", group: "B", owners: [] },
   { name: "SLL 13", group: "B", owners: ["Puneet"] },

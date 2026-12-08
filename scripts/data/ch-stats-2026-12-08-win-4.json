@@ -1,0 +1,37 @@
+{
+ "source": "Screen Recording 2026-12-08 111014.mp4 (Windows), read 8 Dec 2026",
+ "players": [
+  {
+   "ch_id": "243708",
+   "ch_name": "Praadeep Yadav (Parry)",
+   "names": ["Pradeep Yadav", "Praadeep Yadav (Parry)", "Praadeep Yadav"],
+   "link": "https://cricheroes.com/player-profile/243708/Pradeep-Yadav-(Parry)",
+   "stats": {
+    "ch_tags": ["Hard Hitter", "Wildcard"],
+    "matches": 907, "innings": 823, "not_outs": 127, "runs": 23340, "highest": "184*", "bat_avg": 33.53, "bat_sr": 147.43,
+    "thirties": 142, "fifties": 147, "hundreds": 21, "fours": 2573, "sixes": 1033, "ducks": 51, "bat_won": 567, "bat_lost": 325,
+    "bowl_innings": 176, "overs": 417.2, "maidens": 3, "wickets": 134, "bowl_runs": 3390, "best_bowling": "6/33",
+    "three_w": 9, "five_w": 1, "economy": 8.12, "bowl_sr": 18.69, "bowl_avg": 25.3, "wides": 98, "noballs": 5,
+    "dot_balls": 979, "bowl_fours": 280, "bowl_sixes": 147,
+    "catches": 313, "caught_behind": 13, "run_outs": 55, "stumpings": 28, "assisted_run_outs": 7, "byes": 90,
+    "captain_matches": 9, "captain_toss_won": 4, "captain_win_pct": 100.0, "captain_loss_pct": 0.0
+   }
+  },
+  {
+   "ch_id": "10571700",
+   "ch_name": "LOHAN 45",
+   "names": ["parveen lohan", "Parveen Lohan", "LOHAN 45"],
+   "link": "https://cricheroes.com/player-profile/10571700/LOHAN",
+   "stats": {
+    "ch_tags": ["Destroyer", "Wildcard"],
+    "matches": 659, "innings": 589, "not_outs": 69, "runs": 17239, "highest": "250*", "bat_avg": 33.15, "bat_sr": 184.99,
+    "thirties": 95, "fifties": 99, "hundreds": 23, "fours": 1516, "sixes": 1239, "ducks": 37, "bat_won": 422, "bat_lost": 220,
+    "bowl_innings": 165, "overs": 365.4, "maidens": 5, "wickets": 132, "bowl_runs": 3422, "best_bowling": "6/45",
+    "three_w": 11, "five_w": 2, "economy": 9.36, "bowl_sr": 16.62, "bowl_avg": 25.92, "wides": 104, "noballs": 10,
+    "dot_balls": 844, "bowl_fours": 319, "bowl_sixes": 168,
+    "catches": 185, "caught_behind": 1, "run_outs": 24, "stumpings": 1, "assisted_run_outs": 4,
+    "captain_matches": 62, "captain_toss_won": 32, "captain_win_pct": 54.1, "captain_loss_pct": 45.9
+   }
+  }
+ ]
+}

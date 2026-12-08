@@ -546,12 +546,12 @@ function RulesCheck({ xii, owners }: { xii: { p: PoolEntry | undefined; i: numbe
   const ownerU35 = owners.filter((o) => o.ageBand === "Under 35");
   const rows: { ok: boolean; text: string; head?: string }[] = [
     { ok: all.length === SLOTS.length, text: `Squad: ${all.length} of 18 — a squad of 18 is mandatory`, head: "Squad of 18" },
-    { ok: squadLeg <= 2, text: `Legends in the squad: ${squadLeg} of 2` },
+    { ok: squadLeg === 2, text: `Legends in the squad: ${squadLeg} of 2 (two are mandatory)` },
     { ok: squadAPlus <= 2, text: `A+ (under 35) in the squad: ${squadAPlus} of 2` },
     { ok: true, text: "A 6 · B 8 in the squad — checked once SPI grades are out" },
     { ok: u35 <= 1, text: `Under 35 (A+): ${u35} of max 1`, head: "Playing XII (slots 1–12)" },
     { ok: mid <= 4, text: `Aged 35–39: ${mid} of max 4` },
-    { ok: legends.length <= 1, text: `Legend: ${legends.length} of max 1 (optional)` },
+    { ok: legends.length >= 1, text: `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)` },
     ...(legends.length ? [{ ok: legends.every((x) => x.i <= 3), text: "A Legend must bat in the top 4" }] : []),
     { ok: true, text: aPlus ? "A cap: with an A+ playing, at most 4 A (the 6-A limit counts A+ as 2) — checked once SPI is out" : "A cap: at most 6 A in the XII — checked once SPI grades are out" },
     ...(ownerU35.length ? [{ ok: false, text: `No owner may be under 35: ${ownerU35.map((o) => o.name).join(", ")}` }] : []),

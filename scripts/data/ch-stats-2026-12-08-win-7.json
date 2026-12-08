@@ -1,0 +1,37 @@
+{
+ "source": "Screen Recording 2026-12-08 210158.mp4 (Windows), read 8 Dec 2026",
+ "players": [
+  {
+   "ch_id": "1862268",
+   "ch_name": "Suneja Sports",
+   "names": ["Saurav Suneja", "Suneja Sports"],
+   "link": "https://cricheroes.com/player-profile/1862268/suneja-sports",
+   "stats": {
+    "ch_tags": ["Accumulator", "Spearhead"],
+    "matches": 411, "innings": 204, "not_outs": 55, "runs": 1904, "highest": "73*", "bat_avg": 12.78, "bat_sr": 103.37,
+    "thirties": 11, "fifties": 2, "hundreds": 0, "fours": 184, "sixes": 22, "ducks": 26, "bat_won": 214, "bat_lost": 193,
+    "bowl_innings": 383, "overs": 1182.2, "maidens": 5, "wickets": 486, "bowl_runs": 10386, "best_bowling": "6/14",
+    "three_w": 63, "five_w": 5, "economy": 8.78, "bowl_sr": 14.6, "bowl_avg": 21.37, "wides": 212, "noballs": 32,
+    "dot_balls": 2817, "bowl_fours": 900, "bowl_sixes": 532,
+    "catches": 87, "caught_behind": 0, "run_outs": 24, "stumpings": 2, "assisted_run_outs": 4,
+    "captain_matches": 66, "captain_toss_won": 33, "captain_win_pct": 54.55, "captain_loss_pct": 45.45
+   }
+  },
+  {
+   "ch_id": "216921",
+   "ch_name": "Rupin Chopra",
+   "names": ["Rupin Chopra"],
+   "link": "https://cricheroes.com/player-profile/216921/Rupin-Chopra",
+   "stats": {
+    "ch_tags": ["Accumulator", "Economist"],
+    "matches": 210, "innings": 52, "not_outs": 20, "runs": 375, "highest": "37", "bat_avg": 11.72, "bat_sr": 102.46,
+    "thirties": 3, "fifties": 0, "hundreds": 0, "fours": 39, "sixes": 7, "ducks": 4, "bat_won": 141, "bat_lost": 63,
+    "bowl_innings": 203, "overs": 650.0, "maidens": 27, "wickets": 229, "bowl_runs": 4696, "best_bowling": "5/21",
+    "three_w": 24, "five_w": 2, "economy": 7.22, "bowl_sr": 17.03, "bowl_avg": 20.51, "wides": 381, "noballs": 160,
+    "dot_balls": 2247, "bowl_fours": 568, "bowl_sixes": 91,
+    "catches": 34, "caught_behind": 0, "run_outs": 10, "stumpings": 0, "assisted_run_outs": 3,
+    "captain_matches": 4, "captain_toss_won": 4, "captain_win_pct": 100.0, "captain_loss_pct": 0.0
+   }
+  }
+ ]
+}

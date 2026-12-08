@@ -1,0 +1,69 @@
+{
+ "source": "Screen Recording 2026-12-08 193044.mp4 (Windows), read 8 Dec 2026",
+ "players": [
+  {
+   "ch_id": "1198908",
+   "ch_name": "Rajbir Panwar@(Raju)",
+   "names": ["Rajbir", "Rajbir Panwar", "Rajbir Panwar@(Raju)"],
+   "link": "https://cricheroes.com/player-profile/1198908/Rajbir-Panwar@(Raju)",
+   "stats": {
+    "ch_tags": ["Destroyer", "Wildcard"],
+    "matches": 519, "innings": 492, "not_outs": 46, "runs": 16902, "highest": "252*", "bat_avg": 37.9, "bat_sr": 180.75,
+    "thirties": 93, "fifties": 99, "hundreds": 28, "fours": 2070, "sixes": 894, "ducks": 35, "bat_won": 364, "bat_lost": 148,
+    "bowl_innings": 193, "overs": 493.2, "maidens": 7, "wickets": 183, "bowl_runs": 3948, "best_bowling": "5/26",
+    "three_w": 15, "five_w": 1, "economy": 8.0, "bowl_sr": 16.17, "bowl_avg": 21.57, "wides": 146, "noballs": 5,
+    "dot_balls": 1303, "bowl_fours": 388, "bowl_sixes": 160,
+    "catches": 184, "caught_behind": 25, "run_outs": 25, "stumpings": 17, "assisted_run_outs": 14, "byes": 65,
+    "captain_matches": 7, "captain_toss_won": 1, "captain_win_pct": 42.86, "captain_loss_pct": 57.14
+   }
+  },
+  {
+   "ch_id": "1460446",
+   "ch_name": "Sandeep Kumar",
+   "names": ["Sandeep kumar", "Sandeep Kumar"],
+   "link": "https://cricheroes.com/player-profile/1460446/Sandeep-Kumar",
+   "stats": {
+    "ch_tags": ["Accumulator", "Aspirant"],
+    "matches": 51, "innings": 37, "not_outs": 4, "runs": 815, "highest": "104*", "bat_avg": 24.7, "bat_sr": 114.63,
+    "thirties": 8, "fifties": 3, "hundreds": 1, "fours": 67, "sixes": 35, "ducks": 8, "bat_won": 26, "bat_lost": 25,
+    "bowl_innings": 7, "overs": 20.0, "maidens": 0, "wickets": 11, "bowl_runs": 213, "best_bowling": "4/35",
+    "three_w": 2, "five_w": 0, "economy": 10.65, "bowl_sr": 10.91, "bowl_avg": 19.36, "wides": 8, "noballs": 1,
+    "dot_balls": 40, "bowl_fours": 15, "bowl_sixes": 14,
+    "catches": 2, "caught_behind": 0, "run_outs": 1, "stumpings": 0, "assisted_run_outs": 1,
+    "captain_matches": 1, "captain_toss_won": 0, "captain_win_pct": 0.0, "captain_loss_pct": 100.0
+   }
+  },
+  {
+   "ch_id": "515052",
+   "ch_name": "Mini Dangi",
+   "names": ["Vinod dangi", "Vinod Dangi", "Mini Dangi"],
+   "link": "https://cricheroes.com/player-profile/515052/Mini-Dangi",
+   "stats": {
+    "ch_tags": ["Destroyer", "Economist"],
+    "matches": 495, "innings": 475, "not_outs": 28, "runs": 11767, "highest": "135", "bat_avg": 26.32, "bat_sr": 179.79,
+    "thirties": 73, "fifties": 68, "hundreds": 10, "fours": 1073, "sixes": 892, "ducks": 53, "bat_won": 316, "bat_lost": 170,
+    "bowl_innings": 232, "overs": 641.5, "maidens": 5, "wickets": 233, "bowl_runs": 5206, "best_bowling": "5/9",
+    "three_w": 18, "five_w": 3, "economy": 8.11, "bowl_sr": 16.53, "bowl_avg": 22.34, "wides": 165, "noballs": 15,
+    "dot_balls": 1552, "bowl_fours": 443, "bowl_sixes": 226,
+    "catches": 105, "caught_behind": 1, "run_outs": 7, "stumpings": 1, "assisted_run_outs": 2, "byes": 1,
+    "captain_matches": 37, "captain_toss_won": 25, "captain_win_pct": 64.71, "captain_loss_pct": 35.29
+   }
+  },
+  {
+   "ch_id": "3619066",
+   "ch_name": "VISHAL RAJPUT",
+   "names": ["Vishal Rajput", "VISHAL RAJPUT"],
+   "link": "https://cricheroes.com/player-profile/3619066/VISHAL-RAJPUT",
+   "stats": {
+    "ch_tags": ["Hard Hitter", "Spearhead"],
+    "matches": 470, "innings": 271, "not_outs": 91, "runs": 2830, "highest": "56", "bat_avg": 15.72, "bat_sr": 151.58,
+    "thirties": 16, "fifties": 2, "hundreds": 0, "fours": 271, "sixes": 148, "ducks": 25, "bat_won": 253, "bat_lost": 215,
+    "bowl_innings": 454, "overs": 1562.1, "maidens": 22, "wickets": 598, "bowl_runs": 13414, "best_bowling": "5/24",
+    "three_w": 64, "five_w": 3, "economy": 8.59, "bowl_sr": 15.67, "bowl_avg": 22.43, "wides": 311, "noballs": 46,
+    "dot_balls": 3789, "bowl_fours": 1176, "bowl_sixes": 681,
+    "catches": 73, "caught_behind": 0, "run_outs": 2, "stumpings": 0, "assisted_run_outs": 6,
+    "captain_matches": 7, "captain_toss_won": 4, "captain_win_pct": 42.86, "captain_loss_pct": 57.14
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
   "source": "Screen recording 2026-12-08 09:05 (Windows PC), CricHeroes profile, read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked.",
   "players": [
     {
-      "ch_id": "288266", "ch_name": "PK Gurjar", "names": ["PK Gurjar"],
+      "ch_id": "288266", "ch_name": "PK Gurjar", "names": ["Parveen Kumar", "PK Gurjar"],
       "link": "https://cricheroes.com/player-profile/288266/pk-gurjar",
       "stats": {
         "ch_tags": ["Destroyer", "Spearhead"],

@@ -1,0 +1,18 @@
+{
+  "source": "Screen recording 2026-12-08 09:05 (Windows PC), CricHeroes profile, read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked.",
+  "players": [
+    {
+      "ch_id": "288266", "ch_name": "PK Gurjar", "names": ["PK Gurjar"],
+      "link": "https://cricheroes.com/player-profile/288266/pk-gurjar",
+      "stats": {
+        "ch_tags": ["Destroyer", "Spearhead"],
+        "matches": 1213, "innings": 1041, "not_outs": 239, "runs": 28313, "highest": "180*", "bat_avg": 35.3, "bat_sr": 177.02,
+        "thirties": 182, "fifties": 144, "hundreds": 34, "fours": 2498, "sixes": 1886, "ducks": 51, "bat_won": 842, "bat_lost": 350,
+        "bowl_innings": 946, "overs": 3107.1, "maidens": 89, "wickets": 1389, "bowl_runs": 21198, "best_bowling": "6/10", "three_w": 164, "five_w": 20,
+        "economy": 6.82, "bowl_sr": 13.42, "bowl_avg": 15.26, "wides": 591, "noballs": 7, "dot_balls": 8931, "bowl_fours": 1719, "bowl_sixes": 938,
+        "catches": 766, "caught_behind": 12, "run_outs": 91, "stumpings": 28, "assisted_run_outs": 45, "byes": 44,
+        "captain_matches": 17, "captain_toss_won": 10, "captain_win_pct": 76.47, "captain_loss_pct": 23.53
+      }
+    }
+  ]
+}

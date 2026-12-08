@@ -35,6 +35,7 @@ const USERNAME: Record<string, string> = {
   "Goan Monks": "goanmonks",
   "Gurugram Gladiators": "gknights", // was Gurugram Knights until 7 Dec 2026
   "Jaipur Royals": "jaipur",
+  "Jaipur Blasters": "jaipurblasters", // made 8 Dec 2026 by hand (was Franchise 14), forced password change at first sign-in
   "Lucknow Strikers": "lucknow",
   "Punjab Royals": "punjab",
   "Tokyo Drifters": "tokyodrifters",

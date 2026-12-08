@@ -14,11 +14,14 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export type PoolStatus = "unpaid" | "new" | "fee_pending" | "profiling_pending" | "pool" | "rejected";
 // SLL-2 Rules, Article 2 (SPI): age = completed years on Sun 7 Mar 2027 (the last league match).
 export type AgeBand = "Under 35" | "35–39" | "40+";
-// Category from the rules: every under-35 is A+; a Legend is 60+ on the cut-off, or has a career
-// average under 10 AND strike rate under 100 (the Board may make exceptions). 35–39 and 40+ split
-// A / B by SPI rank, published after registration closes — until then "A/B" (SPI pending).
+// Category from the rules: every under-35 is A+. Legend (rule 2.17, amended 8 Dec 2026): (b) aged 55+ on
+// 31 July 2027 (its own cut-off date, not AGE_CUTOFF), or (a) the lowest-ranked on the Overall SPI Index.
+// Only (b) is marked here: the number of SPI Legends is set once the final pool is confirmed (Nikhil, 8 Dec).
+// 35–39 and 40+ split A / B by SPI rank, published after registration closes — until then "A/B" (SPI pending).
 export type Category = "A+" | "Legend" | "A/B";
 export const AGE_CUTOFF = "2027-03-07";
+export const LEGEND_AGE_CUTOFF = "2027-07-31";
+export const LEGEND_MIN_AGE = 55;
 export const RETAIN_MIN_AGE = 35; // minimum age on AGE_CUTOFF for a retained player
 export type PoolEntry = {
   id: string;
@@ -242,9 +245,9 @@ export async function loadOwnerPool({
     return typeof st._by === "string" && /cricheroes/i.test(st._by) && typeof st._updated === "string" ? st._updated : null;
   };
 
-  const ageOn = (dob: string | null) => {
+  const ageOn = (dob: string | null, cutoff = AGE_CUTOFF) => {
     if (!dob) return null;
-    const b = new Date(dob), c = new Date(AGE_CUTOFF);
+    const b = new Date(dob), c = new Date(cutoff);
     if (Number.isNaN(b.getTime())) return null;
     return c.getFullYear() - b.getFullYear() - (c.getMonth() < b.getMonth() || (c.getMonth() === b.getMonth() && c.getDate() < b.getDate()) ? 1 : 0);
   };
@@ -262,12 +265,11 @@ export async function loadOwnerPool({
     if (y == null) return null;
     return y < 35 ? "Under 35" : y < 40 ? "35–39" : "40+";
   };
-  const catOf = (dob: string | null, s: PoolEntry["stats"]): Category | null => {
+  const catOf = (dob: string | null): Category | null => {
     const y = ageOn(dob);
     if (y == null) return null;
     if (y < 35) return "A+";
-    if (y >= 60) return "Legend";
-    if (s && (s.m ?? 0) >= 10 && s.avg != null && s.sr != null && s.avg < 10 && s.sr < 100) return "Legend";
+    if ((ageOn(dob, LEGEND_AGE_CUTOFF) ?? 0) >= LEGEND_MIN_AGE) return "Legend";
     return "A/B";
   };
   // Only a real CricHeroes web address becomes a link; anything else typed in the form is dropped.
@@ -306,7 +308,7 @@ export async function loadOwnerPool({
       at: x.last_active_at ?? x.created_at,
       feePaid: false,
       ageBand: band(m?.dob ?? null),
-      cat: catOf(m?.dob ?? null, headline(m)),
+      cat: catOf(m?.dob ?? null),
       owner: (x.master_id && ownerByMaster.get(x.master_id)) || null,
       retained: retainedFor(x.master_id, m?.dob ?? null),
       keeper: /keeper/i.test(m?.primary_role ?? ""),
@@ -339,7 +341,7 @@ export async function loadOwnerPool({
       at: r.created_at,
       feePaid: r.fee_status === "verified",
       ageBand: band(r.dob ?? m?.dob ?? null),
-      cat: catOf(r.dob ?? m?.dob ?? null, headline(m)),
+      cat: catOf(r.dob ?? m?.dob ?? null),
       owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
       retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),

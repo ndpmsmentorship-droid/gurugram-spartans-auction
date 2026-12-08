@@ -66,6 +66,8 @@ for (const e of entries) {
   let mHits = masters.filter((m) => linkHit(m.cricheroes_link));
   if (!mHits.length && reg?.master_id) mHits = masters.filter((m) => m.id === reg.master_id);
   if (!mHits.length) mHits = masters.filter((m) => names.has(nameKey(m.full_name)));
+  // Two master rows with the same profile (a duplicate): the one this registration is linked to wins.
+  if (mHits.length > 1 && reg?.master_id && mHits.some((m) => m.id === reg.master_id)) mHits = mHits.filter((m) => m.id === reg.master_id);
   if (mHits.length > 1 || regHits.length > 1) {
     console.log(`SKIP ${e.ch_name} (${e.ch_id}): ambiguous — masters: ${mHits.map((m) => `${m.full_name} ${m.id}`).join(" | ")}; registrations: ${regHits.length}`);
     continue;

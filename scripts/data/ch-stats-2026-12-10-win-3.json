@@ -1,0 +1,96 @@
+{
+  "source": "Screen recording 2026-12-10 01:21 (Windows PC), CricHeroes profiles (Batting, Bowling, Fielding, Captain tabs and the two tags), read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked for all seven.",
+  "players": [
+    {
+      "ch_id": "154489", "ch_name": "Nikhil Raina", "names": ["Nikhil Raina"],
+      "link": "https://cricheroes.com/player-profile/154489/nikhil-raina",
+      "stats": {
+        "ch_tags": ["Destroyer", "Wildcard"],
+        "matches": 500, "innings": 475, "not_outs": 48, "runs": 21706, "highest": "220*", "bat_avg": 50.83, "bat_sr": 202.69,
+        "thirties": 95, "fifties": 107, "hundreds": 57, "fours": 2985, "sixes": 918, "ducks": 16, "bat_won": 363, "bat_lost": 132,
+        "bowl_innings": 186, "overs": 395.1, "maidens": 4, "wickets": 182, "bowl_runs": 3407, "best_bowling": "5/19", "three_w": 13, "five_w": 2,
+        "economy": 8.62, "bowl_sr": 13.03, "bowl_avg": 18.72, "wides": 125, "noballs": 17, "dot_balls": 985, "bowl_fours": 265, "bowl_sixes": 187,
+        "catches": 382, "caught_behind": 21, "run_outs": 55, "stumpings": 34, "assisted_run_outs": 17, "byes": 95,
+        "captain_matches": 15, "captain_toss_won": 5, "captain_win_pct": 73.33, "captain_loss_pct": 26.67
+      }
+    },
+    {
+      "ch_id": "21570504", "ch_name": "Nitin Gupta", "names": ["Nitin Gupta"],
+      "link": "https://cricheroes.com/player-profile/21570504/nitin-gupta",
+      "stats": {
+        "ch_tags": ["Classicist", "Aspirant"],
+        "matches": 93, "innings": 68, "not_outs": 11, "runs": 702, "highest": "72*", "bat_avg": 12.32, "bat_sr": 88.08,
+        "thirties": 4, "fifties": 2, "hundreds": 0, "fours": 70, "sixes": 5, "ducks": 10, "bat_won": 39, "bat_lost": 53,
+        "bowl_innings": 62, "overs": 162.0, "maidens": 0, "wickets": 44, "bowl_runs": 1702, "best_bowling": "3/11", "three_w": 3, "five_w": 0,
+        "economy": 10.51, "bowl_sr": 22.09, "bowl_avg": 38.68, "wides": 200, "noballs": 11, "dot_balls": 367, "bowl_fours": 175, "bowl_sixes": 55,
+        "catches": 9, "caught_behind": 0, "run_outs": 1, "stumpings": 0, "assisted_run_outs": 0, "byes": 1,
+        "captain_matches": 17, "captain_toss_won": 7, "captain_win_pct": 11.76, "captain_loss_pct": 88.24
+      }
+    },
+    {
+      "ch_id": "1874936", "ch_name": "Prashant Kakkar", "names": ["Prashant Kakkar"],
+      "link": "https://cricheroes.com/player-profile/1874936/prashant-kakkar",
+      "stats": {
+        "ch_tags": ["Hard Hitter"],
+        "matches": 230, "innings": 211, "not_outs": 39, "runs": 5048, "highest": "126", "bat_avg": 29.35, "bat_sr": 120.22,
+        "thirties": 37, "fifties": 19, "hundreds": 7, "fours": 619, "sixes": 118, "ducks": 19, "bat_won": 120, "bat_lost": 104,
+        "bowl_innings": 11, "overs": 24.0, "maidens": 1, "wickets": 8, "bowl_runs": 168, "best_bowling": "3/13", "three_w": 1, "five_w": 0,
+        "economy": 7.0, "bowl_sr": 18.0, "bowl_avg": 21.0, "wides": 10, "noballs": 4, "dot_balls": 68, "bowl_fours": 12, "bowl_sixes": 4,
+        "catches": 22, "caught_behind": 63, "run_outs": 6, "stumpings": 138, "assisted_run_outs": 28, "byes": 105,
+        "captain_matches": 11, "captain_toss_won": 9, "captain_win_pct": 50, "captain_loss_pct": 50
+      }
+    },
+    {
+      "ch_id": "8104964", "ch_name": "Raminder Singh Chahar", "names": ["Raminder Singh Chahar", "Ramindersinghchahar"], "share": "pCJK8e",
+      "link": "https://cricheroes.com/player-profile/8104964/raminder-singh-chahar",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Economist"],
+        "matches": 463, "innings": 337, "not_outs": 73, "runs": 6581, "highest": "104*", "bat_avg": 24.93, "bat_sr": 143.28,
+        "thirties": 52, "fifties": 32, "hundreds": 2, "fours": 674, "sixes": 289, "ducks": 30, "bat_won": 284, "bat_lost": 174,
+        "bowl_innings": 340, "overs": 1044.1, "maidens": 27, "wickets": 323, "bowl_runs": 6571, "best_bowling": "4/11", "three_w": 27, "five_w": 0,
+        "economy": 6.29, "bowl_sr": 19.4, "bowl_avg": 20.34, "wides": 260, "noballs": 25, "dot_balls": 3234, "bowl_fours": 722, "bowl_sixes": 135,
+        "catches": 195, "caught_behind": 2, "run_outs": 26, "stumpings": 13, "assisted_run_outs": 5, "byes": 12,
+        "captain_matches": 123, "captain_toss_won": 63, "captain_win_pct": 70.25, "captain_loss_pct": 29.75
+      }
+    },
+    {
+      "ch_id": "714692", "ch_name": "Saransh", "names": ["Saransh", "Saransh Sharma"], "share": "dekasy",
+      "link": "https://cricheroes.com/player-profile/714692/saransh",
+      "stats": {
+        "ch_tags": ["Classicist", "Wildcard"],
+        "matches": 153, "innings": 65, "not_outs": 26, "runs": 375, "highest": "24*", "bat_avg": 9.62, "bat_sr": 76.22,
+        "thirties": 0, "fifties": 0, "hundreds": 0, "fours": 32, "sixes": 5, "ducks": 9, "bat_won": 62, "bat_lost": 91,
+        "bowl_innings": 140, "overs": 390.4, "maidens": 6, "wickets": 131, "bowl_runs": 3276, "best_bowling": "5/12", "three_w": 16, "five_w": 1,
+        "economy": 8.39, "bowl_sr": 17.89, "bowl_avg": 25.01, "wides": 320, "noballs": 37, "dot_balls": 1039, "bowl_fours": 315, "bowl_sixes": 81,
+        "catches": 43, "caught_behind": 0, "run_outs": 16, "stumpings": 1, "assisted_run_outs": 1,
+        "captain_matches": 63, "captain_toss_won": 27, "captain_win_pct": 32.26, "captain_loss_pct": 67.74
+      }
+    },
+    {
+      "ch_id": "43827072", "ch_name": "Saurabh Malik", "names": ["Saurabh Malik", "Saurabh Choudhary"],
+      "link": "https://cricheroes.com/player-profile/43827072/saurabh-choudhary",
+      "stats": {
+        "ch_tags": ["Destroyer", "Aspirant"],
+        "matches": 65, "innings": 59, "not_outs": 5, "runs": 1242, "highest": "76", "bat_avg": 23.0, "bat_sr": 173.95,
+        "thirties": 10, "fifties": 7, "hundreds": 0, "fours": 92, "sixes": 100, "ducks": 3, "bat_won": 37, "bat_lost": 28,
+        "bowl_innings": 60, "overs": 184.5, "maidens": 2, "wickets": 55, "bowl_runs": 1656, "best_bowling": "3/12", "three_w": 3, "five_w": 0,
+        "economy": 8.96, "bowl_sr": 20.16, "bowl_avg": 30.11, "wides": 87, "noballs": 8, "dot_balls": 444, "bowl_fours": 192, "bowl_sixes": 52,
+        "catches": 31, "caught_behind": 0, "run_outs": 3, "stumpings": 0, "assisted_run_outs": 3,
+        "captain_matches": 17, "captain_toss_won": 8, "captain_win_pct": 70.59, "captain_loss_pct": 29.41
+      }
+    },
+    {
+      "ch_id": "9700175", "ch_name": "Shashi Sehrawat", "names": ["Shashi Sehrawat"],
+      "link": "https://cricheroes.com/player-profile/9700175/shashi-sehrawat",
+      "stats": {
+        "ch_tags": ["Accumulator", "Economist"],
+        "matches": 223, "innings": 104, "not_outs": 38, "runs": 742, "highest": "77", "bat_avg": 11.24, "bat_sr": 109.6,
+        "thirties": 2, "fifties": 1, "hundreds": 0, "fours": 78, "sixes": 12, "ducks": 12, "bat_won": 164, "bat_lost": 53,
+        "bowl_innings": 182, "overs": 532.3, "maidens": 7, "wickets": 210, "bowl_runs": 4335, "best_bowling": "4/7", "three_w": 23, "five_w": 0,
+        "economy": 8.14, "bowl_sr": 15.21, "bowl_avg": 20.64, "wides": 229, "noballs": 7, "dot_balls": 1268, "bowl_fours": 409, "bowl_sixes": 129,
+        "catches": 14, "caught_behind": 0, "run_outs": 3, "stumpings": 0, "assisted_run_outs": 1,
+        "captain_matches": 4, "captain_toss_won": 3, "captain_win_pct": 75, "captain_loss_pct": 25
+      }
+    }
+  ]
+}

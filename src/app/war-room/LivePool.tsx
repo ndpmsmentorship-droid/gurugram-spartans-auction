@@ -6,6 +6,7 @@ import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
 import AgeChart, { emptyAgeCounts } from "@/components/AgeChart";
+import { recsClosed } from "@/lib/auction/recommend-rules";
 
 // Season 2 registrations as they come in, with the league's call on each:
 // new, one check done, in the pool, or rejected. Refreshes every 30 s.
@@ -178,6 +179,9 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
       <button type="button" disabled={busy} onClick={() => send(false)} className="text-[0.625rem] text-muted underline">Withdraw</button>
       {err && <span className="text-[0.625rem] text-red-deep">{err}</span>}
     </span>
+  ) : recsClosed(team) ? (
+    // Closed by the League for this franchise (Nikhil, 9 Dec 2026); the route refuses it too.
+    <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 text-[0.65rem] text-muted">Recommendations closed</span>
   ) : (
     <span className="flex flex-col items-end gap-0.5">
       <button type="button" disabled={busy} onClick={() => send(true)} className="rounded-full bg-ink px-3 py-1.5 text-[0.75rem] font-semibold text-white disabled:opacity-50">
@@ -379,7 +383,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {team ? " Each franchise can recommend up to two players who need it, and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
+        {team ? " Each franchise can recommend up to two players who need it (a retained player who still needs one counts as one of the two), and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

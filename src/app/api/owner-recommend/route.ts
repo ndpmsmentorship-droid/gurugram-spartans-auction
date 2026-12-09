@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { ownTeam } from "@/lib/auction/owner-team";
 import { DEMO_DIVISION } from "@/lib/auction/target";
 import { logOwnerActivity } from "@/lib/owner-activity";
+import { REC_LIMIT, recsClosed, sameTeam } from "@/lib/auction/recommend-rules";
 
 // An owner recommends (or withdraws a recommendation for) a player whose corporate profiling asked for a
 // franchise owner's recommendation (Nikhil, 23 Nov 2026). One per team per player; the league admin sees
@@ -27,14 +28,17 @@ export async function POST(req: Request) {
     await logOwnerActivity(profile, "withdraw", await regName(sb, id));
     return Response.json({ ok: true, on: false });
   }
+  // The League closed some franchises' recommendations outright (Nikhil, 9 Dec 2026).
+  if (recsClosed(team.name))
+    return Response.json({ error: `Recommendations are closed for ${team.name} by the League. You can still withdraw one you made.` }, { status: 409 });
   const { data: reg } = await sb.from("registrations").select("status").eq("id", id).maybeSingle();
   if (reg?.status !== "under_review") return Response.json({ error: "This player doesn't need a recommendation." }, { status: 409 });
-  // Up to two recommendations per franchise (rule book 2.29, Nikhil 9 Dec 2026): withdraw one to pick another.
-  const { data: held } = await sb.from("owner_recommendations").select("registration_id").eq("team_id", team.id).neq("registration_id", id);
-  if ((held?.length ?? 0) >= 2) {
-    const names = (await Promise.all(held.map((h: { registration_id: string }) => regName(sb, h.registration_id)))).filter(Boolean);
+  // Up to two per franchise (rule book 2.29, Nikhil 9 Dec 2026), counting the players it recommended AND any player it
+  // retained who still needs a recommendation (Nikhil, 9 Dec): withdraw one to pick another.
+  const used = await recommendationsUsed(sb, team, id);
+  if (used.length >= REC_LIMIT) {
     return Response.json(
-      { error: `Each franchise can recommend two players, and you've recommended ${names.length ? names.join(" and ") : "two already"}. Withdraw one of them first.` },
+      { error: `Each franchise can recommend two players, and ${team.name} has used both: ${used.join(" and ")}. Withdraw one of them first.` },
       { status: 409 },
     );
   }
@@ -45,6 +49,34 @@ export async function POST(req: Request) {
   if (error) return Response.json({ error: "Couldn't save the recommendation. Please try again." }, { status: 500 });
   await logOwnerActivity(profile, "recommend", await regName(sb, id));
   return Response.json({ ok: true, on: true });
+}
+
+// What counts against a franchise's two (leaving out `except`, the player being recommended now): every player it
+// recommended, plus every player it retained (owners-private/retentions.json) whose registration still sits in
+// "recommendation required", unless that player is already one of its recommendations. Returns names for the message.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function recommendationsUsed(sb: any, team: { id: string; name: string }, except: string): Promise<string[]> {
+  const { data: held } = await sb.from("owner_recommendations").select("registration_id").eq("team_id", team.id).neq("registration_id", except);
+  const recIds = new Set<string>(((held ?? []) as { registration_id: string }[]).map((h) => h.registration_id));
+  let retained: string[] = [];
+  try {
+    const { data: f } = await sb.storage.from("owners-private").download("retentions.json");
+    const j = f ? (JSON.parse(await f.text()) as Record<string, { retained?: string[] }>) : {};
+    retained = Object.entries(j).find(([t]) => sameTeam(t, team.name))?.[1]?.retained ?? [];
+  } catch {}
+  const extra: string[] = [];
+  if (retained.length) {
+    const { data: rs } = await sb
+      .from("registrations")
+      .select("id, full_name")
+      .eq("season", "SDLL-S2")
+      .eq("status", "under_review")
+      .in("master_id", retained);
+    for (const r of (rs ?? []) as { id: string; full_name: string }[])
+      if (r.id !== except && !recIds.has(r.id)) extra.push(`${r.full_name} (retained)`);
+  }
+  const names = await Promise.all([...recIds].map((rid) => regName(sb, rid)));
+  return [...names.map((n) => n ?? "a player"), ...extra];
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

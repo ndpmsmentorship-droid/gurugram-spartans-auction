@@ -1,0 +1,14 @@
+// Owner recommendations (rule book 2.29-2.30). Plain module: the Live pool (client) and the recommend
+// route (server) both read it. playful-site keeps a copy in src/lib/recommend-rules.ts for /admin:
+// change both together.
+
+// Each franchise may recommend up to two players (rule book 2.29, Nikhil 9 Dec 2026).
+export const REC_LIMIT = 2;
+
+// Franchises whose recommendations the League has closed (Nikhil, 9 Dec 2026): no new recommendation,
+// whatever the count. Withdrawing one still works.
+export const RECS_CLOSED = ["ACCI", "Goan Monks"];
+
+const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+export const sameTeam = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && key(a) === key(b);
+export const recsClosed = (team: string | null | undefined) => RECS_CLOSED.some((t) => sameTeam(t, team));

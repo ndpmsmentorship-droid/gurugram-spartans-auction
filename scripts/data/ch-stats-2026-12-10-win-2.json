@@ -1,0 +1,44 @@
+{
+  "source": "Screen recording 2026-12-10 01:18 (Windows PC), CricHeroes profiles (Batting, Bowling, Fielding, Captain tabs and the two tags), read by Claude. Batting avg = runs / (innings - not outs) and bowling avg = runs / wickets checked for all three.",
+  "players": [
+    {
+      "ch_id": "13619012", "ch_name": "Kanishk Sheel", "names": ["Kanishk Sheel"],
+      "link": "https://cricheroes.com/player-profile/13619012/kanishk-sheel",
+      "stats": {
+        "ch_tags": ["Steady Batter", "Wildcard"],
+        "matches": 96, "innings": 55, "not_outs": 4, "runs": 267, "highest": "30", "bat_avg": 5.24, "bat_sr": 70.26,
+        "thirties": 1, "fifties": 0, "hundreds": 0, "fours": 13, "sixes": 0, "ducks": 17, "bat_won": 56, "bat_lost": 38,
+        "bowl_innings": 72, "overs": 192.5, "maidens": 0, "wickets": 79, "bowl_runs": 2133, "best_bowling": "5/33", "three_w": 6, "five_w": 1,
+        "economy": 11.06, "bowl_sr": 14.65, "bowl_avg": 27.0, "wides": 51, "noballs": 2, "dot_balls": 329, "bowl_fours": 138, "bowl_sixes": 151,
+        "catches": 3, "caught_behind": 0, "run_outs": 0, "stumpings": 0, "assisted_run_outs": 1,
+        "captain_matches": 54, "captain_toss_won": 27, "captain_win_pct": 66.04, "captain_loss_pct": 33.96
+      }
+    },
+    {
+      "ch_id": "360226", "ch_name": "kuku diwan", "names": ["Kuldeep Diwan", "kuku diwan"], "share": "rAcdw8",
+      "link": "https://cricheroes.com/player-profile/360226/kuku-diwan",
+      "stats": {
+        "ch_tags": ["Destroyer", "Spearhead"],
+        "matches": 593, "innings": 386, "not_outs": 89, "runs": 8646, "highest": "137*", "bat_avg": 29.11, "bat_sr": 160.23,
+        "thirties": 59, "fifties": 49, "hundreds": 4, "fours": 642, "sixes": 594, "ducks": 31, "bat_won": 421, "bat_lost": 165,
+        "bowl_innings": 516, "overs": 1759.4, "maidens": 43, "wickets": 762, "bowl_runs": 12319, "best_bowling": "6/8", "three_w": 97, "five_w": 10,
+        "economy": 7.0, "bowl_sr": 13.86, "bowl_avg": 16.17, "wides": 321, "noballs": 42, "dot_balls": 4949, "bowl_fours": 1035, "bowl_sixes": 502,
+        "catches": 276, "caught_behind": 0, "run_outs": 35, "stumpings": 0, "assisted_run_outs": 11, "byes": 4,
+        "captain_matches": 2, "captain_toss_won": 2, "captain_win_pct": 50, "captain_loss_pct": 50
+      }
+    },
+    {
+      "ch_id": "889349", "ch_name": "Monu Thapa", "names": ["Monu Thapa"],
+      "link": "https://cricheroes.com/player-profile/889349/monu-thapa",
+      "stats": {
+        "ch_tags": ["Hard Hitter", "Spearhead"],
+        "matches": 601, "innings": 438, "not_outs": 127, "runs": 9924, "highest": "119", "bat_avg": 31.91, "bat_sr": 155.48,
+        "thirties": 76, "fifties": 45, "hundreds": 4, "fours": 700, "sixes": 714, "ducks": 30, "bat_won": 425, "bat_lost": 171,
+        "bowl_innings": 522, "overs": 1664.1, "maidens": 36, "wickets": 664, "bowl_runs": 11007, "best_bowling": "6/7", "three_w": 68, "five_w": 10,
+        "economy": 6.61, "bowl_sr": 15.04, "bowl_avg": 16.58, "wides": 205, "noballs": 7, "dot_balls": 4380, "bowl_fours": 829, "bowl_sixes": 413,
+        "catches": 116, "caught_behind": 2, "run_outs": 14, "stumpings": 2, "assisted_run_outs": 10,
+        "captain_matches": 43, "captain_toss_won": 23, "captain_win_pct": 59.52, "captain_loss_pct": 40.48
+      }
+    }
+  ]
+}

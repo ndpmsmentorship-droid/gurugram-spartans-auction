@@ -50,7 +50,7 @@ tr:nth-child(even) td{background:var(--tile)}
 <div class="k">Shanti Devi Legends League &middot; Season 2</div>
 <h1>Rules &amp; Regulations</h1>
 <div class="s">The official rule book of SLL-2, organised by Playful Ventures Private Limited</div>
-<div class="ed">Issued 3 November 2026 &middot; amended 27 November 2026 (registration and freeze date moved to 7 December 2026) &middot; applies to the 2027 season</div>
+<div class="ed">Issued 3 November 2026 &middot; amended 27 November 2026 (registration and freeze date moved to 7 December 2026) &middot; amended 9 December 2026 (SPI skill scores from z-scores instead of percentiles, fielding weight 5%: clauses 2.4, 2.7, 2.9, 2.10, 2.18) &middot; applies to the 2027 season</div>
 </div>
 
 <div class="toc">
@@ -97,12 +97,12 @@ tr:nth-child(even) td{background:var(--tile)}
 <div class="cl"><div class="n">2.3</div><div>Figures are read on the freeze date, 7 December 2026. Matches played after that date do not count. The League reads CricHeroes figures from each player&rsquo;s own link.</div></div>
 
 <h3>Small samples</h3>
-<div class="cl"><div class="n">2.4</div><div>A record is a <span class="def">small sample</span> when it is below 30% of the pool median: fewer than 30% of the median player&rsquo;s matches for batting, or 30% of the median player&rsquo;s wickets for bowling. A small-sample skill receives a standard low score of 10 out of 100 instead of its percentile.</div></div>
+<div class="cl"><div class="n">2.4</div><div>A record is a <span class="def">small sample</span> when it is below 30% of the pool median: fewer than 30% of the median player&rsquo;s matches for batting, or 30% of the median player&rsquo;s wickets for bowling. A small-sample skill receives a standard low score of 10 out of 100 instead of its calculated score, and its figures are left out when the pool average and spread in clause 2.7 are worked out.</div></div>
 <div class="cl"><div class="n">2.5</div><div>The cut-off uses the median because a few very long careers pull the average up, and it moves with each season&rsquo;s pool. On the league&rsquo;s 1,000-player database at 3 November 2026 it falls at 101 matches (89 players below, 9%) and 56 wickets (205 players below, 21%).</div></div>
 <div class="cl"><div class="n">2.6</div><div>A player with no record is <span class="def">Unrated</span>, is placed in Category B, and may be moved by the grading panel after a trial or other evidence.</div></div>
 
 <h3>Skill scores</h3>
-<div class="cl"><div class="n">2.7</div><div>Each figure is converted to a percentile within the whole pool (0 = lowest, 100 = highest). For economy and bowling average, lower is better, so the order is reversed.
+<div class="cl"><div class="n">2.7</div><div>Each figure is converted to a <span class="def">z-score</span>: how many standard deviations it lies above or below the pool average, capped at 3 either way. For economy and bowling average, lower is better, so the sign is reversed. Each skill&rsquo;s weighted z-score is then put on a 0&ndash;100 scale: 50 is the pool average, 100 is 3 standard deviations above it and 0 is 3 below. Unlike a percentile, a z-score keeps the size of a player&rsquo;s lead, so a clearly exceptional record is credited as such.
 <table><thead><tr><th>Score</th><th>Built from</th><th>Weights</th></tr></thead><tbody>
 <tr><td>Batting (Bat)</td><td>Batting average &middot; strike rate &middot; boundary %</td><td>40% &middot; 30% &middot; 30%</td></tr>
 <tr><td>Bowling (Bowl)</td><td>Wickets per match &middot; economy &middot; bowling average</td><td>40% &middot; 30% &middot; 30%</td></tr>
@@ -113,7 +113,7 @@ tr:nth-child(even) td{background:var(--tile)}
 <h3>Role</h3>
 <div class="cl"><div class="n">2.9</div><div>Each player&rsquo;s role is set from the two main scores:
 <table><thead><tr><th>Role</th><th>Rule</th></tr></thead><tbody>
-<tr><td>All-rounder</td><td>Bat &ge; 60 and Bowl &ge; 60 (top 40% of the pool in both)</td></tr>
+<tr><td>All-rounder</td><td>Bat &ge; 60 and Bowl &ge; 60 (well above the pool average in both)</td></tr>
 <tr><td>Batter</td><td>Not an all-rounder, and Bat &ge; Bowl</td></tr>
 <tr><td>Bowler</td><td>Not an all-rounder, and Bowl &gt; Bat</td></tr>
 <tr><td>Wicket-keeper</td><td>A flag added to the role when the player keeps</td></tr>
@@ -122,7 +122,7 @@ Where the two scores are within 2 points, the role declared on registration deci
 
 <h3>The SPI score</h3>
 <div class="cl"><div class="n">2.10</div><div>The SPI score is calculated as:
-<div class="f">SPI = 10 × ( 0.70 × max(Bat, Bowl) + 0.20 × min(Bat, Bowl) + 0.10 × Fld )</div>
+<div class="f">SPI = 10 × ( 0.75 × max(Bat, Bowl) + 0.20 × min(Bat, Bowl) + 0.05 × Fld )</div>
 Ties are split by career matches (more first), then by registration date (earlier first).</div></div>
 
 <h3>Ranks and age brackets</h3>
@@ -141,9 +141,9 @@ bracket A = 105 × (players in bracket ÷ players in both brackets)</div></div><
 <h3>Worked example</h3>
 <div class="cl"><div class="n">2.18</div><div>Three illustrative 40-and-over players, none a small sample:
 <table><thead><tr><th>Player</th><th>Bat</th><th>Bowl</th><th>Fld</th><th>Role</th><th>SPI</th></tr></thead><tbody>
-<tr><td>Player X</td><td>92</td><td>18</td><td>55</td><td>Batter</td><td>10 × (64.4 + 3.6 + 5.5) = 735</td></tr>
-<tr><td>Player Y</td><td>71</td><td>74</td><td>60</td><td>All-rounder</td><td>10 × (51.8 + 14.2 + 6.0) = 720</td></tr>
-<tr><td>Player Z</td><td>22</td><td>88</td><td>40</td><td>Bowler</td><td>10 × (61.6 + 4.4 + 4.0) = 700</td></tr>
+<tr><td>Player X</td><td>92</td><td>18</td><td>55</td><td>Batter</td><td>10 × (69.0 + 3.6 + 2.75) = 754</td></tr>
+<tr><td>Player Y</td><td>71</td><td>74</td><td>60</td><td>All-rounder</td><td>10 × (55.5 + 14.2 + 3.0) = 727</td></tr>
+<tr><td>Player Z</td><td>22</td><td>88</td><td>40</td><td>Bowler</td><td>10 × (66.0 + 4.4 + 2.0) = 724</td></tr>
 </tbody></table></div></div>
 
 <h3>Governance</h3>

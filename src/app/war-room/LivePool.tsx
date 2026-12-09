@@ -159,7 +159,7 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const send = async (on: boolean) => {
-    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend only one player.`)) return;
+    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend up to two players.`)) return;
     setBusy(true);
     setErr(null);
     const r = await fetch("/spartansscout/api/owner-recommend", {
@@ -379,7 +379,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {team ? " Each franchise can recommend one player who needs it, and may retain him if approved (rule book 2.30); the league makes the final call." : ""}
+        {team ? " Each franchise can recommend up to two players who need it, and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

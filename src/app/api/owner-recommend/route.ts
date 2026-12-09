@@ -29,12 +29,12 @@ export async function POST(req: Request) {
   }
   const { data: reg } = await sb.from("registrations").select("status").eq("id", id).maybeSingle();
   if (reg?.status !== "under_review") return Response.json({ error: "This player doesn't need a recommendation." }, { status: 409 });
-  // One recommendation per franchise (rule book 2.29, Nikhil 9 Dec 2026): withdraw the current one to pick another.
+  // Up to two recommendations per franchise (rule book 2.29, Nikhil 9 Dec 2026): withdraw one to pick another.
   const { data: held } = await sb.from("owner_recommendations").select("registration_id").eq("team_id", team.id).neq("registration_id", id);
-  if (held?.length) {
-    const other = await regName(sb, held[0].registration_id);
+  if ((held?.length ?? 0) >= 2) {
+    const names = (await Promise.all(held.map((h: { registration_id: string }) => regName(sb, h.registration_id)))).filter(Boolean);
     return Response.json(
-      { error: `Each franchise can recommend one player, and you've recommended ${other ?? "another player"}. Withdraw that recommendation first.` },
+      { error: `Each franchise can recommend two players, and you've recommended ${names.length ? names.join(" and ") : "two already"}. Withdraw one of them first.` },
       { status: 409 },
     );
   }

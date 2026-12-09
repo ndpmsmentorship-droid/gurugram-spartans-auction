@@ -541,7 +541,6 @@ function RulesCheck({ xii, owners }: { xii: { p: PoolEntry | undefined; i: numbe
   const mid = ps.filter((x) => x.p.ageBand === "35–39").length;
   const legends = ps.filter((x) => x.p.cat === "Legend");
   const noDob = ps.filter((x) => !x.p.ageBand).length;
-  const ownerU35 = owners.filter((o) => o.ageBand === "Under 35");
   const rows: { ok: boolean; text: string; head?: string }[] = [
     { ok: all.length === SLOTS.length, text: `Squad: ${all.length} of 18 — a squad of 18 is mandatory`, head: "Squad of 18" },
     { ok: squadLeg === 2, text: `Legends in the squad: ${squadLeg} of 2 (two are mandatory)` },
@@ -551,7 +550,6 @@ function RulesCheck({ xii, owners }: { xii: { p: PoolEntry | undefined; i: numbe
     { ok: legends.length >= 1, text: `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)` },
     ...(legends.length ? [{ ok: legends.every((x) => x.i <= 3), text: "A Legend must bat in the top 4" }] : []),
     { ok: true, text: "A cap: at most 5 Category A in the XII, whatever their age — checked once SPI grades are out" },
-    ...(ownerU35.length ? [{ ok: false, text: `No owner may be under 35: ${ownerU35.map((o) => o.name).join(", ")}` }] : []),
   ];
   return (
     <div className="rounded-[14px] border border-line bg-surface px-3 py-2.5">

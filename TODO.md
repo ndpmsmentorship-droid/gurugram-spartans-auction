@@ -12,11 +12,22 @@ Strikers 3, everyone else 0.
 - [ ] Haryana Hammers have 5 recommendations (Himanshu Sharma, Dinesh kumar Dhanerwal, Ombir Singh [already approved + retained],
       Surjeet Singh, Ankit Kumar): which two stand? Withdraw the rest (made before the two-per-team rule)
 - [ ] Lucknow Strikers have 3 (Rajbir, Ranjeet Kasana, Praveen): which two stand?
-- [ ] Should "Under 500 · vetted" retentions count against the two as well? The retention mail allowed ONE LinkedIn exception
+- [x] Lucknow (Nikhil, 9 Dec): Hitesh Yadav = their recommended retention (counts as one of the two, retentions.json "recommended"); Rohan Diwakar fine
+- [ ] Should "Under 500 · vetted" retentions count against the two as well (other teams)? The retention mail allowed ONE LinkedIn exception
       per team; two each at Haryana Hammers (Ombir Singh, Vipul Sharma), Jaipur Blasters (Hemant Balyan, Sunil Singh Chauhan),
       Lucknow Strikers (Hitesh Yadav, Rohan Diwakar); one each at ACCI, Tokyo Drifters, UP Chandigarh Warriors
 - [ ] Goan Monks: no retentions on file (`owners-private/retentions.json`): have they sent their list? Deadline was Wed 9 Dec 11:59 pm
 - [ ] Sunil Kumar V: marked Under 500 · vetted 9 Dec; accounts to verify his fee (UTR 133868972811), then he enters the pool
+
+## 🔴 NO A+ + KIT (Nikhil, 9 Dec 2026)
+- [ ] Deploy playful-site (rules page + PDF, /showcase, decks, /admin tally, kit mailer): `npx vercel deploy --prod --yes`
+- [ ] Legend cut-off average 15? Nikhil to look at the 36 pool players averaging under 15, then decide (rule 8.8 unchanged till then)
+- [ ] Record the new Playing Combination video (script: Downloads/SDLL/SLL-2 Playing Combination - script v2 (9 Dec 2026).md); check the Legends + Recommendations videos for A+ lines
+- [ ] Live auction engine for SLL-2: SDLL_RULES + database auction_rules still Season 1 (A+ etc.): align to Legend / A / B before 19 Dec
+- [ ] Clean or delete the stale rule drafts in docs/rules/ (still say A+)
+- [ ] Team kit mails: reply-by date from Nikhil, then send per team (`kinds=kit`), then remove the temporary route
+- [ ] Kit gaps: Tokyo #6 twice (Vikram Chadha, Saurabh Anand), Jasneet #611; Ayush Jagga no kit details; Sameer Bhalla, Aditya Sharma, Sunil Bansal, Nikhil Raina not registered
+- [ ] Five places short: Gurugram Gladiators 4/5, Delhi Giants 2/5, Goan Monks 2/5, Punjab Royals Legends 2/5; Franchise 10 not on the directory
 
 ## ✅ DONE 4 Dec 2026
 - [x] Owners' Circle tab (photos, intros, phone/WhatsApp/email; contacts in private bucket owners-private, never git) — Ravinder Nandal added to Punjab Royals

@@ -73,10 +73,9 @@ export function RetainedChip({ team }: { team: string | null }) {
   );
 }
 
-// Category per the SLL-2 rules: under 35 = A+; Legend = 55+ on 31 Jul 2027 (SPI-rank Legends added once the pool is final);
-// everyone else A or B by SPI rank once grading is published ("A/B · SPI pending" until then).
+// Category per the SLL-2 rules: Legend = 55+ on 31 Jul 2027 (SPI-rank Legends added once the pool is final); everyone
+// else, under 35 included (9 Dec 2026), A or B by SPI rank in his age bracket once grading is published ("A/B · SPI pending" until then).
 const CAT_STYLE: Record<Category, { bg: string; fg: string; label: string; title: string }> = {
-  "A+": { bg: "#0b1630", fg: "#fff", label: "A+", title: "Category A+ — every player under 35 on 31 Jul 2027" },
   Legend: { bg: "var(--gold)", fg: "#fff", label: "Legend", title: "Legend — aged 55+ on 31 July 2027. The lowest-ranked SPI players are added once the final pool is confirmed" },
   "A/B": { bg: "transparent", fg: "var(--muted)", label: "A/B · SPI pending", title: "A or B by SPI rank in his age bracket, published after registration closes" },
 };
@@ -170,12 +169,11 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
       {
         mark: (
           <span className="flex flex-wrap gap-1">
-            <CategoryChip cat="A+" />
             <CategoryChip cat="Legend" />
           </span>
         ),
         name: "Category",
-        text: "Under 35 is A+. Legend: 55+ on 31 July 2027 (SPI-rank Legends added once the pool is final). Others A or B once SPI is out.",
+        text: "Legend: 55+ on 31 July 2027 (SPI-rank Legends added once the pool is final). Everyone else is A or B once SPI is out, graded within his age bracket.",
       },
       { mark: <OwnerChip team="Team" />, name: "Owner", text: "Plays for his own franchise; placed in its XII first." },
       { mark: <RetainedChip team="Team" />, name: "Retained", text: "Kept by his franchise before the auction; not up for bidding." },

@@ -5,14 +5,14 @@
 // Age = completed years on Sat 31 Jul 2027 (Rule 3.1). Brand kit v2 "Midnight Stadium": crimson bars,
 // royal blue ONLY for Under 35, midnight target line, gold hatch for the 15% spare.
 // Targets: 12 auction teams × squad of 18 = 216 (Rule 4). 14 teams play, but the 2 Diplomat teams
-// don't take part in the auction (Nikhil, 3 Dec 2026). Under 35 = 2 A+ per squad, 35–39 ≈ 6 per squad
+// don't take part in the auction (Nikhil, 3 Dec 2026). Under 35 ≈ 2 per squad (max 1 in the XII), 35–39 ≈ 6 per squad
 // (max 4 in the XII), 40+ = the rest incl. Legends; +15% so the auction has unsold depth.
 export type AgeBandKey = "Under 35" | "35–39" | "40+";
 export type AgeCounts = Record<AgeBandKey, { paid: number; unpaid: number }>;
 
 export const AGE_TEAMS = 12;
 export const AGE_TARGETS: { k: AgeBandKey; sub: string; need: number; spare: number }[] = [
-  { k: "Under 35", sub: "All A+", need: 24, spare: 28 },
+  { k: "Under 35", sub: "A / B", need: 24, spare: 28 },
   { k: "35–39", sub: "A / B", need: 72, spare: 83 },
   { k: "40+", sub: "A / B · Legends", need: 120, spare: 138 },
 ];

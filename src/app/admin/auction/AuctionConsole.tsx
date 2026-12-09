@@ -121,7 +121,7 @@ export default function AuctionConsole({
       </div>
       <p className="rounded-lg border border-border bg-wash px-3 py-2 text-xs leading-relaxed text-muted">
         Squad {SQUAD_MIN}–{SQUAD_MAX} (incl. owners &amp; retained) · base{" "}
-        {(["A+", "A", "B", "Special"] as const).map((c) => `${catLabel(c)} ${inr(DEFAULT_RULES.base[c])}`).join(" / ")} · max bid {inr(MAX_BID)}
+        {(LEAGUE === "uscl" ? (["A+", "A", "B", "Special"] as const) : (["A", "B", "Special"] as const)).map((c) => `${catLabel(c)} ${inr(DEFAULT_RULES.base[c])}`).join(" / ")} · max bid {inr(MAX_BID)}
       </p>
 
       {LEAGUE === "uscl" && <RtmPanel teams={teams} players={players} lastSoldId={lastSoldId} />}
@@ -255,8 +255,8 @@ export default function AuctionConsole({
               <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                 <Chip label={`Squad ${roster.length}/${SQUAD_MAX}`} warn={roster.length > SQUAD_MAX} />
                 <Chip
-                  label={`A+/A: ${aCount}/${DEFAULT_RULES.cap["A+"] + DEFAULT_RULES.cap.A}`}
-                  warn={aCount > DEFAULT_RULES.cap["A+"] + DEFAULT_RULES.cap.A}
+                  label={LEAGUE === "uscl" ? `A+/A: ${aCount}/${DEFAULT_RULES.cap["A+"] + DEFAULT_RULES.cap.A}` : `A: ${aCount}/${DEFAULT_RULES.cap.A}`}
+                  warn={aCount > (LEAGUE === "uscl" ? DEFAULT_RULES.cap["A+"] : 0) + DEFAULT_RULES.cap.A}
                 />
                 <Chip label={hasLegend ? `${catLabel("Special")} ✓` : `${catLabel("Special")} —`} warn={false} />
               </div>

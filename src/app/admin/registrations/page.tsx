@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SEASON, BUCKET } from "@/app/register/shared";
 import { addToPool, addAllApprovedToPool, removeFromPool } from "./actions";
+import { LEAGUE } from "@/lib/league";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,8 @@ export const dynamic = "force-dynamic";
 // step that puts them into the auction pool with a category. Review, fees,
 // vetting and exports are on the league admin (playfulventures.co.in/admin).
 const LEAGUE_ADMIN = "https://playfulventures.co.in/admin";
-const CATEGORIES = ["A+", "A", "B", "Special"];
+// SLL-2 has no category above A (Nikhil, 9 Dec 2026); USCL keeps A+.
+const CATEGORIES = LEAGUE === "uscl" ? ["A+", "A", "B", "Special"] : ["A", "B", "Special"];
 const chId = (link: string | null | undefined) =>
   link?.match(/player-profile\/(\d+)/)?.[1] ?? link?.match(/\/(\d{4,})(?:\/|$)/)?.[1] ?? null;
 const nameKey = (n: string | null | undefined) => (n ?? "").toLowerCase().replace(/\s+/g, " ").trim();

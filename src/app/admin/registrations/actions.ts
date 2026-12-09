@@ -30,7 +30,8 @@ const db = () => createAdminClient() as unknown as { from: (t: string) => any };
 // duplicated.
 
 const PUBLIC_PHOTOS = "player-photos";
-const CATEGORIES = ["A+", "A", "B", "Special"];
+// SLL-2 has no category above A (Nikhil, 9 Dec 2026); USCL keeps A+.
+const CATEGORIES = LEAGUE === "uscl" ? ["A+", "A", "B", "Special"] : ["A", "B", "Special"];
 
 const BAT_STYLE: Record<string, string> = {
   "Left Hand Batsman": "Left-hand bat",

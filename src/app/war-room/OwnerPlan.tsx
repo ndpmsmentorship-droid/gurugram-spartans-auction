@@ -105,9 +105,9 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
           <Tile k="Max safe bid" v={inr(maxSafe)} sub={`keeps ${Math.max(0, target - mine.length - 1)} slots at ${inr(floor)}`} strong />
         </div>
         {sll2 ? (
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Tile k="Squad" v={`${mine.length}/${SLL2_SQUAD.size}`} sub="rules: squad of 18" compact />
-            {(["Legend", "A+", "A", "B"] as const).map((c) => {
+            {(["Legend", "A", "B"] as const).map((c) => {
               const have = cats[c === "Legend" ? "Special" : c] ?? 0;
               return <Tile key={c} k={c} v={`${have}/${SLL2_SQUAD.mix[c]}`} sub={`base ${inr(SLL2_SQUAD.base[c])}`} warn={have > SLL2_SQUAD.mix[c]} compact />;
             })}

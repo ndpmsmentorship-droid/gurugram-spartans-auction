@@ -340,21 +340,20 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
   const all = placed.map((id) => (id ? byId.get(id) : undefined)).filter(Boolean) as Row[];
   const cnt = (f: (p: Row) => boolean) => xi.filter(f).length;
   const u35 = cnt((p) => p.ageBand === "Under 35"), mid = cnt((p) => p.ageBand === "35–39"), noDob = cnt((p) => !p.ageBand);
-  const sqU35 = all.filter((p) => p.ageBand === "Under 35").length, sqLeg = all.filter((p) => p.cat === "Legend").length;
+  const sqLeg = all.filter((p) => p.cat === "Legend").length;
   const legends = placed.slice(0, XII).map((id, i) => ({ p: id ? byId.get(id) : undefined, i })).filter((x) => x.p?.cat === "Legend");
   const ownU35 = owners.filter((o) => o.ageBand === "Under 35");
   const rules: [boolean | null, string][] = [
     [null, "Squad of 18"],
     [all.length === SLOTS.length, `Squad: ${all.length} of 18, a squad of 18 is mandatory`],
     [sqLeg === 2, `Legends in the squad: ${sqLeg} of 2 (two are mandatory)`],
-    [sqU35 <= 2, `A+ (under 35) in the squad: ${sqU35} of 2`],
-    [true, "A 6 · B 8 in the squad, checked once SPI grades are out"],
+    [true, "A up to 6 · B up to 10 in the squad, checked once SPI grades are out"],
     [null, "Playing XII (slots 1–12)"],
-    [u35 <= 1, `Under 35 (A+): ${u35} of max 1`],
+    [u35 <= 1, `Under 35: ${u35} of max 1`],
     [mid <= 4, `Aged 35–39: ${mid} of max 4`],
     [legends.length >= 1, `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)`],
     ...(legends.length ? [[legends.every((x) => x.i <= 3), "A Legend must bat in the top 4"] as [boolean, string]] : []),
-    [true, "A cap: at most 6 A (an A+ counts as 2), checked once SPI grades are out"],
+    [true, "A cap: at most 5 Category A in the XII, whatever their age, checked once SPI grades are out"],
     ...(ownU35.length ? [[false, `No owner may be under 35: ${ownU35.map((o) => o.name).join(", ")}`] as [boolean, string]] : []),
   ];
   const pinned = pins.map((id) => byId.get(id)).filter(Boolean) as Row[];

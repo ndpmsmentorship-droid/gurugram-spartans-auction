@@ -14,11 +14,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export type PoolStatus = "unpaid" | "new" | "fee_pending" | "profiling_pending" | "pool" | "rejected";
 // SLL-2 Rules, Article 2 (SPI): age = completed years on Sat 31 Jul 2027 (cut-off moved from 7 Mar 2027, Nikhil 8 Dec 2026).
 export type AgeBand = "Under 35" | "35–39" | "40+";
-// Category from the rules: every under-35 is A+. Legend (rule 2.17, amended 8 Dec 2026): (b) aged 55+ on
+// Category from the rules. Legend (rule 2.17, amended 8 Dec 2026): (b) aged 55+ on
 // 31 July 2027 (since 8 Dec the same date as AGE_CUTOFF), or (a) the lowest-ranked on the Overall SPI Index.
 // Only (b) is marked here: the number of SPI Legends is set once the final pool is confirmed (Nikhil, 8 Dec).
-// 35–39 and 40+ split A / B by SPI rank, published after registration closes — until then "A/B" (SPI pending).
-export type Category = "A+" | "Legend" | "A/B";
+// Everyone else, in every age bracket (Under 35 included since 9 Dec 2026: no category above A), splits A / B by
+// SPI rank within the bracket, published after registration closes — until then "A/B" (SPI pending).
+export type Category = "Legend" | "A/B";
 export const AGE_CUTOFF = "2027-07-31";
 export const LEGEND_AGE_CUTOFF = "2027-07-31";
 // League decisions on one player's age bracket, whatever his date of birth gives (keyed by player_master id).
@@ -272,7 +273,6 @@ export async function loadOwnerPool({
   const catOf = (dob: string | null): Category | null => {
     const y = ageOn(dob);
     if (y == null) return null;
-    if (y < 35) return "A+";
     if ((ageOn(dob, LEGEND_AGE_CUTOFF) ?? 0) >= LEGEND_MIN_AGE) return "Legend";
     return "A/B";
   };

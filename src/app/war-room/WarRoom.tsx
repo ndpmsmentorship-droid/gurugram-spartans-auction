@@ -202,7 +202,8 @@ export function parsePoolQuery(raw: string): { filters: QF[]; name: string; affo
   const name = t.replace(STOP, " ").replace(/[^a-z .]/g, " ").replace(/\s+/g, " ").trim();
   return { filters, name, afford, wish };
 }
-const SEARCH_EXAMPLES = ["left arm spinners", "death bowlers econ 7", "keeper under 32", "lefty bat sr 150", "affordable B pacers", "A+ all rounders"];
+// SLL-2 has no category above A (Nikhil, 9 Dec 2026); only the USCL demo keeps A+.
+const SEARCH_EXAMPLES = ["left arm spinners", "death bowlers econ 7", "keeper under 32", "lefty bat sr 150", "affordable B pacers", LEAGUE === "uscl" ? "A+ all rounders" : "A all rounders"];
 
 const R = DEFAULT_RULES;
 
@@ -616,7 +617,7 @@ export default function WarRoom(props: {
   const catRow: [AuctionCategory, string][] =
     props.league === "uscl"
       ? [["A+", "plays ≤2"], ["A", `plays ≤${aPlus >= 2 ? 3 : aPlus === 1 ? 5 : 6}`], ["B", `need ${aPlus >= 2 ? 7 : 6}+`], ["Special", "plays 1"]]
-      : [["A+", `max ${R.cap["A+"]}`], ["A", `max ${R.cap.A}`], ["B", `max ${R.cap.B}`], ["Special", `max ${R.cap.Special}`]];
+      : [["A", `max ${R.cap.A}`], ["B", `max ${R.cap.B}`], ["Special", `max ${R.cap.Special}`]];
 
   return (
     <div className="mx-auto w-full max-w-[1280px]">
@@ -1169,7 +1170,7 @@ export default function WarRoom(props: {
             </button>
           ))}
           <span className="mx-1 w-px bg-line" />
-          {(["", "A+", "A", "B", "Special"] as const).map((c) => (
+          {(props.league === "uscl" ? (["", "A+", "A", "B", "Special"] as const) : (["", "A", "B", "Special"] as const)).map((c) => (
             <button key={c} type="button" className="pill !px-3 !py-1.5" data-active={catF === c} onClick={() => { setCatF(c); setLimit(40); }}>
               {c ? catLabel(c) : "Any category"}
             </button>

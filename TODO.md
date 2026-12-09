@@ -1,7 +1,22 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-12-04 (auction-day plan added)
+Last updated: 2026-12-09 (recommendations + retentions to decide)
+
+## 🔴 RECOMMENDATIONS + RETENTIONS — to decide (Nikhil, 9 Dec 2026)
+Rule: two recommendations per franchise (rule book 2.29); a retained player still in "recommendation required" counts as one of
+the two; ACCI and Goan Monks closed (live in the owners' portal, 54d28c1). Count on 9 Dec: ACCI 2/2, Haryana Hammers 5, Lucknow
+Strikers 3, everyone else 0.
+- [ ] Deploy playful-site so the /admin "Recommendations by franchise" tally goes live (cb860f1 pushed, not deployed:
+      `npx vercel deploy --prod --yes` in playful-site; the permission check refused it on the Windows PC)
+- [ ] Haryana Hammers have 5 recommendations (Himanshu Sharma, Dinesh kumar Dhanerwal, Ombir Singh [already approved + retained],
+      Surjeet Singh, Ankit Kumar): which two stand? Withdraw the rest (made before the two-per-team rule)
+- [ ] Lucknow Strikers have 3 (Rajbir, Ranjeet Kasana, Praveen): which two stand?
+- [ ] Should "Under 500 · vetted" retentions count against the two as well? The retention mail allowed ONE LinkedIn exception
+      per team; two each at Haryana Hammers (Ombir Singh, Vipul Sharma), Jaipur Blasters (Hemant Balyan, Sunil Singh Chauhan),
+      Lucknow Strikers (Hitesh Yadav, Rohan Diwakar); one each at ACCI, Tokyo Drifters, UP Chandigarh Warriors
+- [ ] Goan Monks: no retentions on file (`owners-private/retentions.json`): have they sent their list? Deadline was Wed 9 Dec 11:59 pm
+- [ ] Sunil Kumar V: marked Under 500 · vetted 9 Dec; accounts to verify his fee (UTR 133868972811), then he enters the pool
 
 ## ✅ DONE 4 Dec 2026
 - [x] Owners' Circle tab (photos, intros, phone/WhatsApp/email; contacts in private bucket owners-private, never git) — Ravinder Nandal added to Punjab Royals

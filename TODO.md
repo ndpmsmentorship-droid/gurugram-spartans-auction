@@ -1,7 +1,19 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-12-09 (recommendations + retentions to decide)
+Last updated: 2026-12-10 (plan for Fri 11 Dec)
+
+## 🔴 TOMORROW, Fri 11 Dec 2026 (Nikhil, 10 Dec night)
+- [ ] 1. Revisit the SPI list (/spi re-run #2 live 10 Dec, 286 players). Open questions:
+      - Legends: Shashi Sehrawat (avg 11.2 / Legend bowling 49.8) and Saransh Sharma (9.6 / 43.7) now meet 2.17(a): add them (30 = 23 + 7)? If yes: legends.json, rule 8.2, PDF, /spi
+      - Name tidy-ups in the DB: "Ramindersinghchahar" → Raminder Singh Chahar, "Ravi kumar dixit" → Ravi Kumar Dixit
+      - Confirm CricHeroes matches: Kuldeep Diwan = "kuku diwan"; Saransh Sharma = "Saransh"; Ravi Dixit = "Ravi kumar dixit"
+      - Still unrated: Gurdeep singh, Ranjan K Kochhar (empty CricHeroes profile)
+- [ ] 2. Redo the Recommendation video
+- [ ] 3. Decide on the auctions
+- [ ] 4. Close registrations; focus on the tech side of the auction (live engine still Season 1 rules: see "NO A+ + KIT" below)
+- [ ] 5. Download the final jacket sizes
+- [ ] 6. Make videos on the rules and the auctions
 
 ## 🔴 RECOMMENDATIONS + RETENTIONS — to decide (Nikhil, 9 Dec 2026)
 Rule: two recommendations per franchise (rule book 2.29); a retained player still in "recommendation required" counts as one of

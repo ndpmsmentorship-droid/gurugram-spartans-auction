@@ -5,7 +5,7 @@ Last updated: 2026-12-10 (plan for Fri 11 Dec)
 
 ## 🔴 TOMORROW, Fri 11 Dec 2026 (Nikhil, 10 Dec night)
 - [ ] 1. Revisit the SPI list (/spi re-run #2 live 10 Dec, 286 players). Open questions:
-      - Legends: Shashi Sehrawat (avg 11.2 / Legend bowling 49.8) and Saransh Sharma (9.6 / 43.7) now meet 2.17(a): add them (30 = 23 + 7)? If yes: legends.json, rule 8.2, PDF, /spi
+      - [x] Legends: Shashi Sehrawat and Saransh Sharma added (Nikhil, 10 Dec): 30 = 23 + 7; legends.json, rule 8.2, PDF, /spi done
       - Name tidy-ups in the DB: "Ramindersinghchahar" → Raminder Singh Chahar, "Ravi kumar dixit" → Ravi Kumar Dixit
       - Confirm CricHeroes matches: Kuldeep Diwan = "kuku diwan"; Saransh Sharma = "Saransh"; Ravi Dixit = "Ravi kumar dixit"
       - Still unrated: Gurdeep singh, Ranjan K Kochhar (empty CricHeroes profile)

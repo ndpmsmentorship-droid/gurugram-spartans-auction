@@ -14,9 +14,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export type PoolStatus = "unpaid" | "new" | "fee_pending" | "profiling_pending" | "pool" | "rejected";
 // SLL-2 Rules, Article 2 (SPI): age = completed years on Sat 31 Jul 2027 (cut-off moved from 7 Mar 2027, Nikhil 8 Dec 2026).
 export type AgeBand = "Under 35" | "35–39" | "40+";
-// Category from the rules. Legend (rule 2.17, amended 8 Dec 2026): (b) aged 55+ on
-// 31 July 2027 (since 8 Dec the same date as AGE_CUTOFF), or (a) the lowest-ranked on the Overall SPI Index.
-// Only (b) is marked here: the number of SPI Legends is set once the final pool is confirmed (Nikhil, 8 Dec).
+// Category from the rules. Legend (rule 2.17): (b) aged 55+ on 31 July 2027 (since 8 Dec the same date as AGE_CUTOFF),
+// worked out here from the date of birth; or (a) named by the League. The (a) list was locked on 9 Dec 2026 (Nikhil):
+// batting average under 15.5 and Legend bowling score under 60, players in the pool only, plus committee decisions.
+// It lives in owners-private/legends.json (player_master ids), read below, so it can change without a deploy.
 // Everyone else, in every age bracket (Under 35 included since 9 Dec 2026: no category above A), splits A / B by
 // SPI rank within the bracket, published after registration closes — until then "A/B" (SPI pending).
 export type Category = "Legend" | "A/B";
@@ -179,6 +180,13 @@ export async function loadOwnerPool({
       }
     }
   } catch {}
+  // Legends named under rule 2.17(a) (locked 9 Dec 2026): owners-private/legends.json, keyed by player_master id like
+  // retentions.json, so the mark also switches on by itself the day a named player registers. Shape: { legends: [{ id, name }] }.
+  const legendByMaster = new Set<string>();
+  try {
+    const { data: f } = await sb.storage.from("owners-private").download("legends.json");
+    if (f) for (const l of (JSON.parse(await f.text()) as { legends?: { id: string }[] }).legends ?? []) legendByMaster.add(l.id);
+  } catch {}
   const masters = new Map<string, Master>();
   if (ids.length) {
     const { data: ms } = await sb
@@ -270,7 +278,8 @@ export async function loadOwnerPool({
     if (y == null) return null;
     return y < 35 ? "Under 35" : y < 40 ? "35–39" : "40+";
   };
-  const catOf = (dob: string | null): Category | null => {
+  const catOf = (dob: string | null, masterId?: string | null): Category | null => {
+    if (masterId && legendByMaster.has(masterId)) return "Legend";
     const y = ageOn(dob);
     if (y == null) return null;
     if ((ageOn(dob, LEGEND_AGE_CUTOFF) ?? 0) >= LEGEND_MIN_AGE) return "Legend";
@@ -312,7 +321,7 @@ export async function loadOwnerPool({
       at: x.last_active_at ?? x.created_at,
       feePaid: false,
       ageBand: band(m?.dob ?? null, x.master_id),
-      cat: catOf(m?.dob ?? null),
+      cat: catOf(m?.dob ?? null, x.master_id),
       owner: (x.master_id && ownerByMaster.get(x.master_id)) || null,
       retained: retainedFor(x.master_id, m?.dob ?? null),
       keeper: /keeper/i.test(m?.primary_role ?? ""),
@@ -345,7 +354,7 @@ export async function loadOwnerPool({
       at: r.created_at,
       feePaid: r.fee_status === "verified",
       ageBand: band(r.dob ?? m?.dob ?? null, r.master_id),
-      cat: catOf(r.dob ?? m?.dob ?? null),
+      cat: catOf(r.dob ?? m?.dob ?? null, r.master_id),
       owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
       retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),

@@ -76,7 +76,7 @@ export function RetainedChip({ team }: { team: string | null }) {
 // Category per the SLL-2 rules: Legend = 55+ on 31 Jul 2027 (SPI-rank Legends added once the pool is final); everyone
 // else, under 35 included (9 Dec 2026), A or B by SPI rank in his age bracket once grading is published ("A/B · SPI pending" until then).
 const CAT_STYLE: Record<Category, { bg: string; fg: string; label: string; title: string }> = {
-  Legend: { bg: "var(--gold)", fg: "#fff", label: "Legend", title: "Legend — aged 55+ on 31 July 2027. The lowest-ranked SPI players are added once the final pool is confirmed" },
+  Legend: { bg: "var(--gold)", fg: "#fff", label: "Legend", title: "Legend: aged 55+ on 31 July 2027, or named by the League under rule 2.17(a) (batting average under 15.5, Legend bowling score under 60; list of 9 Dec 2026)" },
   "A/B": { bg: "transparent", fg: "var(--muted)", label: "A/B · SPI pending", title: "A or B by SPI rank in his age bracket, published after registration closes" },
 };
 export function CategoryChip({ cat }: { cat: Category | null }) {

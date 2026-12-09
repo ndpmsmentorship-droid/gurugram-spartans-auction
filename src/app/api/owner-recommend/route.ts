@@ -53,27 +53,31 @@ export async function POST(req: Request) {
 
 // What counts against a franchise's two (leaving out `except`, the player being recommended now): every player it
 // recommended, plus every player it retained (owners-private/retentions.json) whose registration still sits in
-// "recommendation required", unless that player is already one of its recommendations. Returns names for the message.
+// "recommendation required" or whom the League counts as its recommended retention (the team's "recommended" list,
+// rule book 2.30; Lucknow Strikers = Hitesh Yadav, Nikhil 9 Dec 2026), unless already one of its recommendations.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function recommendationsUsed(sb: any, team: { id: string; name: string }, except: string): Promise<string[]> {
   const { data: held } = await sb.from("owner_recommendations").select("registration_id").eq("team_id", team.id).neq("registration_id", except);
   const recIds = new Set<string>(((held ?? []) as { registration_id: string }[]).map((h) => h.registration_id));
   let retained: string[] = [];
+  let named: string[] = [];
   try {
     const { data: f } = await sb.storage.from("owners-private").download("retentions.json");
-    const j = f ? (JSON.parse(await f.text()) as Record<string, { retained?: string[] }>) : {};
-    retained = Object.entries(j).find(([t]) => sameTeam(t, team.name))?.[1]?.retained ?? [];
+    const j = f ? (JSON.parse(await f.text()) as Record<string, { retained?: string[]; recommended?: string[] }>) : {};
+    const mine = Object.entries(j).find(([t]) => sameTeam(t, team.name))?.[1];
+    retained = mine?.retained ?? [];
+    named = mine?.recommended ?? [];
   } catch {}
   const extra: string[] = [];
-  if (retained.length) {
+  if (retained.length || named.length) {
     const { data: rs } = await sb
       .from("registrations")
-      .select("id, full_name")
+      .select("id, full_name, status, master_id")
       .eq("season", "SDLL-S2")
-      .eq("status", "under_review")
-      .in("master_id", retained);
-    for (const r of (rs ?? []) as { id: string; full_name: string }[])
-      if (r.id !== except && !recIds.has(r.id)) extra.push(`${r.full_name} (retained)`);
+      .in("master_id", [...new Set([...retained, ...named])]);
+    for (const r of (rs ?? []) as { id: string; full_name: string; status: string; master_id: string }[])
+      if (r.id !== except && !recIds.has(r.id) && (named.includes(r.master_id) || (r.status === "under_review" && retained.includes(r.master_id))))
+        extra.push(`${r.full_name} (retained)`);
   }
   const names = await Promise.all([...recIds].map((rid) => regName(sb, rid)));
   return [...names.map((n) => n ?? "a player"), ...extra];

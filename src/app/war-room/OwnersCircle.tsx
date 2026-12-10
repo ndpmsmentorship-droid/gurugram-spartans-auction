@@ -6,7 +6,7 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 // Owners' Circle tab: who owns each SLL-2 franchise, what they do, and how to reach them.
 // Data comes from the server only for real owners and admins (see src/lib/owners-directory.ts).
 // No retentions here by design (Nikhil, 4 Dec 2026). Each franchise's recommendations ARE shown (Nikhil, 10 Dec 2026).
-// Look (Nikhil, 10 Dec 2026: "minimalistic, elite and posh"): a private members' room on deep navy, champagne
+// Look (Nikhil, 10 Dec 2026: "minimalistic, elite and posh"): a private members' room on deep navy, brand-red
 // hairlines, Cormorant serif for names, mono small caps for labels. Contact actions stay pinned to the card
 // bottom so they line up across a row whatever the bio length (Nikhil, 4 Dec 2026).
 
@@ -14,20 +14,20 @@ const fmtPhone = (p: string) => `+91 ${p.slice(0, 5)} ${p.slice(5)}`;
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 const two = (n: number) => String(n).padStart(2, "0");
 
-// Season 1 honours (Nikhil, 10 Dec 2026): champions ACCI at 01, runners-up Goan Monks at 02, both lit up brightly.
+// Season 1 honours (Nikhil, 10 Dec 2026): champions ACCI at 01 (brand red), runners-up Goan Monks at 02 (silver), both lit up brightly.
 // Set here, not in the private directory.json, so the order and badges don't depend on that file.
-type Tone = "gold" | "silver";
+type Tone = "red" | "silver";
 const HONOURS: Record<string, { label: string; tone: Tone; rank: number }> = {
-  ACCI: { label: "Season 1 Champions", tone: "gold", rank: 0 },
+  ACCI: { label: "Season 1 Champions", tone: "red", rank: 0 },
   "Goan Monks": { label: "Season 1 Runners-up", tone: "silver", rank: 1 },
 };
 const TONE: Record<Tone, { box: string; badge: string; num: string; ring: string; dot: string }> = {
-  gold: {
-    box: "border-[#f0c35a]/70 bg-gradient-to-b from-[#f0c35a]/[0.16] via-[#f0c35a]/[0.05] to-transparent shadow-[0_0_70px_-18px_rgba(240,195,90,0.65)]",
-    badge: "bg-gradient-to-r from-[#fbe3a1] via-[#f0c35a] to-[#fbe3a1] text-[#0b1630] shadow-[0_0_22px_-2px_rgba(240,195,90,0.85)]",
-    num: "text-[#f6cf6e]",
-    ring: "ring-[#f0c35a]",
-    dot: "text-[#f6cf6e]",
+  red: {
+    box: "border-[#e8352b]/80 bg-gradient-to-b from-[#e8352b]/[0.18] via-[#bc2423]/[0.06] to-transparent shadow-[0_0_70px_-18px_rgba(232,53,43,0.7)]",
+    badge: "bg-gradient-to-r from-[#e8352b] via-[#bc2423] to-[#e8352b] text-white shadow-[0_0_22px_-2px_rgba(232,53,43,0.9)]",
+    num: "text-[#ff6b5f]",
+    ring: "ring-[#e8352b]",
+    dot: "text-[#ff6b5f]",
   },
   silver: {
     box: "border-[#dfe5ef]/60 bg-gradient-to-b from-[#dfe5ef]/[0.13] via-[#dfe5ef]/[0.04] to-transparent shadow-[0_0_70px_-18px_rgba(223,229,239,0.5)]",
@@ -39,9 +39,9 @@ const TONE: Record<Tone, { box: string; badge: string; num: string; ring: string
 };
 const honour = (team: string) => HONOURS[team] ?? null;
 
-// palette: navy room, ivory type, champagne accents (champagne on navy ≈ 8:1, ivory/70 ≈ 9:1)
+// palette: navy room, ivory type, brand-kit red accents (Nikhil, 10 Dec 2026: "instead of gold use brand kit red")
 const ROOM = "bg-[#0b1630] text-[#f4ede0] [background-image:radial-gradient(120%_70%_at_50%_-10%,#1b3263_0%,transparent_60%)]";
-const GOLD = "text-[#d6b46c]";
+const GOLD = "text-[#ff6b5f]"; // brand-red tint for small text (brand #bc2423 is ~2.5:1 on navy)
 // globals.css styles every h1-h3 as Oswald capitals (unlayered, so it beats utilities): undo that here.
 const SERIF_H = "!font-serif !font-medium !normal-case !tracking-normal";
 const KICKER = "font-mono text-[0.62rem] uppercase tracking-[0.28em]";
@@ -102,9 +102,9 @@ export default function OwnersCircle({
           The <em className="!font-normal">Owners&rsquo;</em> Circle
         </h2>
         <div className="mx-auto mt-6 flex items-center justify-center gap-4" aria-hidden>
-          <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#d6b46c]/70" />
+          <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#e8352b]/70" />
           <span className={`text-[0.7rem] ${GOLD}`}>◆</span>
-          <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#d6b46c]/70" />
+          <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#e8352b]/70" />
         </div>
         <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-[#f4ede0]/75">
           {total} owners <span className={GOLD}>·</span> {teams.length} franchises
@@ -112,7 +112,7 @@ export default function OwnersCircle({
         <p className="mx-auto mt-3 max-w-[52ch] font-serif text-lg italic leading-snug text-[#f4ede0]/70">
           Call, message or write to anyone here. Kept within the league, for owners only.
         </p>
-        <label className="mx-auto mt-8 flex max-w-sm items-center gap-3 border-b border-[#f4ede0]/25 pb-2 transition-colors focus-within:border-[#d6b46c]">
+        <label className="mx-auto mt-8 flex max-w-sm items-center gap-3 border-b border-[#f4ede0]/25 pb-2 transition-colors focus-within:border-[#e8352b]">
           <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#f4ede0]/55" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m20 20-4.2-4.2" strokeLinecap="round" />
@@ -123,19 +123,19 @@ export default function OwnersCircle({
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search a name, team or company"
             aria-label="Search owners"
-            className="w-full bg-transparent text-sm text-[#f4ede0] caret-[#d6b46c] outline-none placeholder:text-[#f4ede0]/45"
+            className="w-full bg-transparent text-sm text-[#f4ede0] caret-[#e8352b] outline-none placeholder:text-[#f4ede0]/45"
           />
         </label>
       </header>
 
       {/* index of franchises */}
-      <nav aria-label="Franchises" className="border-y border-[#d6b46c]/15 bg-black/10">
+      <nav aria-label="Franchises" className="border-y border-[#e8352b]/15 bg-black/10">
         <ol className="mx-auto flex max-w-[1100px] gap-x-6 gap-y-2 overflow-x-auto px-5 py-3.5 sm:flex-wrap sm:justify-center sm:px-10 [scrollbar-width:none]">
           {shown.map(({ t, n }) => (
             <li key={t.slug} className="shrink-0">
               <a href={`#oc-${t.slug}`} className="group inline-flex items-baseline gap-1.5 whitespace-nowrap text-[0.78rem] text-[#f4ede0]/75 transition-colors hover:text-[#f4ede0]">
                 <span className={`font-mono text-[0.6rem] ${GOLD}`}>{two(n)}</span>
-                <span className={`border-b border-transparent group-hover:border-[#d6b46c]/60 ${honour(t.team) ? "font-semibold text-[#f4ede0]" : ""}`}>{t.team}</span>
+                <span className={`border-b border-transparent group-hover:border-[#e8352b]/60 ${honour(t.team) ? "font-semibold text-[#f4ede0]" : ""}`}>{t.team}</span>
                 {honour(t.team) && <span aria-hidden className={`text-[0.6rem] ${TONE[honour(t.team)!.tone].dot}`}>★</span>}
               </a>
             </li>
@@ -160,9 +160,9 @@ export default function OwnersCircle({
                 <span className={`font-serif text-3xl italic leading-none ${tone ? tone.num : GOLD}`}>{two(n)}</span>
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logo} alt="" className={`h-11 w-11 shrink-0 rounded-full bg-[#f4ede0] object-contain p-1 ${tone ? `ring-2 ${tone.ring}` : "ring-1 ring-[#d6b46c]/50"}`} />
+                  <img src={logo} alt="" className={`h-11 w-11 shrink-0 rounded-full bg-[#f4ede0] object-contain p-1 ${tone ? `ring-2 ${tone.ring}` : "ring-1 ring-[#e8352b]/50"}`} />
                 ) : (
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full font-serif text-lg ring-1 ring-[#d6b46c]/50">{initials(t.team)}</span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full font-serif text-lg ring-1 ring-[#e8352b]/50">{initials(t.team)}</span>
                 )}
                 <h3 className={`min-w-0 text-[1.7rem] !leading-[1.05] sm:text-4xl ${SERIF_H}`}>{t.team}</h3>
                 </div>
@@ -173,11 +173,11 @@ export default function OwnersCircle({
                       {h.label}
                     </span>
                   )}
-                  {mine && <span className={`rounded-full border border-[#d6b46c]/60 px-2.5 py-1 ${KICKER} !tracking-[0.2em] ${GOLD}`}>Your franchise</span>}
+                  {mine && <span className={`rounded-full border border-[#e8352b]/60 px-2.5 py-1 ${KICKER} !tracking-[0.2em] ${GOLD}`}>Your franchise</span>}
                   {t.chip && !h && <span className={`rounded-full border border-[#f4ede0]/20 px-2.5 py-1 ${KICKER} !tracking-[0.2em] text-[#f4ede0]/75`}>{t.chip}</span>}
                 </span>
               </div>
-              <div className="mt-5 h-px bg-gradient-to-r from-[#d6b46c]/45 via-[#d6b46c]/15 to-transparent" />
+              <div className="mt-5 h-px bg-gradient-to-r from-[#e8352b]/45 via-[#e8352b]/15 to-transparent" />
 
               <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {t.owners.map((o) => (
@@ -186,13 +186,13 @@ export default function OwnersCircle({
                   <li
                     key={o.name}
                     className={`flex h-full flex-col rounded-[18px] border bg-white/[0.035] p-4 transition-colors sm:p-5 ${
-                      tone ? `${h!.tone === "gold" ? "border-[#f0c35a]/35" : "border-[#dfe5ef]/30"} hover:border-[#f4ede0]/60` : "border-[#f4ede0]/10 hover:border-[#d6b46c]/40"
+                      tone ? `${h!.tone === "red" ? "border-[#e8352b]/40" : "border-[#dfe5ef]/30"} hover:border-[#f4ede0]/60` : "border-[#f4ede0]/10 hover:border-[#e8352b]/40"
                     }`}
                   >
                     <div className="flex gap-4">
                       <div
                         className={`relative aspect-square w-[124px] shrink-0 overflow-hidden rounded-[12px] bg-[#f4ede0]/[0.06] ring-1 sm:w-[148px] ${
-                          tone ? tone.ring : "ring-[#d6b46c]/45"
+                          tone ? tone.ring : "ring-[#e8352b]/45"
                         }`}
                       >
                         {o.photo ? (
@@ -205,7 +205,7 @@ export default function OwnersCircle({
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col">
                         <p className="break-words font-serif text-[1.45rem] font-medium leading-[1.05] sm:text-[1.6rem]">{o.name}</p>
-                        <span aria-hidden className={`my-2.5 h-px w-8 ${h?.tone === "silver" ? "bg-[#dfe5ef]/70" : "bg-[#d6b46c]/70"}`} />
+                        <span aria-hidden className={`my-2.5 h-px w-8 ${h?.tone === "silver" ? "bg-[#dfe5ef]/70" : "bg-[#e8352b]/70"}`} />
                         {o.role && <p className={`${KICKER} !tracking-[0.18em] leading-relaxed ${tone ? tone.num : GOLD}`}>{o.role}</p>}
                         {o.phone && (
                           <p className="mt-auto pt-3 font-mono text-[0.72rem] tracking-wide text-[#f4ede0]/65 tabular-nums">{fmtPhone(o.phone)}</p>
@@ -259,7 +259,7 @@ function Action({ href, label, icon, title, external }: { href: string; label: s
       href={href}
       title={title ?? label}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="inline-flex h-10 items-center justify-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#f4ede0]/85 transition-colors hover:bg-[#d6b46c] hover:text-[#0b1630]"
+      className="inline-flex h-10 items-center justify-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#f4ede0]/85 transition-colors hover:bg-[#e8352b] hover:text-[#0b1630]"
     >
       <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
         {icon}

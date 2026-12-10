@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import Image from "next/image";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
+import sllCrest from "@/app/brand/crest.png";
 
 // Owners' Circle tab: who owns each SLL-2 franchise, what they do, and how to reach them.
 // Data comes from the server only for real owners and admins (see src/lib/owners-directory.ts).
@@ -98,9 +100,19 @@ export default function OwnersCircle({
           <span className="hidden sm:inline">Shanti Devi Legend&rsquo;s League</span>
           <span className="sm:hidden">SLL</span> · Season II
         </p>
-        <h2 className={`mt-4 text-[2.9rem] !leading-[0.95] sm:text-7xl ${SERIF_H}`}>
-          The <em className="!font-normal">Owners&rsquo;</em> Circle
-        </h2>
+        <div className="mt-5 flex items-center justify-center gap-4 sm:gap-7">
+          <Image
+            src={sllCrest}
+            alt="SLL crest"
+            className="h-[84px] w-auto shrink-0 drop-shadow-[0_6px_18px_rgba(232,53,43,0.35)] sm:h-[132px]"
+            priority
+          />
+          <span aria-hidden className="h-16 w-px shrink-0 bg-gradient-to-b from-transparent via-[#e8352b]/70 to-transparent sm:h-24" />
+          <h2 className={`text-left text-[2.5rem] !leading-[0.95] sm:text-7xl ${SERIF_H}`}>
+            The <em className="!font-normal">Owners&rsquo;</em>
+            <br className="sm:hidden" /> Circle
+          </h2>
+        </div>
         <div className="mx-auto mt-6 flex items-center justify-center gap-4" aria-hidden>
           <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#e8352b]/70" />
           <span className={`text-[0.7rem] ${GOLD}`}>◆</span>

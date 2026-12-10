@@ -70,6 +70,7 @@ Strikers 3, everyone else 0.
 - [x] /admin/owner-activity: owner sign-ins, minutes, tabs, Excel downloads, recommendations, XII saves, AI, library + Excel report — 1 Dec
 - [x] supabase/owner_activity.sql run in the SQL Editor — activity log live 1 Dec
 - [x] Mail 1 — Welcome · SENT 30 Nov from kanishk.sheel@ (cc nikhildhingra@ndpms.in, admin@) to 10 teams; Anubhav + Prateek not sent this time; Mandeep/Bhupinder via Bharat
+- [x] Owners' Portal login mail · SENT 10 Dec from admin@ via league-mailer `notice` (one per franchise, 34 owners, link www.cricvideos.in/owners). Fresh passwords for delhigiants (renamed from delhivajras), goanmonks, upwarriors, keiindia (new); others keep their own. Not reached: Mandeep Sangwan (bouncing), Gaurav Gupta KEI (no email)
 - [ ] Mail 2 — Video shoot
 - [ ] Mail 3 — Submission of team name
 - [ ] Mail 4 — Submission of owner name with a brief profile

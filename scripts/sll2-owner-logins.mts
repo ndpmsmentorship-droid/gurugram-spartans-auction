@@ -32,11 +32,13 @@ const USERNAME: Record<string, string> = {
   ACCI: "theacciowner",
   "Bengal Tigers": "thebengaltigers",
   "Chennai Thalaiva": "chennai",
+  "Delhi Giants": "delhigiants", // was delhivajras until 10 Dec 2026 (renamed in place, password kept)
   "Goan Monks": "goanmonks",
   "Gurugram Gladiators": "gurugramknights", // renamed 7 Dec 2026; the login keeps its first username (gurugramknights, linked in the DB; "gknights" was never made)
   "Jaipur Royals": "jaipur",
   "Barrington Red Fox": "barringtonredfox", // made 9 Dec 2026 by hand (was Team Awaited / Franchise 10), forced password change at first sign-in
   "Jaipur Blasters": "jaipurblasters", // made 8 Dec 2026 by hand (was Franchise 14), forced password change at first sign-in
+  "KEI India Livewires": "keiindia", // made 10 Dec 2026, forced password change at first sign-in
   "Lucknow Strikers": "lucknow",
   "Punjab Royals": "punjab",
   "Tokyo Drifters": "tokyodrifters",

@@ -10,7 +10,10 @@ export type NavItem = { href: string; label: string; external?: boolean };
 // WITHOUT the /spartansscout basePath, so these compare cleanly.
 export default function Nav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
-  if (isOwnersPage(pathname)) return <span className="flex-1" />;
+  // Owners' pages: an empty slot the portal fills with its tabs (OwnerPortal, createPortal), so the
+  // masthead and the portal's tab bar are one bar (Nikhil, 11 Dec 2026). Full-width second row on phones.
+  if (isOwnersPage(pathname))
+    return <div id="owner-tabs-slot" className="order-last flex w-full min-w-0 pb-2 lg:order-none lg:w-auto lg:flex-1 lg:justify-center lg:pb-0" />;
 
   return (
     <nav className="flex items-center gap-1 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import WarRoom from "./WarRoom";
 import OwnerPlan, { type PlanTeam, type PoolPlayer } from "./OwnerPlan";
 import LivePool from "./LivePool";
@@ -12,11 +13,12 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
 export type PortalTab = "plan" | "pool" | "owners" | "live";
-const TABS: { key: PortalTab; label: string }[] = [
-  { key: "plan", label: "Plan" },
-  { key: "pool", label: "Live pool" },
-  { key: "owners", label: "Owners’ Circle" },
-  { key: "live", label: "War Zone" },
+// short: the label on phones, where the tabs share the masthead's second row with the library button.
+const TABS: { key: PortalTab; label: string; short: string }[] = [
+  { key: "plan", label: "Plan", short: "Plan" },
+  { key: "pool", label: "Live pool", short: "Pool" },
+  { key: "owners", label: "Owners’ Circle", short: "Owners" },
+  { key: "live", label: "War Zone", short: "War Zone" },
 ];
 
 function ping(kind: "tab" | "heartbeat", tab: PortalTab) {
@@ -35,6 +37,9 @@ export default function OwnerPortal({
   circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null>; recs: CircleRecs };
 }) {
   const [tab, setTab] = useState<PortalTab>(initial);
+  // The tabs live in the site masthead (Nav renders #owner-tabs-slot on owners' pages).
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("owner-tabs-slot")), []);
   const snapshot = useRef<(() => string) | null>(null);
 
   // Keep the address in step so a refresh or a shared link opens the same tab.
@@ -63,24 +68,25 @@ export default function OwnerPortal({
 
   return (
     <main className="flex-1">
-      <nav className="sticky top-16 z-20 border-b border-line bg-background/95 backdrop-blur" aria-label="Owners’ portal">
-        <div className="mx-auto flex max-w-[1280px] gap-1 px-3 py-2 sm:px-6">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setTab(t.key)}
-              aria-current={tab === t.key ? "page" : undefined}
-              className={`flex-1 rounded-full px-3 py-2 text-sm font-medium sm:flex-none sm:px-5 ${tab === t.key ? "bg-ink text-white" : "text-muted hover:text-ink"}`}
-            >
-              {t.label}
-              {t.key === "live" && <span className="ml-1.5 rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold">soon</span>}
-            </button>
-          ))}
-          {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
-              book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
-          <span className="ml-auto flex shrink-0 items-center gap-1 self-center">
-            <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3 py-2 sm:px-3.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A]">
+      {slot &&
+        createPortal(
+          <nav className="flex w-full min-w-0 items-center gap-1 lg:w-auto" aria-label="Owners’ portal">
+            {TABS.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setTab(t.key)}
+                aria-current={tab === t.key ? "page" : undefined}
+                className={`flex-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium transition sm:px-4 sm:text-sm lg:flex-none ${tab === t.key ? "bg-white text-ink" : "text-white/65 hover:text-white"}`}
+              >
+                <span className="sm:hidden">{t.short}</span>
+                <span className="hidden sm:inline">{t.label}</span>
+                {t.key === "live" && <span className="ml-1.5 hidden rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold sm:inline">soon</span>}
+              </button>
+            ))}
+            {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
+                book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
+            <a href={`/spartansscout/api/library?tab=${tab}`} className="ml-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3 py-1.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A] sm:px-3.5">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>
               <span className="sr-only sm:hidden">Library</span>
@@ -89,13 +95,13 @@ export default function OwnerPortal({
               href="https://playfulventures.co.in/rules"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-ink sm:inline-flex"
+              className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-white/65 hover:text-white sm:inline-flex"
             >
               Rules ↗
             </a>
-          </span>
-        </div>
-      </nav>
+          </nav>,
+          slot,
+        )}
 
       <div className="px-3 py-5 sm:px-6">
         <div hidden={tab !== "plan"}>

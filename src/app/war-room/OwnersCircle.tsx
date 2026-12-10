@@ -209,7 +209,7 @@ export default function OwnersCircle({
                       >
                         {o.photo ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={o.photo} alt={o.name} loading="lazy" className="h-full w-full object-cover object-[50%_28%]" />
+                          <img src={o.photo} alt={o.name} decoding="async" className="h-full w-full object-cover object-[50%_28%]" />
                         ) : (
                           <span className="grid h-full w-full place-items-center font-serif text-4xl text-[#f4ede0]/80">{initials(o.name)}</span>
                         )}

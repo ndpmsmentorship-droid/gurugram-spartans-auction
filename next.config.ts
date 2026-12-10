@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   // Also served on its own subdomain, sdll.playfulventures.co.in (no rewrite
   // there), so the bare host forwards to the app. ndpms.in only proxies
   // /spartansscout here, so this never fires for it.
+  // Pictures (owner photos, logos, crests): kept an hour, then refreshed in the background, instead of
+  // re-checked on every visit (Vercel's default max-age=0) (Nikhil, 11 Dec 2026).
+  async headers() {
+    return [{ source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }] }];
+  },
   async redirects() {
     return [
       { source: "/", destination: "/spartansscout", basePath: false, permanent: false },

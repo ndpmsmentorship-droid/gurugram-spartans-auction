@@ -41,6 +41,15 @@ const jetbrains = localFont({
   variable: "--font-jetbrains",
   display: "swap",
 });
+// Cormorant Garamond: the Owners' Circle's serif (Nikhil, 10 Dec 2026: "make it elite and posh").
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-italic.woff2", weight: "300 700", style: "italic" },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
 // The masthead follows the league the auction side is running (src/lib/league.ts):
 // USCL while its auction is switched in (soft launch), SDLL otherwise.
@@ -157,7 +166,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${oswald.variable} ${jost.variable} ${jetbrains.variable}`}
+      className={`h-full antialiased ${oswald.variable} ${jost.variable} ${jetbrains.variable} ${cormorant.variable}`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <NavProgress />

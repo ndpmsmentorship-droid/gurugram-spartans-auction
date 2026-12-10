@@ -96,6 +96,7 @@
   --font-display: var(--font-oswald), "Arial Narrow", system-ui, sans-serif;
   --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
 
   --radius-pill: 980px;
   --radius-card: 12px;

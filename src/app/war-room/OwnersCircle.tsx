@@ -5,7 +5,7 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // Owners' Circle tab: who owns each SLL-2 franchise, what they do, and how to reach them.
 // Data comes from the server only for real owners and admins (see src/lib/owners-directory.ts).
-// No retentions here by design (Nikhil, 4 Dec 2026). Each franchise's recommendations ARE shown (Nikhil, 10 Dec 2026).
+// Each franchise's retained players and recommendations are shown (Nikhil, 10 Dec 2026; retentions were left out on 4 Dec).
 // Look (Nikhil, 10 Dec 2026: "minimalistic, elite and posh"): a private members' room on deep navy, brand-red
 // hairlines, Cormorant serif for names, mono small caps for labels. Contact actions stay pinned to the card
 // bottom so they line up across a row whatever the bio length (Nikhil, 4 Dec 2026).
@@ -269,28 +269,45 @@ function Action({ href, label, icon, title, external }: { href: string; label: s
   );
 }
 
-// Recommendations (rule book 2.28-2.30): two per franchise. Names the League has recorded; others still with the Committee.
-function Recs({ r }: { r?: { confirmed: string[]; pending: number } }) {
+// Retained players (Nikhil, 10 Dec 2026: "a line above recommendations"), then recommendations (rule book 2.28-2.30):
+// two per franchise, names the League has recorded; others still with the Committee.
+function Recs({ r }: { r?: { confirmed: string[]; pending: number; retained?: string[] } }) {
   const confirmed = r?.confirmed ?? [];
   const pending = r?.pending ?? 0;
+  const retained = r?.retained ?? [];
   const open = Math.max(0, 2 - confirmed.length);
   return (
-    <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-      <span className={`${KICKER} !tracking-[0.22em] text-[#f4ede0]/60`}>Recommendations · 2 per franchise</span>
-      {confirmed.length ? (
-        <span className="font-serif text-lg italic">
-          {confirmed.map((n, i) => (
-            <span key={n}>
-              {i > 0 && <span className={`mx-2 not-italic ${GOLD}`}>·</span>}
-              {n}
-            </span>
-          ))}
+    <dl className="mt-6 grid gap-y-2.5 sm:grid-cols-[auto_1fr] sm:gap-x-5">
+      <Line label="Retained">
+        {retained.length ? <Names names={retained} /> : <span className="font-serif text-lg italic text-[#f4ede0]/55">None recorded</span>}
+      </Line>
+      <Line label="Recommendations · 2 per franchise">
+        {confirmed.length ? <Names names={confirmed} /> : <span className="font-serif text-lg italic text-[#f4ede0]/55">None yet</span>}
+        {pending > 0 && <span className={`font-mono text-[0.66rem] uppercase tracking-[0.16em] ${GOLD}`}>{pending} with the Committee</span>}
+        {open > 0 && confirmed.length > 0 && <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#f4ede0]/55">{open} open</span>}
+      </Line>
+    </dl>
+  );
+}
+
+function Line({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <>
+      <dt className={`${KICKER} !tracking-[0.22em] self-baseline pt-1 text-[#f4ede0]/60`}>{label}</dt>
+      <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1">{children}</dd>
+    </>
+  );
+}
+
+function Names({ names }: { names: string[] }) {
+  return (
+    <span className="font-serif text-lg italic">
+      {names.map((n, i) => (
+        <span key={n}>
+          {i > 0 && <span className={`mx-2 not-italic ${GOLD}`}>·</span>}
+          {n}
         </span>
-      ) : (
-        <span className="font-serif text-lg italic text-[#f4ede0]/55">None yet</span>
-      )}
-      {pending > 0 && <span className={`font-mono text-[0.66rem] uppercase tracking-[0.16em] ${GOLD}`}>{pending} with the Committee</span>}
-      {open > 0 && confirmed.length > 0 && <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#f4ede0]/55">{open} open</span>}
-    </div>
+      ))}
+    </span>
   );
 }

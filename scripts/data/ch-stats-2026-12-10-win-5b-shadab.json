@@ -1,0 +1,39 @@
+{
+ "source": "Screen recording 2026-12-10 14:28 (Windows PC): CricHeroes profile 'Sahil' (194044) = Shadab Ali. Only the header (550 matches, 8307 runs, 313 wickets, tags) and the Bowling tab were captured; batting average / strike rate / innings / boundaries and fielding NOT captured, so the older figures on his record stay until a full recording. Bowling avg 7247/313 = 23.15 checked.",
+ "players": [
+  {
+   "ch_id": "194044",
+   "ch_name": "Sahil",
+   "names": [
+    "Shadab Ali",
+    "Sahil"
+   ],
+   "share": "rIVgwR",
+   "link": "https://cricheroes.com/player-profile/194044/Sahil",
+   "stats": {
+    "ch_tags": [
+     "Hard Hitter",
+     "Economist"
+    ],
+    "matches": 550,
+    "runs": 8307,
+    "bowl_innings": 352,
+    "overs": 930.2,
+    "maidens": 11,
+    "wickets": 313,
+    "bowl_runs": 7247,
+    "best_bowling": "6/13",
+    "three_w": 24,
+    "five_w": 1,
+    "economy": 7.79,
+    "bowl_sr": 17.83,
+    "bowl_avg": 23.15,
+    "wides": 192,
+    "noballs": 6,
+    "dot_balls": 2360,
+    "bowl_fours": 668,
+    "bowl_sixes": 303
+   }
+  }
+ ]
+}

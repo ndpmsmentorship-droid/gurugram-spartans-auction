@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { CircleTeam } from "@/lib/owners-directory";
+import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // Owners' Circle tab: who owns each SLL-2 franchise, what they do, and how to reach them.
 // Data comes from the server only for real owners and admins (see src/lib/owners-directory.ts).
-// No retentions here by design (Nikhil, 4 Dec 2026).
+// No retentions here by design (Nikhil, 4 Dec 2026). Each franchise's recommendations ARE shown (Nikhil, 10 Dec 2026).
 
 const fmtPhone = (p: string) => `+91 ${p.slice(0, 5)} ${p.slice(5)}`;
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -14,10 +14,12 @@ export default function OwnersCircle({
   teams,
   myTeam,
   logos,
+  recs = {},
 }: {
   teams: CircleTeam[] | null;
   myTeam: string;
   logos: Record<string, string | null>;
+  recs?: CircleRecs;
 }) {
   const [q, setQ] = useState("");
   const shown = useMemo(() => {
@@ -133,11 +135,30 @@ export default function OwnersCircle({
                   </li>
                 ))}
               </ul>
+              <Recs r={recs[t.team]} />
             </section>
           );
         })}
         {!shown.length && <p className="text-sm text-muted">No owner matches &ldquo;{q}&rdquo;.</p>}
       </div>
+    </div>
+  );
+}
+
+// Recommendations (rule book 2.28-2.30): two per franchise. Names the League has recorded; others still with the Committee.
+function Recs({ r }: { r?: { confirmed: string[]; pending: number } }) {
+  const confirmed = r?.confirmed ?? [];
+  const pending = r?.pending ?? 0;
+  const open = Math.max(0, 2 - confirmed.length);
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-[0.8rem]">
+      <span className="text-[0.68rem] font-semibold uppercase tracking-wide text-muted">Recommendations · 2 per franchise</span>
+      {confirmed.map((n) => (
+        <span key={n} className="rounded-full bg-gold-fill px-2.5 py-0.5 font-semibold text-gold">{n}</span>
+      ))}
+      {!confirmed.length && <span className="text-muted">None yet</span>}
+      {pending > 0 && <span className="rounded-full border border-dashed border-line px-2.5 py-0.5 text-muted">{pending} with the Committee</span>}
+      {open > 0 && confirmed.length > 0 && <span className="text-muted">{open} open</span>}
     </div>
   );
 }

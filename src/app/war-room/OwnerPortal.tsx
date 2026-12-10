@@ -6,7 +6,7 @@ import OwnerPlan, { type PlanTeam, type PoolPlayer } from "./OwnerPlan";
 import LivePool from "./LivePool";
 import AIChat from "./AIChat";
 import OwnersCircle from "./OwnersCircle";
-import type { CircleTeam } from "@/lib/owners-directory";
+import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
@@ -32,7 +32,7 @@ export default function OwnerPortal({
   tab: PortalTab;
   warRoom: Omit<React.ComponentProps<typeof WarRoom>, "onSnapshot">;
   plan: { seasonId: string; profileId: string; team: PlanTeam; players: PoolPlayer[]; leagueName?: string };
-  circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null> };
+  circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null>; recs: CircleRecs };
 }) {
   const [tab, setTab] = useState<PortalTab>(initial);
   const snapshot = useRef<(() => string) | null>(null);

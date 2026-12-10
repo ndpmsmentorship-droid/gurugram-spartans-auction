@@ -11,7 +11,7 @@ import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { selectAll } from "@/lib/supabase/select-all";
 import { inRegistrationPool } from "@/lib/auction/reg-pool";
 import { logOwnerActivity } from "@/lib/owner-activity";
-import { loadOwnersDirectory } from "@/lib/owners-directory";
+import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
 export const dynamic = "force-dynamic";
@@ -66,12 +66,14 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   const planPlayers = [...byPerson.values()].map((p) => (SPI_PUBLISHED || p.team_id ? p : { ...p, auction_category: null })) as WRPlayer[];
   // Owners' Circle contacts: franchise owners and admins only, never the shared demo login (Demo XI).
   // Work in progress (Nikhil, 4 Dec 2026): admins only for now; owners get a coming-soon card and no contact data.
-  const seesCircle = profile.role === "admin";
+  // Opened to franchise owners on 10 Dec 2026 (Nikhil: "make recommendations public to owners in owners circle").
+  const seesCircle = profile.role === "admin" || (profile.role === "owner" && !/^demo\b/i.test(mine.name));
   const circleTeams = seesCircle ? await loadOwnersDirectory() : null;
+  const circleRecs = circleTeams ? await loadRecommendations(circleTeams.map((t) => t.team)) : {};
   const logos = Object.fromEntries(list.map((t) => [t.name, t.logo_url ?? null]));
   return (
     <OwnerPortal
-      circle={{ teams: circleTeams, myTeam: mine.name, logos }}
+      circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       tab={(["plan", "pool", "owners", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
       warRoom={{
         league: LEAGUE,

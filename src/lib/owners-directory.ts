@@ -1,4 +1,5 @@
 import "server-only";
+import { privateFile } from "@/lib/owners-private";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // Owners' Circle (Nikhil, 4 Dec 2026): every franchise owner's photo, pro introduction, phone and email,
@@ -11,8 +12,8 @@ export type CircleOwner = { name: string; role: string | null; photo: string | n
 export type CircleTeam = { slug: string; team: string; chip: string | null; owners: CircleOwner[] };
 
 export async function loadOwnersDirectory(): Promise<CircleTeam[]> {
-  const { data, error } = await createAdminClient().storage.from("owners-private").download("directory.json");
-  if (error || !data) return [];
+  const data = await privateFile(createAdminClient(), "directory.json");
+  if (!data) return [];
   try {
     const j = JSON.parse(await data.text()) as { teams?: CircleTeam[] };
     return j.teams ?? [];
@@ -31,7 +32,7 @@ export async function loadRecommendations(teams: string[]): Promise<CircleRecs> 
   const out: CircleRecs = Object.fromEntries(teams.map((t) => [t, { confirmed: [], pending: 0 }]));
   let ret: Record<string, { recommended?: string[] }> = {};
   try {
-    const { data } = await sb.storage.from("owners-private").download("retentions.json");
+    const data = await privateFile(sb, "retentions.json");
     if (data) ret = JSON.parse(await data.text());
   } catch {}
   const { data: rows } = await sb.from("owner_recommendations").select("registration_id, team_name");

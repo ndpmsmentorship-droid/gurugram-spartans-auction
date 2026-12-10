@@ -1,4 +1,5 @@
 import { getCurrentProfile } from "@/lib/auth";
+import { privateFile } from "@/lib/owners-private";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownTeam } from "@/lib/auction/owner-team";
 import { DEMO_DIVISION } from "@/lib/auction/target";
@@ -62,7 +63,7 @@ async function recommendationsUsed(sb: any, team: { id: string; name: string }, 
   let retained: string[] = [];
   let named: string[] = [];
   try {
-    const { data: f } = await sb.storage.from("owners-private").download("retentions.json");
+    const f = await privateFile(sb, "retentions.json");
     const j = f ? (JSON.parse(await f.text()) as Record<string, { retained?: string[]; recommended?: string[] }>) : {};
     const mine = Object.entries(j).find(([t]) => sameTeam(t, team.name))?.[1];
     retained = mine?.retained ?? [];

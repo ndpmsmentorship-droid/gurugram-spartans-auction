@@ -1,4 +1,5 @@
 import "server-only";
+import { privateFile } from "@/lib/owners-private";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // The live player pool for the owners' portal: every Season 2 registration as
@@ -171,7 +172,7 @@ export async function loadOwnerPool({
   const ownerByMaster = new Map<string, string>();
   const retainedByMaster = new Map<string, string>();
   try {
-    const { data: f } = await sb.storage.from("owners-private").download("retentions.json");
+    const f = await privateFile(sb, "retentions.json");
     if (f) {
       const j = JSON.parse(await f.text()) as Record<string, { owners?: string[]; retained?: string[] }>;
       for (const [t, v] of Object.entries(j)) {
@@ -184,7 +185,7 @@ export async function loadOwnerPool({
   // retentions.json, so the mark also switches on by itself the day a named player registers. Shape: { legends: [{ id, name }] }.
   const legendByMaster = new Set<string>();
   try {
-    const { data: f } = await sb.storage.from("owners-private").download("legends.json");
+    const f = await privateFile(sb, "legends.json");
     if (f) for (const l of (JSON.parse(await f.text()) as { legends?: { id: string }[] }).legends ?? []) legendByMaster.add(l.id);
   } catch {}
   const masters = new Map<string, Master>();

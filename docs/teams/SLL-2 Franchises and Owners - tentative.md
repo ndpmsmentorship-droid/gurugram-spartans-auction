@@ -14,7 +14,7 @@ confirmed._
 | 3 | Goan Monks | Aditya Prakash Sharma, Sameer Bhalla | 2 | `goanmonks` | Aditya Sharma → full name | — |
 | 4 | Punjab Warriors | Sunil Bansal | 1 | `punjab` | Renamed from Punjab Royals | New logo (old one is Punjab Royals) |
 | 5 | Tokyo Drifters | Vikram Chaddha, Saurabh Anand, Sumit Talwar | 3 | `tokyodrifters` | — | Logo |
-| 6 | Gurugram Gladiators (was Gurugram Knights until 7 Dec) | Ayush Jagga, Sajal Sharma | 2 | `gknights` | Was "Gurugram Knights"; Sajal Sharma added | Logo; see note on Sajal |
+| 6 | Gurugram Gladiators (renamed 7 Dec) | Ayush Jagga, Sajal Sharma | 2 | `gurugramknights` | Renamed 7 Dec; Sajal Sharma added | Logo; see note on Sajal |
 | 7 | UP Chandigarh Warriors (was UP Warriors until 7 Dec) | Sandeep Kumar, Bharat Sharma | 2 | `upwarriors` | — | Logo |
 | 8 | Jaipur Royals | Saurav Suneja | 1 | `jaipur` | Hemant Kumar no longer listed | Confirm Hemant Kumar is out |
 | 9 | Team 9 (name awaited) | Puneet Jain, Sandeep Bharadwaj | 2 | none | Was "Puneet's team / SLL 13"; Sandeep Bharadwaj added | Team name, logo, login |
@@ -74,5 +74,5 @@ From the draft Franchise Participation Agreement and the Rules (3 Nov):
   Bharadwaj; Team 10 in consideration; Bengal Tigers and Chennai Thalaiva excluded for now (confirmed by Nikhil).
 - 8 Nov 2026 — first tentative list, built from the 5 Nov official list.
 - Earlier: SLL 10 → Tokyo Drifters (5 Nov); Lucknow owner is Prashant Yadav, not Dr. Rohan;
-  Gurugram Spartans → Gurugram Knights; the SCCL 6 "Team Owners" sheet (24 teams, used in Sep)
+  Gurugram Spartans → Gurugram Gladiators; the SCCL 6 "Team Owners" sheet (24 teams, used in Sep)
   is **not** the SLL-2 list.

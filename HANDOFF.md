@@ -27,7 +27,7 @@ Full checklist in TODO.md (top). Code map:
 - **Mobile pass (2 Nov):** schedule cards, owners countdown/AI card, plan strategy grid, live-pool rows wrap, pool search placeholder.
 - **Selected-player fee is ₹4,000** (was ₹3,000) on the home page and the old in-app register/FAQ.
 - **Data fixes still waiting on Nikhil's OK:** `sccl_s6_players` "Rohit Rohilla 13-05-1988" (DOB in the name, shows on /auction) and one `scout_players` role "ALl-Rounder".
-- **Open content questions:** /auction still shows SARDA S1 borrowed squads (233 signed, 12 teams) — start empty for SLL-2? War Room/Plan pool is the ~1,038 S1 players, not SLL-2 registrants. Demo owner (Gurugram Knights) shows a test sale of Amit Sehrawat ₹6,000. "ND CricVideos AI" lines are off-brand orange.
+- **Open content questions:** /auction still shows SARDA S1 borrowed squads (233 signed, 12 teams) — start empty for SLL-2? War Room/Plan pool is the ~1,038 S1 players, not SLL-2 registrants. Demo owner (Gurugram Gladiators) shows a test sale of Amit Sehrawat ₹6,000. "ND CricVideos AI" lines are off-brand orange.
 
 ### ⏸ READY, NOT LIVE — simple stage filters (built 20 Nov; ship ONLY when Nikhil says go)
 Branch **`simple-stages`** in BOTH repos: playful-site 08305e5 (admin) + gurugram-spartans-auction a723388 (owners' pool).

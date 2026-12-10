@@ -26,7 +26,7 @@ const RENAME: Record<string, string> = {
   "Uttrakhand Yoddhas": "Diplomats 2",
   "Bhojpuri Dabangs": "SLL 13",
   "Japani Tsunami": "SLL 14",
-  "Gurugram Spartans": "Gurugram Knights",
+  "Gurugram Spartans": "Gurugram Gladiators",
   "Chennai Thalaivas": "Chennai Thalaiva",
   "Punjab Royals Legends": "Punjab Royals",
 };

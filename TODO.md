@@ -112,7 +112,7 @@ Strikers 3, everyone else 0.
 - [x] **War Room = work in progress** for owners (coming-soon card; admins still see it with a banner). Default tab is now Plan.
 - [ ] **Before 19 Dec: the LIVE BOARD still runs Season 1 rules** — `SDLL_RULES` in src/lib/auction/rules.ts (squad 16–25, caps 3/8/13/3, bases 30K/20K/10K/5K) and `auction_rules` in the database. Align both with `SLL2_SQUAD` (needs SQL), then open the War Room to owners.
 - [ ] When SPI is published: replace "A/B · SPI pending" with the real A / B per player and add the A 6 · B 8 checks.
-- [ ] **Owners list from Nikhil (25 Nov)** in franchises.ts: ACCI = Vishal Salgy, Russell A Stamets, Pradeep Mahalawat · UP Warriors = Sandeep Kumar, Gaganpreet Singh, Vished Banger · Tokyo Drifters (marked) · Lucknow = Prashant Yadav, Luvi Grover · Punjab Royals = Sunil Bansal · Gurugram Knights = Ayush Jagga, Prateek Suneja. Still to place: #10 Parakh Kapoor (team?), #11 Saurav Suneja (Jaipur Royals? Hemant Kumar still listed), #12 Team E2E (confirmed — which slot, owners?), #7–9 blank, Diplomats 1/2 open. Only Vishal Salgy + Luvi Grover (+ Tokyo Drifters) are registered and marked; mark the rest on /admin as they register (Ayush Jagga stopped at the payment step).
+- [ ] **Owners list from Nikhil (25 Nov)** in franchises.ts: ACCI = Vishal Salgy, Russell A Stamets, Pradeep Mahalawat · UP Warriors = Sandeep Kumar, Gaganpreet Singh, Vished Banger · Tokyo Drifters (marked) · Lucknow = Prashant Yadav, Luvi Grover · Punjab Royals = Sunil Bansal · Gurugram Gladiators = Ayush Jagga, Prateek Suneja. Still to place: #10 Parakh Kapoor (team?), #11 Saurav Suneja (Jaipur Royals? Hemant Kumar still listed), #12 Team E2E (confirmed — which slot, owners?), #7–9 blank, Diplomats 1/2 open. Only Vishal Salgy + Luvi Grover (+ Tokyo Drifters) are registered and marked; mark the rest on /admin as they register (Ayush Jagga stopped at the payment step).
 - [ ] Owner logins: Diplomats 1/2, SLL 13/14 still have no owner linked; Sachin-style test owners under 35 will show a red rules warning (no owner may be under 35).
 
 ## MASTER LIST — SLL-2 workstreams (Nikhil, 5 Nov 2026)
@@ -156,10 +156,10 @@ Dates now: auction Sat 12 Dec 2026 · opener Sat 16 Jan 2027 · final Sun 7 Mar 
 - [ ] Answer ready: who vets, how categories are set, what an owner can see about a player
 
 **2. Owners Portal + Ball Library — tour and demo**
-- [x] Demo owner login: username `demo` → Gurugram Knights (was Spartans) (`scripts/demo-owner-login.mts`), 10 targets seeded; owners can't record, live board untouched — 30 Oct
-- [x] Demo unlinked from Gurugram Knights; real login `gknights` — 7 Nov
-- [ ] Leftover sale on the SLL-2 board: Amit Sehrawat → Gurugram Knights ₹6,000 (shows in War Room) — Nikhil to say keep or undo
-- [x] 14 teams per the owners' meet deck (`scripts/sll2-teams-oct30.mts`): SLL 10, Diplomats 1/2, SLL 13/14, Gurugram Knights, Chennai Thalaiva, Punjab Royals; owners on the landing cards; every purse ₹5 L + ₹1 L top-up — 30 Oct
+- [x] Demo owner login: username `demo` → Gurugram Gladiators (was Spartans) (`scripts/demo-owner-login.mts`), 10 targets seeded; owners can't record, live board untouched — 30 Oct
+- [x] Demo unlinked from Gurugram Gladiators; real login `gurugramknights` — 7 Nov
+- [ ] Leftover sale on the SLL-2 board: Amit Sehrawat → Gurugram Gladiators ₹6,000 (shows in War Room) — Nikhil to say keep or undo
+- [x] 14 teams per the owners' meet deck (`scripts/sll2-teams-oct30.mts`): SLL 10, Diplomats 1/2, SLL 13/14, Gurugram Gladiators, Chennai Thalaiva, Punjab Royals; owners on the landing cards; every purse ₹5 L + ₹1 L top-up — 30 Oct
 - [x] Owners: /plan squad planner (5 strategies, XII field map, Going for him / Hold / Reject) + War Room live decision card (verdict, XII impact, ceiling, chance, Why/Risk/Alternative) + AI scout chat (off until ANTHROPIC_API_KEY is set on Vercel) — 30 Oct
 - [x] Owners' portal v2 (30 Oct): SLL-2 brand kit app-wide; new login; /owners home (franchise, purse, Plan / Live pool / War Room / AI scout cards); /war-room = one page with Plan · Live pool · War Room tabs, AI scout on every tab; Live pool = registrations as Selected / Under review / Rejected (no contact, DOB, Aadhaar, fee or vetting notes; 99999… test numbers hidden)
 - [ ] Header still shows 'Register' to signed-in owners on phones (DEMO_MODE nav) — decide
@@ -167,7 +167,7 @@ Dates now: auction Sat 12 Dec 2026 · opener Sat 16 Jan 2027 · final Sun 7 Mar 
 - [ ] Auction rules in the app still SLL-1 style (squad 16–25, A+/A/B/Special, base 30K/20K/10K/5K); owners' meet deck says squad 18 (Legend 2 · 40+ 8 · 35+ 6 · 30+ 2), playing 12, bases Legend 15K · 40+ 20K · 35+ 35K · 30+ 35K, tender + chit draw at max — align War Room + planner
 - [ ] Planner/War Room pool is still the Sarda/SCCL stand-in pool; swap in vetted SLL-2 registrants (no-data players get flagged automatically)
 - [ ] Plan calls (going/hold/reject) live on the owner's device only; a plan_calls table would sync phone + laptop
-- [ ] Logos for UP Warriors, Gurugram Knights, SLL 10, Diplomats 1/2, SLL 13/14 (lettered crests until then); real names for SLL 13/14 (SLL 10 = Tokyo Drifters, 5 Nov) and the Diplomats teams
+- [ ] Logos for UP Warriors, Gurugram Gladiators, SLL 10, Diplomats 1/2, SLL 13/14 (lettered crests until then); real names for SLL 13/14 (SLL 10 = Tokyo Drifters, 5 Nov) and the Diplomats teams
 - [ ] Script: Scouting pool rankings → player profile → War Room (purse, max safe bid, open slots) → My Squad
 - [ ] Ball Library: one Season 1 match — ball-by-ball video, pitch map, wagon wheel
 - [ ] Backup: screen recording of the full demo in case Wi-Fi fails; laptop + HDMI + hotspot

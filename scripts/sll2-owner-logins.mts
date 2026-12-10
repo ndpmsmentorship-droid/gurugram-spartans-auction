@@ -33,7 +33,7 @@ const USERNAME: Record<string, string> = {
   "Bengal Tigers": "thebengaltigers",
   "Chennai Thalaiva": "chennai",
   "Goan Monks": "goanmonks",
-  "Gurugram Gladiators": "gknights", // was Gurugram Knights until 7 Dec 2026
+  "Gurugram Gladiators": "gurugramknights", // renamed 7 Dec 2026; the login keeps its first username (gurugramknights, linked in the DB; "gknights" was never made)
   "Jaipur Royals": "jaipur",
   "Barrington Red Fox": "barringtonredfox", // made 9 Dec 2026 by hand (was Team Awaited / Franchise 10), forced password change at first sign-in
   "Jaipur Blasters": "jaipurblasters", // made 8 Dec 2026 by hand (was Franchise 14), forced password change at first sign-in

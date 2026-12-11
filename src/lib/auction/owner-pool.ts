@@ -1,6 +1,7 @@
 import "server-only";
 import { privateFile } from "@/lib/owners-private";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { byRec } from "@/lib/auction/recommend-rules";
 
 // The live player pool for the owners' portal: every Season 2 registration as
 // it comes in, grouped Selected / Under review / Rejected from the league's
@@ -38,6 +39,7 @@ export type PoolEntry = {
   // teams did would show their auction interest; the team names stay on the league admin.
   recBy: string[];
   mine: boolean; // the signed-in owner's own team is one of them
+  viaRec: boolean; // in the pool because of a recommendation (withdrawing it takes him back out)
   returning: boolean;
   role: string;
   employer: string | null;
@@ -120,7 +122,7 @@ export async function loadOwnerPool({
   const { data, error } = await sb
     .from("registrations")
     .select(
-      "id, phone, full_name, status, fee_status, linkedin_verified, is_returning, master_id, batting_hand, bowling_type, allrounder, is_keeper, employer, designation, photo_thumb_path, created_at, dob, owner_team, cricheroes_link",
+      "id, phone, full_name, status, fee_status, linkedin_verified, is_returning, master_id, batting_hand, bowling_type, allrounder, is_keeper, employer, designation, photo_thumb_path, created_at, dob, owner_team, cricheroes_link, admin_note",
     )
     .eq("season", SEASON)
     .order("created_at", { ascending: false });
@@ -146,6 +148,7 @@ export async function loadOwnerPool({
     dob: string | null;
     owner_team: string | null;
     cricheroes_link: string | null;
+    admin_note: string | null; // read only for the "Pool by recommendation" tag; never sent to owners
   };
   // Nobody is hidden by phone number (Nikhil, 7 Nov): test entries are deleted, not filtered.
   const rows = (data ?? []) as Row[];
@@ -309,6 +312,7 @@ export async function loadOwnerPool({
       recommend: false,
       recBy: [],
       mine: false,
+      viaRec: false,
       returning: x.is_returning,
       role: m?.primary_role ? [m.primary_role, m.bowling_style].filter(Boolean).join(" · ") : "Role not given yet",
       employer: null,
@@ -340,6 +344,7 @@ export async function loadOwnerPool({
       recommend: r.status === "under_review",
       recBy: (recs.get(r.id) ?? []).map((x) => (teamId && x.team_id === teamId ? x.team_name : "owner")),
       mine: !!teamId && (recs.get(r.id) ?? []).some((x) => x.team_id === teamId),
+      viaRec: r.status === "approved" && byRec(r.admin_note),
       returning: r.is_returning,
       role: roleOf(r, m),
       employer: r.employer,

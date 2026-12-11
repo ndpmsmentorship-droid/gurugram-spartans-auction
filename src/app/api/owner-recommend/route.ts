@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { ownTeam } from "@/lib/auction/owner-team";
 import { DEMO_DIVISION } from "@/lib/auction/target";
 import { logOwnerActivity } from "@/lib/owner-activity";
-import { REC_LIMIT, recsClosed, sameTeam } from "@/lib/auction/recommend-rules";
+import { POOL_BY_REC, REC_LIMIT, byRec, recsClosed, sameTeam } from "@/lib/auction/recommend-rules";
 
 // An owner recommends (or withdraws a recommendation for) a player whose corporate profiling asked for a
 // franchise owner's recommendation (Nikhil, 23 Nov 2026). One per team per player; the league admin sees
@@ -27,12 +27,14 @@ export async function POST(req: Request) {
     const { error } = await sb.from("owner_recommendations").delete().eq("registration_id", id).eq("team_id", team.id);
     if (error) return Response.json({ error: "Couldn't withdraw it. Please try again." }, { status: 500 });
     await logOwnerActivity(profile, "withdraw", await regName(sb, id));
-    return Response.json({ ok: true, on: false });
+    // Back out of the pool if a recommendation put him there and no other franchise still recommends him.
+    const back = await backToReview(sb, id);
+    return Response.json({ ok: true, on: false, back });
   }
   // The League closed some franchises' recommendations outright (Nikhil, 9 Dec 2026).
   if (recsClosed(team.name))
     return Response.json({ error: `Recommendations are closed for ${team.name} by the League. You can still withdraw one you made.` }, { status: 409 });
-  const { data: reg } = await sb.from("registrations").select("status").eq("id", id).maybeSingle();
+  const { data: reg } = await sb.from("registrations").select("status, fee_status, admin_note").eq("id", id).maybeSingle();
   if (reg?.status !== "under_review") return Response.json({ error: "This player doesn't need a recommendation." }, { status: 409 });
   // Up to two per franchise (rule book 2.29, Nikhil 9 Dec 2026), counting the players it recommended AND any player it
   // retained who still needs a recommendation (Nikhil, 9 Dec): withdraw one to pick another.
@@ -49,7 +51,32 @@ export async function POST(req: Request) {
     .upsert({ registration_id: id, team_id: team.id, team_name: team.name, profile_id: profile.id, note }, { onConflict: "registration_id,team_id" });
   if (error) return Response.json({ error: "Couldn't save the recommendation. Please try again." }, { status: 500 });
   await logOwnerActivity(profile, "recommend", await regName(sb, id));
-  return Response.json({ ok: true, on: true });
+  // Fee verified: straight into the auction pool (Nikhil, 11 Dec 2026). No mail; the League can still change it on /admin.
+  let pool = false;
+  if (reg.fee_status === "verified") {
+    const tag = `${POOL_BY_REC}: ${team.name}, ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}`;
+    const now = new Date().toISOString();
+    const { error: e2 } = await sb
+      .from("registrations")
+      .update({ status: "approved", admin_note: reg.admin_note ? `${reg.admin_note} · ${tag}` : tag, reviewed_at: now, updated_at: now })
+      .eq("id", id)
+      .eq("status", "under_review");
+    pool = !e2;
+  }
+  return Response.json({ ok: true, on: true, pool });
+}
+
+// Undo a recommendation's move into the pool once nobody recommends the player any more.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function backToReview(sb: any, id: string): Promise<boolean> {
+  const { count } = await sb.from("owner_recommendations").select("id", { count: "exact", head: true }).eq("registration_id", id);
+  if (count) return false;
+  const { data: r } = await sb.from("registrations").select("status, admin_note").eq("id", id).maybeSingle();
+  if (r?.status !== "approved" || !byRec(r.admin_note)) return false;
+  const note = String(r.admin_note).split(" · ").filter((x: string) => !x.startsWith(POOL_BY_REC)).join(" · ").trim() || null;
+  const now = new Date().toISOString();
+  const { error } = await sb.from("registrations").update({ status: "under_review", admin_note: note, reviewed_at: now, updated_at: now }).eq("id", id).eq("status", "approved");
+  return !error;
 }
 
 // What counts against a franchise's two (leaving out `except`, the player being recommended now): every player it

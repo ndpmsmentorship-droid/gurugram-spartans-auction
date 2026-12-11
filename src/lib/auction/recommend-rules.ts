@@ -12,3 +12,10 @@ export const RECS_CLOSED = ["ACCI", "Goan Monks"];
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export const sameTeam = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && key(a) === key(b);
 export const recsClosed = (team: string | null | undefined) => RECS_CLOSED.some((t) => sameTeam(t, team));
+
+// A recommended player whose fee is verified goes straight into the pool; if the recommendation is withdrawn and no
+// other franchise still recommends him, he goes back to "recommendation required" (Nikhil, 11 Dec 2026). The move is
+// marked in the registration's admin_note with this tag, so a withdrawal only undoes a move the recommendation made
+// (never a player the League approved itself).
+export const POOL_BY_REC = "Pool by recommendation";
+export const byRec = (note: string | null | undefined) => (note ?? "").includes(POOL_BY_REC);

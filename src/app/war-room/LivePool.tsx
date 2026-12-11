@@ -156,11 +156,12 @@ export function usePool() {
 
 // An owner's Recommend button for a player whose profiling asked for a franchise owner's recommendation
 // (Nikhil, 23 Nov 2026). Saved per team; the league still makes the final call.
-function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (on: boolean) => void }) {
+function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (on: boolean, moved: boolean) => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const send = async (on: boolean) => {
-    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend up to two players.`)) return;
+    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend up to two players. If his fee is verified he goes straight into the auction pool.`)) return;
+    if (!on && p.viaRec && !confirm(`Withdraw your recommendation for ${p.name}?\n\nHe is in the auction pool because of it, so unless another franchise recommends him he goes back to "Needs recommendation".`)) return;
     setBusy(true);
     setErr(null);
     const r = await fetch("/spartansscout/api/owner-recommend", {
@@ -171,7 +172,7 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
     const j = r ? await r.json().catch(() => null) : null;
     setBusy(false);
     if (!r?.ok) return setErr(j?.error ?? "Couldn't save. Please try again.");
-    onDone(on);
+    onDone(on, on ? !!j?.pool : !!j?.back);
   };
   return p.mine ? (
     <span className="flex items-center gap-1.5">
@@ -356,18 +357,30 @@ export default function LivePool() {
                     <Dot c="#7c3aed" /> Needs a recommendation
                   </span>
                 )}
-                {p.recommend && team && (
+                {team && (p.recommend || (p.viaRec && p.mine)) && (
                   <Recommend
                     p={p}
                     team={team}
-                    onDone={(on) =>
+                    onDone={(on, moved) =>
                       setPool((xs) =>
                         (xs ?? []).map((x) =>
-                          x.id !== p.id ? x : { ...x, mine: on, recBy: on ? [...x.recBy.filter((t) => t !== team), team] : x.recBy.filter((t) => t !== team) },
+                          x.id !== p.id
+                            ? x
+                            : {
+                                ...x,
+                                mine: on,
+                                recBy: on ? [...x.recBy.filter((t) => t !== team), team] : x.recBy.filter((t) => t !== team),
+                                // Recommended with the fee verified: into the pool. Withdrawn: back to needing one.
+                                ...(moved && on ? { status: "pool" as const, recommend: false, viaRec: true } : {}),
+                                ...(moved && !on ? { status: "profiling_pending" as const, recommend: true, viaRec: false } : {}),
+                              },
                         ),
                       )
                     }
                   />
+                )}
+                {p.viaRec && !p.recommend && (
+                  <span className="text-right text-[0.625rem] leading-snug text-muted">In the pool on a franchise&rsquo;s recommendation</span>
                 )}
                 {p.recommend && p.recBy.length > 0 && (
                   <span className="text-right text-[0.625rem] leading-snug text-muted">

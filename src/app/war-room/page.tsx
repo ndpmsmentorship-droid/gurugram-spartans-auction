@@ -8,6 +8,7 @@ import { LEAGUE_NAME, LEAGUE } from "@/lib/league";
 import { SPI_PUBLISHED } from "@/lib/scout/tier";
 import { type WRPlayer, type WRTeam } from "./WarRoom";
 import OwnerPortal, { type PortalTab } from "./OwnerPortal";
+import { spiPass } from "@/lib/spi-pass";
 import { selectAll } from "@/lib/supabase/select-all";
 import { inRegistrationPool } from "@/lib/auction/reg-pool";
 import { logOwnerActivity } from "@/lib/owner-activity";
@@ -74,7 +75,8 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   return (
     <OwnerPortal
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
-      tab={(["plan", "pool", "owners", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
+      spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
+      tab={(["plan", "pool", "spi", "owners", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

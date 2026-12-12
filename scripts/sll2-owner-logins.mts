@@ -38,7 +38,7 @@ const USERNAME: Record<string, string> = {
   "Jaipur Royals": "jaipur",
   "Barrington Red Fox": "barringtonredfox", // made 9 Dec 2026 by hand (was Team Awaited / Franchise 10), forced password change at first sign-in
   "Jaipur Blasters": "jaipurblasters", // made 8 Dec 2026 by hand (was Franchise 14), forced password change at first sign-in
-  "KEI India Livewires": "keiindia", // made 10 Dec 2026, forced password change at first sign-in
+  "Bhiwadi Power Wings": "keiindia", // made 10 Dec 2026 as KEI India Livewires, renamed 13 Dec (login stays keiindia), forced password change at first sign-in
   "Lucknow Strikers": "lucknow",
   "Punjab Royals": "punjab",
   "Tokyo Drifters": "tokyodrifters",

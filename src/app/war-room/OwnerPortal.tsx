@@ -12,11 +12,12 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "plan" | "pool" | "owners" | "live";
+export type PortalTab = "plan" | "pool" | "spi" | "owners" | "live";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Live pool", short: "Pool" },
+  { key: "spi", label: "SPI", short: "SPI" },
   { key: "owners", label: "Owners’ Circle", short: "Owners" },
   { key: "live", label: "War Zone", short: "War Zone" },
 ];
@@ -30,11 +31,14 @@ export default function OwnerPortal({
   warRoom,
   plan,
   circle,
+  spiSrc,
 }: {
   tab: PortalTab;
   warRoom: Omit<React.ComponentProps<typeof WarRoom>, "onSnapshot">;
   plan: { seasonId: string; profileId: string; team: PlanTeam; players: PoolPlayer[]; leagueName?: string };
   circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null>; recs: CircleRecs };
+  // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
+  spiSrc: string;
 }) {
   const [tab, setTab] = useState<PortalTab>(initial);
   // The tabs live in the site masthead (Nav renders #owner-tabs-slot on owners' pages).
@@ -109,6 +113,17 @@ export default function OwnerPortal({
         </div>
         <div hidden={tab !== "pool"}>
           <LivePool />
+        </div>
+        <div hidden={tab !== "spi"}>
+          {/* Loaded only once the tab is opened (heavy page). */}
+          {tab === "spi" && (
+            <div className="mx-auto max-w-[1320px]">
+              <iframe src={spiSrc} title="SLL-2 Players Index" className="block h-[calc(100vh-150px)] min-h-[560px] w-full rounded-[14px] border border-line bg-white" />
+              <p className="mt-2 text-right text-xs text-muted">
+                <a href={spiSrc} target="_blank" rel="noopener noreferrer" className="underline">Open the SPI in a new tab ↗</a>
+              </p>
+            </div>
+          )}
         </div>
         <div hidden={tab !== "owners"}>
           {/* Open to franchise owners since 10 Dec 2026 (page.tsx passes teams only to real owners and admins). */}

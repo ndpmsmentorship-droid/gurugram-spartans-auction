@@ -18,7 +18,7 @@ export type TeamActivity = {
   min7: number;
   minAll: number;
   visits: number;
-  tabs: { plan: number; pool: number; live: number };
+  tabs: { plan: number; pool: number; spi: number; live: number };
   downloads: number;
   recommends: number;
   withdraws: number;
@@ -76,7 +76,7 @@ export async function loadOwnerActivity(days = 30): Promise<{ teams: TeamActivit
     for (const e of mine) perDay[istDay(e.at)] = (perDay[istDay(e.at)] ?? 0) + (e.kind === "heartbeat" ? HEARTBEAT_MIN : e.kind === "visit" ? 1 : 0);
     const week = mine.filter((e) => +new Date(e.at) >= weekAgo);
     const a = t.owner_profile_id ? auth.get(t.owner_profile_id) : undefined;
-    const tabs = { plan: 0, pool: 0, live: 0 };
+    const tabs = { plan: 0, pool: 0, spi: 0, live: 0 };
     for (const e of mine) if ((e.kind === "tab" || e.kind === "visit") && e.detail && e.detail in tabs) tabs[e.detail as keyof typeof tabs]++;
     return {
       teamId: t.id,

@@ -72,6 +72,7 @@ export default async function OwnerActivityPage() {
               <th className={cell}>Opens</th>
               <th className={cell}>Plan</th>
               <th className={cell}>Pool</th>
+              <th className={cell}>SPI</th>
               <th className={cell}>Excel</th>
               <th className={cell}>Recomm.</th>
               <th className={cell}>XII saves</th>
@@ -101,6 +102,7 @@ export default async function OwnerActivityPage() {
                 <td className={cell}>{t.visits || "–"}</td>
                 <td className={cell}>{t.tabs.plan || "–"}</td>
                 <td className={cell}>{t.tabs.pool || "–"}</td>
+                <td className={cell}>{t.tabs.spi || "–"}</td>
                 <td className={cell}>{t.downloads || "–"}</td>
                 <td className={cell}>{t.recommends ? `${t.recommends}${t.withdraws ? ` (−${t.withdraws})` : ""}` : "–"}</td>
                 <td className={cell}>{t.xii || "–"}</td>

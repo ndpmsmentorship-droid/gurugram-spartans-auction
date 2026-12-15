@@ -105,7 +105,7 @@ Last updated: 2026-12-15
 - [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, B for the rest (10 or more)
 - [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
-- [ ] C4. "At the cap" screen: mark the teams still in, record each sealed figure (paper slips, or the owners' login if Nikhil says build it), reveal on the big screen, tie = chit draw, all kept in the log
+- [x] C4. Secret tender built and live 15 Dec: T on the pad at the cap, 60 seconds, one sealed figure from each owner's phone (paper slip as back-up), opens lowest to highest on the big screen, tie = chit draw recorded by tap. Still to do: rehearse with real owner logins at Friday's dry run
 - [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000
 - [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 18 players and 2 Legends
 - [ ] C7. Rounds: Legends, then A, then B, random order inside each, then accelerated rounds for the unsold

@@ -1,5 +1,6 @@
 import "server-only";
 import { privateFile } from "@/lib/owners-private";
+import { loadRoleTags, type RoleTag } from "@/lib/auction/role-tags";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { byRec } from "@/lib/auction/recommend-rules";
 
@@ -59,6 +60,7 @@ export type PoolEntry = {
   owner: string | null; // franchise this player owns (owner marker on the league admin)
   retained: string | null; // franchise that retained him before the auction (owners-private/retentions.json)
   keeper: boolean;
+  roleTags: RoleTag[]; // top-10 jobs in the top leagues, e.g. Death bowler #2 (role-tags.ts)
   tags: string[]; // CricHeroes player-type tags, e.g. Hard Hitter · Economist
   chLink: string | null; // public CricHeroes profile (https://cricheroes.com/… only)
 };
@@ -191,6 +193,7 @@ export async function loadOwnerPool({
     const f = await privateFile(sb, "legends.json");
     if (f) for (const l of (JSON.parse(await f.text()) as { legends?: { id: string }[] }).legends ?? []) legendByMaster.add(l.id);
   } catch {}
+  const roleTags = await loadRoleTags(sb);
   const masters = new Map<string, Master>();
   if (ids.length) {
     const { data: ms } = await sb
@@ -331,6 +334,7 @@ export async function loadOwnerPool({
       retained: retainedFor(x.master_id, m?.dob ?? null),
       keeper: /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
+      roleTags: roleTags({ master: x.master_id, link: m?.cricheroes_link }),
       chLink: chUrl(m?.cricheroes_link),
     };
   });
@@ -365,6 +369,7 @@ export async function loadOwnerPool({
       retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),
       tags: Array.isArray(st.ch_tags) ? (st.ch_tags as unknown[]).map(String) : [],
+      roleTags: roleTags({ master: r.master_id, link: m?.cricheroes_link ?? r.cricheroes_link }),
       chLink: chUrl(m?.cricheroes_link, r.cricheroes_link),
     };
   });

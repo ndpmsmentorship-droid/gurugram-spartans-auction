@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { readLiveLot, type LiveLot } from "./read";
 import { getAuctionSeasonId, AUCTION_DIVISIONS, onAuctionBoard } from "./target";
 import { normCategory } from "@/lib/scout/tier";
+import { loadRoleTags } from "./role-tags";
 import { findFranchise } from "@/app/franchises";
 import type { LotPlayerDetail } from "@/app/auction/PlayerIdentity";
 
@@ -71,7 +72,7 @@ export type BoardData = {
 const CAT_ORDER: Record<string, number> = { "A+": 0, A: 1, B: 2, Special: 3 };
 
 const PLAYER_COLS =
-  "id, full_name, auction_category, primary_role, overall_index, is_marquee, photo_url, age, " +
+  "id, cricheroes_link, full_name, auction_category, primary_role, overall_index, is_marquee, photo_url, age, " +
   "bat_matches, runs, bat_avg, bat_sr, wickets, economy, bat_index, bowl_index, batting_style, bowling_style";
 
 /**
@@ -200,7 +201,7 @@ export async function loadBoard(opts: { queue?: number } = {}): Promise<BoardDat
   let bids: Bid[] = [];
   if (lot.player_id) {
     const { data: lp } = await sb.from("scout_players").select(PLAYER_COLS).eq("id", lot.player_id).maybeSingle();
-    if (lp) player = { ...(lp as any), overall_rank: rank.get(lot.player_id) ?? null };
+    if (lp) player = { ...(lp as any), overall_rank: rank.get(lot.player_id) ?? null, roleTags: (await loadRoleTags(sb))({ link: (lp as any).cricheroes_link }) };
     let start = -1;
     evs.forEach((e, i) => {
       if (e.kind === "put_up" && e.player_id === lot.player_id) start = i;

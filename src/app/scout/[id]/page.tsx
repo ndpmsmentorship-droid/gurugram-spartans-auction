@@ -14,6 +14,8 @@ import type { ScoutPlayerRow } from "@/lib/supabase/types";
 import PlayerWorkshop from "./PlayerWorkshop";
 import MarqueeToggle from "./MarqueeToggle";
 import SardaScout from "./SardaScout";
+import RoleTags from "@/app/RoleTags";
+import { loadRoleTags } from "@/lib/auction/role-tags";
 import { selectAll } from "@/lib/supabase/select-all";
 
 export default async function PlayerDetailPage({
@@ -59,6 +61,7 @@ export default async function PlayerDetailPage({
 
   if (!player) notFound();
 
+  const roleTags = (await loadRoleTags(supabase))({ link: player.cricheroes_link });
   const ranked = rankPlayers(pool);
   const rankedSelf = ranked.find((p) => p.id === id)!;
   const analytics = computeAnalytics(pool as unknown as AnalyticsInput[]);
@@ -207,6 +210,11 @@ export default async function PlayerDetailPage({
                 </span>
               ))}
             </div>
+            {roleTags.length > 0 && (
+              <div className="mt-3 space-y-1.5">
+                <RoleTags tags={roleTags} size="md" detail />
+              </div>
+            )}
           </div>
           <div className="shrink-0 text-left sm:text-right">
             {isAdmin ? (

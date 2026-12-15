@@ -416,7 +416,7 @@ function Panel({
     if (t.length < 2) return null;
     const noRole = (p: PoolEntry) => /^role not given/i.test(p.role);
     return avail
-      .filter((p) => `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")}`.toLowerCase().includes(t))
+      .filter((p) => `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")}`.toLowerCase().includes(t))
       .sort((a, b) => Number(noRole(a)) - Number(noRole(b)))
       .slice(0, 20);
   }, [q, avail]);

@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readLiveLot } from "@/lib/auction/read";
 import { getAuctionSeasonId, AUCTION_DIVISIONS, onAuctionBoard } from "@/lib/auction/target";
+import { loadRoleTags } from "@/lib/auction/role-tags";
 import { loadRosters } from "@/lib/auction/roster";
 import SquadsBoard, { type BoardPlayer, type BoardTeam } from "./SquadsBoard";
 import type { BlockState } from "./OnTheBlock";
@@ -89,7 +90,7 @@ export default async function AuctionPage() {
     const { data: lp } = await sb
       .from("scout_players")
       .select(
-        "id, full_name, auction_category, primary_role, overall_index, is_marquee, " +
+        "id, cricheroes_link, full_name, auction_category, primary_role, overall_index, is_marquee, " +
           "photo_url, age, bat_matches, runs, bat_avg, bat_sr, wickets, economy, bat_index, bowl_index"
       )
       .eq("id", lot.player_id)
@@ -97,7 +98,7 @@ export default async function AuctionPage() {
     if (lp) {
       block = {
         ...block,
-        player: { ...lp, overall_rank: poolRankMap.get(lp.id) ?? null },
+        player: { ...lp, overall_rank: poolRankMap.get(lp.id) ?? null, roleTags: (await loadRoleTags(sb))({ link: lp.cricheroes_link }) },
         leadingTeam:
           (boardTeams as BoardTeam[]).find((t) => t.id === lot.leading_team_id)?.name ?? null,
       };

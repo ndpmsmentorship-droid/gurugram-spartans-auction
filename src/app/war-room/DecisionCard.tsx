@@ -60,7 +60,7 @@ export default function DecisionCard({ p, v }: { p: Rated; v: Verdict }) {
               ))
             : <li>Nobody comparable is left after him.</li>)}
       </ul>
-      <p className="mt-2 text-[0.688rem] text-muted">Estimates from Sarda/SCCL and Ball Library records. Private to your team.</p>
+      <p className="mt-2 text-[0.688rem] text-muted">Estimates from top-league and Ball Library records. Private to your team.</p>
     </div>
   );
 }

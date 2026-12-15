@@ -224,7 +224,7 @@ export default function LivePool() {
   const noRole = (p: PoolEntry) => (p.status === "unpaid" ? 2 : 0) + (/^role not given/i.test(p.role) ? 1 : 0);
   const matching = (pool ?? [])
     .filter(
-      (p) => (tab === "all" || (tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
+      (p) => (tab === "all" || (tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
     )
     .sort((a, b) => Number(noRole(a)) - Number(noRole(b)));
   // Players per page: 10, 20 or 50 (Nikhil, 25 Nov 2026). A new tab, search or page size starts at page 1.

@@ -4,6 +4,7 @@
 // Returns a Blob-like { text() } or null, so callers that used `download()` change one line.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function privateFile(sb: any, name: string): Promise<{ text: () => Promise<string> } | null> {
+  if (!sb.storage) return null; // the local fixture client has no Storage
   const { data } = await sb.storage.from("owners-private").createSignedUrl(name, 60);
   if (!data?.signedUrl) return null;
   const r = await fetch(`${data.signedUrl}&cb=${Date.now()}`, { cache: "no-store" });

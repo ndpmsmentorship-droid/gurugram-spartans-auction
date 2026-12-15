@@ -13,6 +13,8 @@ import TeamCrest from "@/app/TeamCrest";
 import { catLabel, normCategory, SPI_PENDING, type AuctionCategory } from "@/lib/scout/tier";
 import { DEFAULT_RULES, inr, USCL_RETAIN, USCL_OWNER, USCL_AGE_BAND, USCL_PURSE, inAgeBand, bidStep } from "@/lib/auction/rules";
 import type { League } from "@/lib/league";
+import RoleTags from "@/app/RoleTags";
+import type { RoleTag } from "@/lib/auction/role-tags";
 import phaseData from "@/data/phase-stats.json";
 import cvMap from "@/data/cv-map.json";
 import LibraryPanel from "./LibraryPanel";
@@ -51,6 +53,7 @@ export type WRPlayer = {
   acquired: string | null;
   rtm_against: string | null;
   is_rejected: boolean | null;
+  roleTags?: RoleTag[];
 };
 type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null };
 
@@ -1039,7 +1042,7 @@ export default function WarRoom(props: {
             })}
           </ul>
           <p className="mt-3 text-[0.7rem] text-faint">
-            ★ phase stars: top 10 by economy in {PHASES.matches} SARDA S6 + USCL E1 matches (CricHeroes AI commentary). Suggestions are players still available that fit our category slots and our max safe bid.
+            ★ phase stars: top 10 by economy in {PHASES.matches} top-league matches. Suggestions are players still available that fit our category slots and our max safe bid.
           </p>
         </section>
       </div>
@@ -1332,8 +1335,9 @@ function Chips({ p }: { p: Enriched }) {
       {chips.map((c) => (
         <span key={c as string} className={`${chip} bg-wash text-ink`}>{c}</span>
       ))}
-      {p.starDeath && <span className={`${chip} bg-gold-fill text-gold`}>★ Top-10 death</span>}
-      {p.starPP && <span className={`${chip} bg-gold-fill text-gold`}>★ Top-10 powerplay</span>}
+      <RoleTags tags={p.roleTags} size="md" />
+      {p.starDeath && <span className={`${chip} bg-gold-fill text-gold`}>★ Top-10 death economy</span>}
+      {p.starPP && <span className={`${chip} bg-gold-fill text-gold`}>★ Top-10 powerplay economy</span>}
       {p.doubt.length > 0 && (
         <span className={`${chip} whitespace-normal`} style={{ background: "#fff4e0", color: "#9a5b00" }} title="Self-reported on the USCL registration — check CricHeroes before trusting the stats or the Index">
           ⚠ Self-reported stats: {p.doubt.join(", ")}

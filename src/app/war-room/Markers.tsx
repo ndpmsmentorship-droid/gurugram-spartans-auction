@@ -1,5 +1,6 @@
 "use client";
 
+import RoleTags from "@/app/RoleTags";
 import type { AgeBand, Category, PoolEntry } from "@/lib/auction/owner-pool";
 
 // The small marks on every player in the owners' portal (Plan + Live pool), and the key that
@@ -134,6 +135,7 @@ export function MarkRow({ p, showCategory = true, inPool = false }: { p: PoolEnt
       <RetainedChip team={p.retained} />
       <AgeChip band={p.ageBand} />
       {showCategory && <CategoryChip cat={p.cat} />}
+      <RoleTags tags={p.roleTags} />
       <TagChips tags={p.tags} />
       {!inPool && <FeeSeal paid={p.feePaid} />}
       <StatsSeal on={p.checkedOn} />
@@ -182,6 +184,11 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
   {
     title: "How he plays",
     items: [
+      {
+        mark: <span className="flex"><span className="rounded-full px-1.5 py-0.5 text-[0.625rem] font-semibold leading-tight text-white" style={{ background: "#14274e" }}>Death bowler · #2 in top leagues</span></span>,
+        name: "Role in the top leagues",
+        text: "Top 10 this season at one job: new ball, opening spell, death overs, big wickets, middle order or finishing. Information only: no effect on SPI, category or price. No tag does not mean weak; many players are not in these leagues.",
+      },
       { mark: <TagChips tags={["Hard Hitter"]} />, name: "CricHeroes tag", text: "Hard Hitter, Accumulator, Economist, Spearhead and more." },
       {
         mark: (

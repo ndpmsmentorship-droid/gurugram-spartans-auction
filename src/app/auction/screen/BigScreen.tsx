@@ -171,6 +171,18 @@ function PlayerPanel({ board }: { board: BoardData }) {
             ★ Marquee
           </span>
         )}
+        {/* top-league role tags sit on the foot of the photo: the text column has no spare height */}
+        {!!p.roleTags?.length && (
+          <div className="absolute inset-x-0 bottom-0 rounded-b-[0.8vw] px-[0.8vw] pb-[0.8vw] pt-[2.6vw]" style={{ background: "linear-gradient(to top, #0b1630 62%, rgba(11,22,48,0))" }}>
+            <p className="font-mono text-[0.7vw] font-semibold uppercase tracking-[0.18em] text-white/75">In top leagues</p>
+            {p.roleTags.map((t) => (
+              <div key={t.k} className="mt-[0.45vw] flex items-center gap-[0.6vw] leading-none">
+                <span className="min-w-[2.3vw] rounded-[0.35vw] bg-[#e8352b] px-[0.4vw] py-[0.35vw] text-center font-display text-[1.25vw] font-bold">#{t.rank}</span>
+                <span className="font-display text-[1.2vw] font-semibold uppercase leading-[1.05]">{t.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">

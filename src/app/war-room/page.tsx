@@ -10,6 +10,7 @@ import { type WRPlayer, type WRTeam } from "./WarRoom";
 import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { spiPass } from "@/lib/spi-pass";
 import { selectAll } from "@/lib/supabase/select-all";
+import { loadRoleTags } from "@/lib/auction/role-tags";
 import { inRegistrationPool } from "@/lib/auction/reg-pool";
 import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
@@ -52,7 +53,8 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   // Only players in the Season 2 registration pool (src/lib/auction/reg-pool.ts),
   // plus anyone already sold. The USCL demo keeps its own imported pool.
   const all = ((pool ?? []) as (WRPlayer & { source_id: string | null; cricheroes_link: string | null })[]).filter((p) => !p.is_rejected);
-  const pooled = (LEAGUE === "sdll" ? await inRegistrationPool(sb, all) : all) as WRPlayer[];
+  const roleTags = await loadRoleTags(sb);
+  const pooled = ((LEAGUE === "sdll" ? await inRegistrationPool(sb, all) : all) as typeof all).map((p) => ({ ...p, roleTags: roleTags({ link: p.cricheroes_link }) })) as WRPlayer[];
   // Unsold players carry no category until the SPI is published (tier.ts).
   const players = SPI_PUBLISHED ? pooled : pooled.map((p) => (p.team_id ? p : { ...p, auction_category: null }));
   // The planner uses the whole player database for now (Nikhil, 12 Nov 2026), one row per person:

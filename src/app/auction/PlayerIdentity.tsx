@@ -3,6 +3,8 @@
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import { catLabel } from "@/lib/scout/tier";
 import { clipsUrl } from "@/lib/scout/clips";
+import type { RoleTag } from "@/lib/auction/role-tags";
+import RoleTags from "@/app/RoleTags";
 
 // The full identity of whoever is on the block — photo, our rank/ID, and a
 // compact career stat strip — so the auctioneer and the room see the SAME
@@ -26,6 +28,7 @@ export type LotPlayerDetail = {
   bat_index: number | null;
   bowl_index: number | null;
   overall_index: number | null;
+  roleTags?: RoleTag[];
 };
 
 const n = (v: number | null | undefined, d = 0) =>
@@ -83,6 +86,12 @@ export default function PlayerIdentity({
             .filter(Boolean)
             .join(" · ")}
         </p>
+
+        {!!player.roleTags?.length && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <RoleTags tags={player.roleTags} size="md" />
+          </div>
+        )}
 
         {/* career stat strip */}
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">

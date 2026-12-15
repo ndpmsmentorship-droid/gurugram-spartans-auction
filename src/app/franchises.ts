@@ -8,6 +8,7 @@ import punjabRoyals from "./brand/teams/punjab-royals.webp";
 import tokyoDrifters from "./brand/teams/tokyo-drifters.webp";
 import gurugramGladiators from "./brand/teams/gurugram-gladiators.webp";
 import jaipurBlasters from "./brand/teams/jaipur-blasters.webp";
+import delhiExpat from "./brand/teams/delhi-expat-cc.webp";
 // 13 Dec 2026: new logos for 8 franchises from the league Drive (Franchise Logo folder); the same files are in
 // public/brand/teams and on teams.logo_url for the portal.
 
@@ -24,7 +25,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Lucknow Strikers", group: "A", logo: lucknowStrikers, owners: ["Prashant Yadav", "Luvi Grover"] },
   { name: "UP Chandigarh Warriors", group: "A", owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] }, // renamed from UP Warriors 7 Dec 2026 (login upchandigarhwarriors since 15 Dec)
   { name: "Tokyo Drifters", group: "A", logo: tokyoDrifters, owners: ["Vikram Chaddha", "Sumit Talwar", "Saurabh Anand"] },
-  { name: "Diplomats 1", group: "A", owners: [] },
+  { name: "Delhi Expat CC", group: "A", logo: delhiExpat, owners: [] }, // diplomats' team, was "Diplomats 1"; named 15 Dec 2026
   { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },
   { name: "Gurugram Gladiators", group: "B", logo: gurugramGladiators, owners: ["Ayush Jagga", "Prateek Suneja", "Gaurav Sethi"] }, // renamed 7 Dec 2026 (login stays gurugramknights); Gaurav Sethi Owner 3 from 10 Dec
   { name: "Jaipur Blasters", group: "B", logo: jaipurBlasters, owners: ["Ankit Bajpai", "Nikhil Raina", "Siddharth Juneja"] }, // Jaipur Royals slot; Jaipur Blasters confirmed 8 Dec 2026 (login jaipurblasters; teams row was "Franchise 14 (name TBA)")

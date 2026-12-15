@@ -92,8 +92,9 @@ Last updated: 2026-12-15
 
 **B. Wed 16 — freeze the pool**
 - [ ] B1. 3 pm: late registration closes. Clear the 33 still in profile check and the 12 unpaid
-- [x] Category A places cut from 105 to 90 (rule 2.15, Nikhil 15 Dec): about 60 A and 120 B to auction, for 42 A and 96 B places
-- [ ] B2. Grade with 90 A places (2.15) and the role mix (2.16). Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
+- [x] Category A = top 80 by SPI across the whole pool, no age brackets (rules 2.13-2.16, Nikhil 15 Dec). Today: 54 A to auction for 46 places, 128 B for 92, 27 Legends for 19
+- [ ] Decide: let a squad hold more than 10 B when A runs short? A squad of 18 = exactly 2 + 6 + 10 now, only 8 A spare, and 15 of the 54 are under 35 (one per XII)
+- [ ] B2. Grade: top 80 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
 - [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank
 - [ ] B5. Put owner + retained players in their teams at base price; purses reduce to match

@@ -14,6 +14,11 @@ Last updated: 2026-12-15
 - [x] Extra: logins for UP Chandigarh Warriors (renamed) and Lucknow Strikers (reset)
 - [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); own private database at /admin/diplomats with a Download data (Excel) button
 
+- [x] Extra (15 Dec): late registration reopened on a new private link until Wed 16 Dec 3 pm, with WhatsApp message + share image
+- [x] Extra (15 Dec): league emails back on; bouncing addresses blocked, list updates itself
+- [x] Extra (15 Dec): Punjab's third retention Vishal Dullu; Barrington's three retained confirmed; 35 owners + 26 retained. Excel with phones + kit sizes made (not in git)
+- [x] Extra (15 Dec): Delhi Expat CC = first diplomats' team, name + logo on landing, showcase, pitch deck
+
 **Partly done**
 - [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do
 - [ ] 16. Sahil: link shared with Nikhil; waiting for Sahil to fill the form before Wed 16 Dec 3 pm
@@ -46,7 +51,13 @@ Last updated: 2026-12-15
 - [x] Logo: keep the PepsiCo file he shared (15 Dec)
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
-- [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
+- [x] Deck: Rohit Rathi taken out of UP's retained players; he is a recommendation (15 Dec)
+- [ ] Landing page (cricvideos.in): which teams, in which groups? Still lists Bengal Tigers, Chennai Thalaiva, SLL 13, Srinagar; lacks Haryana Hammers, Delhi Giants, Barrington Red Fox, Bhiwadi Power Wings
+- [ ] /showcase: keep or remove Gurugram Spartans? Heading says twelve franchises, 13 are listed
+- [ ] Logos: UP Chandigarh Warriors, Bhiwadi Power Wings
+- [ ] Second diplomats' team: name + logo. Confirm Delhi Expat CC is in Group A (placed in the old Diplomats 1 slot)
+- [ ] New email addresses for the 7 players whose mails bounce
+- [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?
 
 ## 🔴 AUCTION PLAN — Tue 15 → Sat 19 Dec 2026 (written 15 Dec; don't start until Nikhil says go)
 

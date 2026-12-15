@@ -67,7 +67,8 @@ Last updated: 2026-12-15
 - [x] Deck: Rohit Rathi taken out of UP's retained players; he is a recommendation (15 Dec)
 - [ ] Landing page (cricvideos.in): which teams, in which groups? Still lists Bengal Tigers, Chennai Thalaiva, SLL 13, Srinagar; lacks Haryana Hammers, Delhi Giants, Barrington Red Fox, Bhiwadi Power Wings
 - [ ] /showcase: keep or remove Gurugram Spartans? Heading says twelve franchises, 13 are listed
-- [ ] Logos: UP Chandigarh Warriors, Bhiwadi Power Wings
+- [x] Logos: all 12 franchises have Season 2 logos (Drive > Franchise Logo, 15 Dec); on the portal, landing, showcase, invites
+- [ ] Names: the new logos say ACCI Disruptors and Goa Monks; we write ACCI and Goan Monks. Which one stays?
 - [ ] Second diplomats' team: name + logo. Confirm Delhi Expat CC is in Group A (placed in the old Diplomats 1 slot)
 - [ ] New email addresses for the 7 players whose mails bounce
 - [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?

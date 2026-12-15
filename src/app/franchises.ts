@@ -1,15 +1,16 @@
 import type { StaticImageData } from "next/image";
-import acci from "./brand/teams/acci.png";
+import acci from "./brand/teams/acci-s2.webp";
 import bengalTigers from "./brand/teams/bengal-tigers.png";
 import chennaiThalaivas from "./brand/teams/chennai-thalaivas.png";
-import goanMonks from "./brand/teams/goan-monks.png";
+import goanMonks from "./brand/teams/goan-monks-s2.webp";
 import lucknowStrikers from "./brand/teams/lucknow-strikers.webp";
 import punjabRoyals from "./brand/teams/punjab-royals.webp";
 import tokyoDrifters from "./brand/teams/tokyo-drifters.webp";
 import gurugramGladiators from "./brand/teams/gurugram-gladiators.webp";
 import jaipurBlasters from "./brand/teams/jaipur-blasters.webp";
+import upChandigarh from "./brand/teams/up-chandigarh-warriors.webp";
 import delhiExpat from "./brand/teams/delhi-expat-cc.webp";
-// 13 Dec 2026: new logos for 8 franchises from the league Drive (Franchise Logo folder); the same files are in
+// 13 + 15 Dec 2026: Season 2 logos for all 12 franchises from the league Drive (Franchise Logo folder); the same files are in
 // public/brand/teams and on teams.logo_url for the portal.
 
 // The fourteen Season 2 franchises, their groups (schedule draw) and owners, as
@@ -23,7 +24,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Bengal Tigers", group: "A", logo: bengalTigers, owners: ["Dipak Kumar Singh", "K. Raj Bhansali"] },
   { name: "Chennai Thalaiva", group: "A", logo: chennaiThalaivas, owners: ["Vasant Kumar"] },
   { name: "Lucknow Strikers", group: "A", logo: lucknowStrikers, owners: ["Prashant Yadav", "Luvi Grover"] },
-  { name: "UP Chandigarh Warriors", group: "A", owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] }, // renamed from UP Warriors 7 Dec 2026 (login upchandigarhwarriors since 15 Dec)
+  { name: "UP Chandigarh Warriors", group: "A", logo: upChandigarh, owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] }, // renamed from UP Warriors 7 Dec 2026 (login upchandigarhwarriors since 15 Dec)
   { name: "Tokyo Drifters", group: "A", logo: tokyoDrifters, owners: ["Vikram Chaddha", "Sumit Talwar", "Saurabh Anand"] },
   { name: "Delhi Expat CC", group: "A", logo: delhiExpat, owners: [] }, // diplomats' team, was "Diplomats 1"; named 15 Dec 2026
   { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },

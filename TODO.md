@@ -102,6 +102,8 @@ Last updated: 2026-12-15
 - [x] Category A = top 90 by SPI across the whole pool, no age brackets (rules 2.13-2.16, Nikhil 15 Dec). Today (15 Dec, 7 pm): 61 A to auction for up to 43 places, 118 B for 94 or more, 34 Legends for 19; re-count after late entries
 - [x] B fills the rest of the squad, above 10 when A is under 6 (rule 6.1, 15 Dec)
 - [ ] Abhishek Kohli (Bhiwadi owner) has no SPI score: get his CricHeroes record, then grade him
+- [x] B1b. Role tags in the top leagues (Nikhil, 15 Dec): six tags, top 10 each, 23 players; live on /spi, owners' portal, War Room and hall screen
+- [ ] B1c. Refresh the role tags before Sat 19 Dec (after the weekend's scorecards and late entries): season-cards.py, then role-tags.mts --save; look at them in Friday's dry run
 - [x] B1a. Legends now 39 (Nikhil, 15 Dec): 7 pool players who meet rule 2.17(a) added: Ajay Kumar, Ravi Kumar, Rahul Kumar, Atul Sharma, Sanjay Singh, Varun Gupta, Gaurav Gupta; list, rule 8.2, PDF, /spi, deck done
 - [ ] B2. Grade: top 90 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it

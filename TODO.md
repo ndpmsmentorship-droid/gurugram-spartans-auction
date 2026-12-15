@@ -1,7 +1,31 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-12-10 (plan for Fri 11 Dec)
+Last updated: 2026-12-15
+
+## 🔴 NIKHIL'S MASTER LIST, 15 Dec 2026 (he sets the priority; don't start an open item until he says)
+- [x] 1, 2, 4. KEI = Bhiwadi Power Wings: owners Akshit Diviaj Gupta, Abhishek Kohli (fee waived), Rajesh Varma; retained Dharmender, Aditya Narayan Mahajan (15 Dec)
+- [x] 3. Delhi Giants: owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra, Devender Mann (15 Dec)
+- [ ] 5. Finalise the draft for owners to see; send email
+- [ ] 6. Auction plan: what all can the auction software have?
+- [ ] 7. CricVideos analytics in the owners' pool and War Zone
+- [ ] 8. Presentation to owners
+- [ ] 9. Commonwealth logo and page: CWCC logo live 15 Dec (/sdll, /showcase); page still to do
+- [ ] 10. Email official invite
+- [ ] 11. Ball Library: list team-wise and player-wise, not match-wise
+- [ ] 12. Mails to all unsold players (after the auction)
+- [ ] 13. Calendar schedule predetermined
+- [ ] 14. Team comparison matrix as per SPI
+- [x] 15. Private registration link for a few selected players (live until Wed 16 Dec 3 pm)
+- [ ] 16. Sahil into the player pool: Nikhil sends him the link and gets the form filled
+- [ ] 17. Owners' invite
+- [ ] 18. List of players who aren't in the Ball Library
+- [ ] 19. Update the league page; counter to the first match day (23 Jan 2027). It still says registration is open
+- [ ] 20. Update sponsor logos
+- [ ] 21. Write a brief about CWCC
+- [x] Diplomats' player form: www.playfulventures.co.in/diplomats, entries at /admin/diplomats (15 Dec)
+- [ ] /spi re-run: rate Abhishek Kohli + late registrants after Wed 16 Dec 3 pm
+- [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
 
 ## 🔴 TOMORROW, Fri 11 Dec 2026 (Nikhil, 10 Dec night)
 - [ ] 1. Revisit the SPI list (/spi re-run #2 live 10 Dec, 286 players). Open questions:

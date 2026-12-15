@@ -10,12 +10,12 @@ confirmed._
 | # | Franchise | Owner(s) | Owners | Portal login | Change since 5 Nov list | Still awaited |
 |---|---|---|---|---|---|---|
 | 1 | The American Cricket Club of India (ACCI) | Vishal Salgy, Russell Stamets, Pradeep Mahalawat | 3 | `theacciowner` | Full name was "American Club of India"; owners were spelled Russel A., Pardeep | — |
-| 2 | Lucknow Strikers | Luvi Grover, Prashant Yadav | 2 | `lucknow` | "Luvkesh" → Luvi Grover | — |
+| 2 | Lucknow Strikers | Luvi Grover, Prashant Yadav | 2 | `lucknowstrikers` | "Luvkesh" → Luvi Grover | — |
 | 3 | Goan Monks | Aditya Prakash Sharma, Sameer Bhalla | 2 | `goanmonks` | Aditya Sharma → full name | — |
 | 4 | Punjab Warriors | Sunil Bansal | 1 | `punjab` | Renamed from Punjab Royals | New logo (old one is Punjab Royals) |
 | 5 | Tokyo Drifters | Vikram Chaddha, Saurabh Anand, Sumit Talwar | 3 | `tokyodrifters` | — | Logo |
 | 6 | Gurugram Gladiators (renamed 7 Dec) | Ayush Jagga, Sajal Sharma | 2 | `gurugramknights` | Renamed 7 Dec; Sajal Sharma added | Logo; see note on Sajal |
-| 7 | UP Chandigarh Warriors (was UP Warriors until 7 Dec) | Sandeep Kumar, Bharat Sharma | 2 | `upwarriors` | — | Logo |
+| 7 | UP Chandigarh Warriors (was UP Warriors until 7 Dec) | Sandeep Kumar, Bharat Sharma | 2 | `upchandigarhwarriors` | — | Logo |
 | 8 | Jaipur Royals | Saurav Suneja | 1 | `jaipur` | Hemant Kumar no longer listed | Confirm Hemant Kumar is out |
 | 9 | Team 9 (name awaited) | Puneet Jain, Sandeep Bharadwaj | 2 | none | Was "Puneet's team / SLL 13"; Sandeep Bharadwaj added | Team name, logo, login |
 | 10 | Team 10 | _in consideration_ | 0 | none | Was "SLL 14 / name awaited" | Franchise, owners, name, logo |

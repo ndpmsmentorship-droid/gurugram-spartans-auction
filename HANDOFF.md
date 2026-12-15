@@ -1,6 +1,16 @@
 # Handoff — Shanti Devi Legend League Auction App
 
-_Local Claude memory does not transfer across machines — this file is the source of truth. Last updated 2026-11-25._
+_Local Claude memory does not transfer across machines — this file is the source of truth. Last updated 2026-12-15._
+
+## 🔴 15 Dec 2026 — latest
+- **15 Dec (Mac): team updates, CWCC logo, diplomats' form (Nikhil).**
+  - **Logins:** UP Chandigarh Warriors renamed in place `upwarriors` → `upchandigarhwarriors`; Lucknow Strikers stays `lucknowstrikers`. Both on a fresh starting password with a forced change at first sign-in (password not written here; in Downloads/SDLL/Teams & Owners on the Mac).
+  - **Bhiwadi Power Wings (was KEI):** owners Akshit Diviaj Gupta, Abhishek Kohli, Rajesh Varma; retained Dharmender, Aditya Narayan Mahajan (moved from Delhi Giants). Kohli: taken out of Rejected, approved, fee waived as an owner, linked to his Sarda S6 master record.
+  - **Delhi Giants:** owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra (registered as Sachin Kumar, master 6c7b27b1) and Devender Mann.
+  - Changed in: registrations, `owners-private/retentions.json` + `directory.json` (backups in bucket `backups/2026-12-15-bhiwadi-delhi-*`), owner photos in both repos, owners' deck (cards, team slides, table, checklist: 35 owners, 25 retained).
+  - **CWCC = Commonwealth Chambers of Commerce**, "In association with": logo on /sdll (hero + sponsors) and /showcase; one entry `CWCC` in playful-site `src/app/sponsors.ts`.
+  - **Diplomats' player form:** www.playfulventures.co.in/diplomats (unlisted, noindex, no deadline in code). Entries = one JSON each in the private bucket `owners-private/diplomats/`; seen and downloaded (Excel) at /admin/diplomats, admins only. Same name + mobile again = correction.
+  - **Open:** /spi re-run to rate Abhishek Kohli (and late registrants, after Wed 16 Dec 3 pm); /sdll still says registration is open with a finished countdown; deck lists Rohit Rathi under UP's retained players though he is a recommendation (under 35).
 
 ## 🔴 25 Nov 2026 — owners' portal rebuilt for the owner logins (Nikhil; logins go out EOD 25 Nov)
 Full checklist in TODO.md (top). Code map:

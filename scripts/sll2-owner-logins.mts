@@ -39,10 +39,10 @@ const USERNAME: Record<string, string> = {
   "Barrington Red Fox": "barringtonredfox", // made 9 Dec 2026 by hand (was Team Awaited / Franchise 10), forced password change at first sign-in
   "Jaipur Blasters": "jaipurblasters", // made 8 Dec 2026 by hand (was Franchise 14), forced password change at first sign-in
   "Bhiwadi Power Wings": "keiindia", // made 10 Dec 2026 as KEI India Livewires, renamed 13 Dec (login stays keiindia), forced password change at first sign-in
-  "Lucknow Strikers": "lucknow",
+  "Lucknow Strikers": "lucknowstrikers", // fresh starting password 15 Dec 2026
   "Punjab Royals": "punjab",
   "Tokyo Drifters": "tokyodrifters",
-  "UP Chandigarh Warriors": "upwarriors", // was UP Warriors until 7 Dec 2026
+  "UP Chandigarh Warriors": "upchandigarhwarriors", // was upwarriors until 15 Dec 2026 (renamed in place, fresh starting password)
 };
 // Teams whose owners aren't confirmed yet get no login (Diplomats 1/2, SLL 13/14).
 const usernameOf = (team: string) => USERNAME[team] ?? team.toLowerCase().replace(/[^a-z0-9]/g, "");

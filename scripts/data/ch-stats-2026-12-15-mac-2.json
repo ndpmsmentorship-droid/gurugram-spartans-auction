@@ -1,0 +1,62 @@
+{
+ "source": "Screen recording 2026-12-15 18:59 (Mac), CricHeroes profile (all four tabs + tags), read by Claude; averages, economy and bowling SR checked. Registration 'Ajay kumar' moved from the empty profile 55697843 to this one and linked to master f2f6d5a1.",
+ "players": [
+  {
+   "ch_id": "7253180",
+   "ch_name": "AJAY CHAUDHRY",
+   "names": [
+    "Ajay kumar",
+    "Ajay Chaudhary"
+   ],
+   "link": "https://cricheroes.com/player-profile/7253180/AJAY-CHAUDHRY",
+   "stats": {
+    "matches": 98,
+    "innings": 50,
+    "not_outs": 15,
+    "runs": 452,
+    "highest": "48*",
+    "bat_avg": 12.91,
+    "bat_sr": 134.52,
+    "thirties": 3,
+    "fifties": 0,
+    "hundreds": 0,
+    "fours": 45,
+    "sixes": 15,
+    "ducks": 9,
+    "bat_won": 47,
+    "bat_lost": 49,
+    "bowl_innings": 86,
+    "overs": 276.2,
+    "maidens": 8,
+    "wickets": 97,
+    "bowl_runs": 1959,
+    "best_bowling": "5/15",
+    "three_w": 7,
+    "five_w": 2,
+    "economy": 7.09,
+    "bowl_sr": 17.09,
+    "bowl_avg": 20.2,
+    "wides": 82,
+    "noballs": 1,
+    "dot_balls": 769,
+    "bowl_fours": 170,
+    "bowl_sixes": 71,
+    "catches": 20,
+    "caught_behind": 2,
+    "run_outs": 3,
+    "stumpings": 0,
+    "assisted_run_outs": 2,
+    "bye_runs": 4,
+    "captain_matches": 9,
+    "captain_toss_won": 2,
+    "captain_win_pct": 33.33,
+    "captain_loss_pct": 66.67,
+    "ch_tags": [
+     "Hard Hitter",
+     "Wildcard"
+    ]
+   },
+   "share": "lBtBVL"
+  }
+ ]
+}

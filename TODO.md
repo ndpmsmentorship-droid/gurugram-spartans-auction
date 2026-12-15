@@ -20,6 +20,8 @@ Last updated: 2026-12-15
 - [x] Extra (15 Dec): Delhi Expat CC = first diplomats' team, name + logo on landing, showcase, pitch deck
 - [x] Extra (15 Dec): rule book checked; one-page summary added on playfulventures.co.in/rules#summary and as page 2 of the PDF
 
+- [x] Extra (15 Dec): rules 2.30, 3.5, 6.5, 6.8, 6.9, 6.10, 12.1, 12.6, 13.1, 13.3, 13.4 amended + PDF; franchise fee due 31 Dec 2026, player fee before 20 Jan 2027
+
 **Partly done**
 - [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do
 - [ ] 16. Sahil: link shared with Nikhil; waiting for Sahil to fill the form before Wed 16 Dec 3 pm
@@ -48,8 +50,11 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
-- [ ] Rule 12.3: how a tie at the cap is decided (same as auction plan A1); then amend the rule, summary and PDF
-- [ ] Rule 6.5: Punjab and Barrington have a third retained player because they have two playing owners; the rule book does not say this is allowed
+- [ ] Rule 12.3 (Nikhil, 15 Dec): open bidding stops at 75K, then each team writes a final figure up to Rs 1.5 lakh; highest wins; tie at 1.5 lakh = lucky draw. To confirm before it goes in the rules: 75K for all categories or only A? top-up allowed until the end of the A round? ties below 1.5 lakh also by draw?
+- [ ] Rule 6.9: 18 before the accelerated round needs 96 B places filled from about 107 B players at first listing. Suggested: call unsold players once more inside the same round
+- [ ] Do retained players pay the Rs 4,000 participation fee? (13.1 says players bought at the auction)
+- [ ] Extra people in the auction area: a team with three retained players (12.1 says two)
+- [x] Rule 6.5: more retentions allowed with SLL Committee approval (two owners, a non-playing owner, special case); live 15 Dec
 - [ ] Rule 6.11 vs owners' meeting deck: the rule says owners may be any mix of A, B and Legends; the deck says owners + retained = three A and two B
 - [ ] Rule 2.3: CricHeroes figures freeze on 7 Dec, but late entries run to 16 Dec
 - [x] Sponsor roles: Pepsi Title, PlayfulNeuro Associate Title, Jimmy's Powered By (15 Dec)
@@ -80,7 +85,7 @@ Last updated: 2026-12-15
 - [ ] A3. Start time, venue, breaks, and who does what: auctioneer, pad operator, second person checking every sale, tender/chit desk, clips + screen
 - [ ] A4. Unsold players: re-list at the same base price? How many rounds?
 - [ ] A5. Opening bid, time limit per lot, and whether the auctioneer may pause a lot
-- [ ] A6. Rule 6.10 (team below 16 loses its costliest player + 50%): applied on the night by the software, or by the committee?
+- [ ] A6. Rule 6.10 (team below 18 before the accelerated rounds loses its costliest player + 50%): applied on the night by the software, or by the committee?
 
 **B. Wed 16 — freeze the pool**
 - [ ] B1. 3 pm: late registration closes. Clear the 33 still in profile check and the 12 unpaid
@@ -91,12 +96,12 @@ Last updated: 2026-12-15
 - [ ] B6. Owners' AI chat: ANTHROPIC_API_KEY on Vercel
 
 **C. Wed 16 – Thu 17 — auction engine on Season 2 rules**
-- [ ] C1. Squad 18 (minimum 16): 2 Legends, up to 6 A, up to 10 B
+- [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, up to 10 B
 - [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
 - [ ] C4. "At the cap" screen for A1: pick the teams, record the winner, keep it in the log
 - [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000
-- [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 16 players and 2 Legends
+- [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 18 players and 2 Legends
 - [ ] C7. Rounds: Legends, then A, then B, random order inside each, then accelerated rounds for the unsold
 - [ ] C8. Remove the test sale and old test lots from the Season 2 board (backup first)
 - [ ] C9. Remove A+ and Special from the pad, big screen, squads page and War Zone
@@ -123,7 +128,7 @@ Last updated: 2026-12-15
 - [ ] F2. Zero check: 12 teams, right purses, right owner + retained players, 0 sales
 - [ ] F3. Second person writes every sale on paper; compare with the screen at each break
 - [ ] F4. Backup of the results after every round
-- [ ] F5. Before closing: every team has 16–18 players and 2 Legends; owners sign their team sheets
+- [ ] F5. Before the accelerated rounds: every team has 18 players and 2 Legends (rule 6.9); owners sign their team sheets
 
 **G. After the auction**
 - [ ] G1. Final squads on the website and owners' portal; team sheet PDF per team

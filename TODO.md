@@ -10,7 +10,7 @@ Last updated: 2026-12-15
 - [x] 3. Delhi Giants: owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra, Devender Mann
 - [x] 15. Private registration link (live until Wed 16 Dec 3 pm)
 - [x] 19. League pages: bold Match 01 countdown (Sat 23 Jan 2027, 8 AM), Register buttons off
-- [x] 20. Sponsor logos: PepsiCo, Jimmy's Cocktails, CWCC on both sites, big screen and owners' pitch deck
+- [x] 20. Sponsor logos with roles: PepsiCo (Title), PlayfulNeuro (Associate Title), Jimmy's (Powered By), CWCC; both sites, top of /sdll, /diplomats, big screen, pitch deck
 - [x] Extra: logins for UP Chandigarh Warriors (renamed) and Lucknow Strikers (reset)
 - [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); entries at /admin/diplomats
 
@@ -30,7 +30,9 @@ Last updated: 2026-12-15
 - [ ] 14. Team comparison matrix as per SPI
 - [ ] 17. Owners' invite
 - [ ] 18. List of players who aren't in the Ball Library
-- [ ] 21. Write a brief about CWCC
+
+**On hold (Nikhil, 15 Dec)**
+- [ ] 21. Brief about CWCC. When it resumes: nothing public found online, so it needs their profile, office-bearers and founding year from CWCC
 
 **Not on his list, needed before Sat 19 Dec**
 - [ ] Live auction board still runs Season 1 rules (squad, categories, bases, raises, caps)
@@ -43,7 +45,6 @@ Last updated: 2026-12-15
 - [x] Sponsor roles: Pepsi Title, PlayfulNeuro Associate Title, Jimmy's Powered By (15 Dec)
 - [x] Logo: keep the PepsiCo file he shared (15 Dec)
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
-- [ ] CWCC brief: nothing public found online (their site blocks automated reading); need their profile, office-bearers and founding year from Peter
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
 

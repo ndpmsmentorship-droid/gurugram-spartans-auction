@@ -12,7 +12,7 @@ Last updated: 2026-12-15
 - [x] 19. League pages: bold Match 01 countdown (Sat 23 Jan 2027, 8 AM), Register buttons off
 - [x] 20. Sponsor logos with roles: PepsiCo (Title), PlayfulNeuro (Associate Title), Jimmy's (Powered By), CWCC; both sites, top of /sdll, /diplomats, big screen, pitch deck
 - [x] Extra: logins for UP Chandigarh Warriors (renamed) and Lucknow Strikers (reset)
-- [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); entries at /admin/diplomats
+- [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); own private database at /admin/diplomats with a Download data (Excel) button
 
 **Partly done**
 - [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do

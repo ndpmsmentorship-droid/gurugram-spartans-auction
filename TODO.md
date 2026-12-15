@@ -50,7 +50,7 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
-- [ ] Rule 12.3 (Nikhil, 15 Dec): open bidding stops at 75K, then each team writes a final figure up to Rs 1.5 lakh; highest wins; tie at 1.5 lakh = lucky draw. To confirm before it goes in the rules: 75K for all categories or only A? top-up allowed until the end of the A round? ties below 1.5 lakh also by draw?
+- [ ] Rule 12.3 (Nikhil, 15 Dec): open bidding stops at 75K, then each team writes a final figure up to Rs 1.5 lakh; highest wins; tie at 1.5 lakh = lucky draw. Base prices, raises and caps stay as published (Nikhil, 15 Dec), so A stops at 75K, B and Legend at 50K. To confirm before it goes in the rules: is the 1.5 lakh ceiling the same for B and Legend? top-up allowed until the end of the A round? ties below 1.5 lakh also by draw?
 - [ ] Rule 6.9: 18 before the accelerated round needs 96 B places filled from about 107 B players at first listing. Suggested: call unsold players once more inside the same round
 - [ ] Do retained players pay the Rs 4,000 participation fee? (13.1 says players bought at the auction)
 - [ ] Extra people in the auction area: a team with three retained players (12.1 says two)

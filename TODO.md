@@ -20,7 +20,7 @@ Last updated: 2026-12-15
 
 **Pending**
 - [ ] 5. Finalise the draft for owners to see; send email
-- [ ] 6. Auction plan: what all can the auction software have?
+- [ ] 6. Auction software: plan written 15 Dec ("AUCTION PLAN" below); waiting for Nikhil's go
 - [ ] 7. CricVideos analytics in the owners' pool and War Zone
 - [ ] 8. Presentation to owners
 - [ ] 10. Email official invite
@@ -47,6 +47,77 @@ Last updated: 2026-12-15
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
+
+## 🔴 AUCTION PLAN — Tue 15 → Sat 19 Dec 2026 (written 15 Dec; don't start until Nikhil says go)
+
+**Where we stand (checked 15 Dec, live data + rule book amended 13 Dec)**
+- 12 teams bid (the 2 diplomats' teams don't). SPI pool 268 = 33 owner players + 26 retained + **209 to auction**, before the last late entries.
+- 216 squad places, 59 already filled, **157 to fill** (133 to reach the minimum of 16 each). So about 52 of the 209 will go unsold.
+- Time: 209 lots = about 5 h 15 min at 90 seconds a lot, 7 h at 2 minutes, before breaks and re-listing.
+- Money: a full squad at base price (2 Legends + 6 A + 10 B) costs Rs 4,40,000 of the Rs 5,00,000 purse. Only Rs 60,000 is left for bidding above base, Rs 1,60,000 with the top-up.
+- **The software is not ready:** the board has the OLD pool (1,053 players, A+/A/B/Special) and Season 1 rules (squad 25, top bid 4 lakh, Rs 500 steps). No owner or retained player is loaded in a team. One test sale sits in Gurugram Gladiators (Rs 6,000).
+- Big-screen video clips are listed for 103 of the 268 players; no local clip folder found on this Mac.
+
+**A. Decisions from Nikhil (Tue 15 / Wed 16)**
+- [ ] A1. At the cap: how is the player decided when 2+ teams reach it? Rule 12.3 says "secret tender at the capped price" but not how it is won. Suggested: every team willing to pay the cap says so; one team = sold, two or more = chit draw, price stays at the cap
+- [ ] A2. Internet or fully offline? Suggested: bidding online with two separate connections, all clips and photos stored on the hall laptop, and a paper + Excel fallback. A fully offline system with sync-back is too risky to build and test in 3 days
+- [ ] A3. Start time, venue, breaks, and who does what: auctioneer, pad operator, second person checking every sale, tender/chit desk, clips + screen
+- [ ] A4. Unsold players: re-list at the same base price? How many rounds?
+- [ ] A5. Opening bid, time limit per lot, and whether the auctioneer may pause a lot
+- [ ] A6. Rule 6.10 (team below 16 loses its costliest player + 50%): applied on the night by the software, or by the committee?
+
+**B. Wed 16 — freeze the pool**
+- [ ] B1. 3 pm: late registration closes. Clear the 33 still in profile check and the 12 unpaid
+- [ ] B2. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
+- [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
+- [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank
+- [ ] B5. Put owner + retained players in their teams at base price; purses reduce to match
+- [ ] B6. Owners' AI chat: ANTHROPIC_API_KEY on Vercel
+
+**C. Wed 16 – Thu 17 — auction engine on Season 2 rules**
+- [ ] C1. Squad 18 (minimum 16): 2 Legends, up to 6 A, up to 10 B
+- [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
+- [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
+- [ ] C4. "At the cap" screen for A1: pick the teams, record the winner, keep it in the log
+- [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000
+- [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 16 players and 2 Legends
+- [ ] C7. Rounds: Legends, then A, then B, random order inside each, then accelerated rounds for the unsold
+- [ ] C8. Remove the test sale and old test lots from the Season 2 board (backup first)
+- [ ] C9. Remove A+ and Special from the pad, big screen, squads page and War Zone
+
+**D. Thu 17 — hall screen and owners**
+- [ ] D1. Clips saved on the hall laptop and played from there, not YouTube; players without clips show a stats card
+- [ ] D2. Photos of the next 3 players loaded in advance
+- [ ] D3. Big screen: round name, cap, tender / chit state, SOLD and UNSOLD, sponsor logos
+- [ ] D4. War Zone for owners: purse, places left, safe bid, targets. Test with one real owner login, then open to all
+- [ ] D5. Every owner signs in once before Friday; list who has not
+- [ ] D6. One-page auction guide + how-to message for owners (draft to Nikhil first)
+
+**E. Fri 18 — dry run (no new features after this)**
+- [ ] E1. Separate test season, never the real board: full cycle on the hall laptop and screen, 20+ lots
+- [ ] E2. Try every problem: wrong team, undo a sale, unsold then re-listed, tender, top-up, full squad, purse finished
+- [ ] E3. Pull the internet out mid-lot; switch to the second connection; run 3 lots on paper and enter them after
+- [ ] E4. Time 10 lots and set the pace for the day
+- [ ] E5. Broadcast team: programme recorded locally, clock matched to the auction log
+- [ ] E6. Print: player list by round, 12 team sheets, blank bid sheets, tender slips, chits
+- [ ] E7. Lock the code; backup of the database and the final list on a pen drive
+
+**F. Sat 19 — auction day**
+- [ ] F1. 2 hours before: both connections, hall screen, pad, sound, one test lot on the test season
+- [ ] F2. Zero check: 12 teams, right purses, right owner + retained players, 0 sales
+- [ ] F3. Second person writes every sale on paper; compare with the screen at each break
+- [ ] F4. Backup of the results after every round
+- [ ] F5. Before closing: every team has 16–18 players and 2 Legends; owners sign their team sheets
+
+**G. After the auction**
+- [ ] G1. Final squads on the website and owners' portal; team sheet PDF per team
+- [ ] G2. Auction Record per player (put up, bids, result)
+- [ ] G3. Mails to bought players (Rs 4,000 participation fee) and unsold players; drafts to Nikhil first
+- [ ] G4. Clip of each player's lot + "your auction moment" mail
+- [ ] G5. Unsold list kept as the replacement pool (rule 6.8)
+- [ ] G6. Supabase back to the free plan before 30 Dec
+
+**If time runs short, drop in this order:** D3 extras, D2, clips for B players. **Never drop:** B3–B5, C1–C5, C8, E1–E3, F2–F3.
 
 ## 🔴 TOMORROW, Fri 11 Dec 2026 (Nikhil, 10 Dec night)
 - [ ] 1. Revisit the SPI list (/spi re-run #2 live 10 Dec, 286 players). Open questions:
@@ -98,11 +169,7 @@ Strikers 3, everyone else 0.
 - [ ] Owners' Circle is ADMIN-ONLY (work in progress, 4 Dec). Open it to owners once the last 3 teams' owners are added: in war-room/page.tsx set `seesCircle` back to admin || own-team owner (not Demo), and in OwnerPortal.tsx drop the canRecord switch + "soon" badge on the owners tab.
 - [ ] OPEN: Franchise 10/13/14 names + owners; Franchise 10 owners (Saransh Sharma, Saurabh Malik) into the Owners' Circle; schedule for groups of 7
 
-## 🔴 AUCTION DAY — Sat 19 Dec (Nikhil, 4 Dec 2026: plan later, not today)
-- [ ] Run the auction LOCALLY on a separate machine (offline-safe: no dependence on venue Wi-Fi or Vercel/Supabase during bidding). Decide: local Next.js build + local Supabase, or online with a local fallback; sync results back to Supabase after.
-- [ ] Ball Library showcase for every player in the auction: pre-download each listed player's clips to that machine and play them locally, instantly (no YouTube/streaming). Ties in with the daily clip prep (registrants' clips) — build the per-player local index + a big-screen player view.
-- [ ] Dry run on the auction machine (projector/big screen, operator pad, owners' War Zone) well before 19 Dec.
-- [ ] Open the War Zone tab to owners before auction night.
+## AUCTION DAY — replaced by "AUCTION PLAN" at the top (15 Dec)
 
 ## 🟢 OWNER COMMS + KICK-OFF PLAN (Nikhil, 29 Nov 2026) — doing these one by one
 **Mails to owners**

@@ -142,7 +142,6 @@ export default async function RootLayout({
     : DEMO_MODE
     ? // Demo: every major page for everyone (locked pages bounce to Sign in).
       [
-        { href: "/register", label: "Register" },
         { href: "/auction", label: "Live Board" },
         BIG_SCREEN,
         { href: "/schedule", label: "Schedule" },
@@ -154,8 +153,6 @@ export default async function RootLayout({
       ]
     : [
         { href: "/auction", label: "Live Board" },
-        // Player registration is for the public, not for signed-in owners/admins.
-        ...(profile ? [] : [{ href: "/register", label: "Register" }]),
         BIG_SCREEN,
         ...(profile ? [{ href: "/schedule", label: "Schedule" }] : []),
         ...(profile?.role === "admin" ? [{ href: "/scout", label: "Pool" }] : []),

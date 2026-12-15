@@ -8,6 +8,8 @@ import saanvika from "./brand/sponsors/saanvika.png";
 import smartstrength from "./brand/sponsors/smartstrength.png";
 import machan from "./brand/sponsors/machan.png";
 import satya from "./brand/sponsors/satya.png";
+import pepsico from "./brand/sponsors/pepsico.png";
+import jimmys from "./brand/sponsors/jimmys.png";
 
 // Season sponsors, in the order and with the roles printed on the league's own
 // ground sponsor strip (Drive: SLL'26 Repository › Grounds PRINTABLES ›
@@ -26,6 +28,14 @@ export const PRESENTED_BY: Sponsor = {
   role: "Presented By",
   logo: playfulVentures,
 };
+
+// Season 2 sponsors signed (Nikhil, 15 Dec 2026), shown ahead of everyone else on both sites. Logos are the files
+// they sent (PepsiCo corporate mark; Jimmy's navy). Roles are not announced yet, so the label stays neutral.
+// The same list is in both repos (playful-site and gurugram-spartans-auction): change them together.
+export const SEASON2_SPONSORS: Sponsor[] = [
+  { name: "PepsiCo", role: "Season 2 Sponsor", logo: pepsico },
+  { name: "Jimmy’s Cocktails", role: "Season 2 Sponsor", logo: jimmys },
+];
 
 export const PARTNERS: Sponsor[] = [
   { name: "Saanvika Films", role: "Associate Sponsor", logo: saanvika },

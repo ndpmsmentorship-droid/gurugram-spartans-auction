@@ -3,28 +3,47 @@
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
 Last updated: 2026-12-15
 
-## 🔴 NIKHIL'S MASTER LIST, 15 Dec 2026 (he sets the priority; don't start an open item until he says)
-- [x] 1, 2, 4. KEI = Bhiwadi Power Wings: owners Akshit Diviaj Gupta, Abhishek Kohli (fee waived), Rajesh Varma; retained Dharmender, Aditya Narayan Mahajan (15 Dec)
-- [x] 3. Delhi Giants: owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra, Devender Mann (15 Dec)
+## 🔴 NIKHIL'S MASTER LIST — status 15 Dec 2026 (he sets the priority; don't start an open item until he says)
+
+**Done**
+- [x] 1, 2, 4. KEI = Bhiwadi Power Wings: owners Akshit Diviaj Gupta, Abhishek Kohli (fee waived), Rajesh Varma; retained Dharmender, Aditya Narayan Mahajan
+- [x] 3. Delhi Giants: owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra, Devender Mann
+- [x] 15. Private registration link (live until Wed 16 Dec 3 pm)
+- [x] 19. League pages: bold Match 01 countdown (Sat 23 Jan 2027, 8 AM), Register buttons off
+- [x] 20. Sponsor logos: PepsiCo, Jimmy's Cocktails, CWCC on both sites, big screen and owners' pitch deck
+- [x] Extra: logins for UP Chandigarh Warriors (renamed) and Lucknow Strikers (reset)
+- [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); entries at /admin/diplomats
+
+**Partly done**
+- [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do
+- [ ] 16. Sahil: link shared with Nikhil; waiting for Sahil to fill the form before Wed 16 Dec 3 pm
+
+**Pending**
 - [ ] 5. Finalise the draft for owners to see; send email
 - [ ] 6. Auction plan: what all can the auction software have?
 - [ ] 7. CricVideos analytics in the owners' pool and War Zone
 - [ ] 8. Presentation to owners
-- [ ] 9. Commonwealth logo and page: CWCC logo live 15 Dec (/sdll, /showcase); page still to do
 - [ ] 10. Email official invite
 - [ ] 11. Ball Library: list team-wise and player-wise, not match-wise
 - [ ] 12. Mails to all unsold players (after the auction)
 - [ ] 13. Calendar schedule predetermined
 - [ ] 14. Team comparison matrix as per SPI
-- [x] 15. Private registration link for a few selected players (live until Wed 16 Dec 3 pm)
-- [ ] 16. Sahil into the player pool: Nikhil sends him the link and gets the form filled
 - [ ] 17. Owners' invite
 - [ ] 18. List of players who aren't in the Ball Library
-- [ ] 19. Update the league page; counter to the first match day (23 Jan 2027). It still says registration is open
-- [ ] 20. Update sponsor logos
 - [ ] 21. Write a brief about CWCC
-- [x] Diplomats' player form: www.playfulventures.co.in/diplomats, entries at /admin/diplomats (15 Dec)
-- [ ] /spi re-run: rate Abhishek Kohli + late registrants after Wed 16 Dec 3 pm
+
+**Not on his list, needed before Sat 19 Dec**
+- [ ] Live auction board still runs Season 1 rules (squad, categories, bases, raises, caps)
+- [ ] Offline auction machine, local clips, full dry run
+- [ ] Owners' AI chat: ANTHROPIC_API_KEY on Vercel (due Wed 16 Dec)
+- [ ] Open the War Zone to owners
+- [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
+
+**Waiting on Nikhil**
+- [ ] Sponsor roles: pitch deck says Pepsi = Title, Jimmy's = Powered by; sites say "Season 2 Sponsor" and PlayfulNeuro keeps "Title Sponsor"
+- [ ] PepsiCo corporate logo or the Pepsi brand logo? (the file sent is PepsiCo)
+- [ ] Take "Beverages" and "Hydration" off the open partnership categories (showcase + pitch deck)?
+- [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
 
 ## 🔴 TOMORROW, Fri 11 Dec 2026 (Nikhil, 10 Dec night)

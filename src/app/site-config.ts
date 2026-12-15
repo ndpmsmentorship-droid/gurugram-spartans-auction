@@ -9,7 +9,6 @@ export type PortalPage = { href: string; label: string; what: string; access: "P
 
 // Every page worth showing in a demo, grouped in this order on the landing page.
 export const PORTAL_PAGES: PortalPage[] = [
-  { href: "/register", label: "Player registration", what: "Find your profile by mobile number, add kit details, or register as new.", access: "Public" },
   { href: "/auction", label: "Live auction board", what: "The player on the block and every team's purse and squad, live.", access: "Public" },
   { href: "/war-room", label: "War Room", what: "One page for the auction: Plan (squad strategies), Live pool (registrations as they're vetted) and the live War Room with verdicts and the AI scout.", access: "Owner" },
   { href: "/owners", label: "Owners’ portal", what: "An owner's home: franchise, purse and the way into Plan, Live pool, War Room and the AI scout.", access: "Owner" },

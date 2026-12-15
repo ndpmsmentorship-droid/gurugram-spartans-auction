@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TITLE_SPONSOR, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
+import { SEASON2_SPONSORS, TITLE_SPONSOR, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
 import crest from "./brand/crest.png";
 
 // The bar under the masthead on every page: title sponsor and presenter on the left; on the right
@@ -25,6 +25,17 @@ function Lockup({ s }: { s: Sponsor }) {
   );
 }
 
+// Season 2 sponsors (15 Dec 2026): a slim strip of their own under the bar (no room beside the league name).
+const Season2Logos = () => (
+  <>
+    {SEASON2_SPONSORS.map((s) => (
+      <span key={s.name} className="flex shrink-0 items-center rounded-[6px] bg-white px-1.5">
+        <Image src={s.logo} alt={`${s.name} — ${s.role}`} style={logoSize(s.logo, 2900, 44)} sizes="120px" />
+      </span>
+    ))}
+  </>
+);
+
 export default function SponsorBar() {
   return (
     <div className="border-b border-line bg-surface">
@@ -41,10 +52,14 @@ export default function SponsorBar() {
           <Image src={crest} alt="Shanti Devi Legend’s League crest" className="h-10 w-auto shrink-0" sizes="40px" />
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[0.95rem] font-bold uppercase tracking-wide text-ink">Season 2</span>
-            <span className="hidden font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted sm:block">Auction · Sat 19 Dec 2026</span>
-            <span className="block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted sm:hidden">Auction 19 Dec</span>
+            <span className="hidden font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted sm:block">Auction Sat 19 Dec · <b className="text-red">Match 01 Sat 23 Jan</b></span>
+            <span className="block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted sm:hidden">Match 01 · 23 Jan</span>
           </span>
         </div>
+      </div>
+      <div className="flex h-12 items-center justify-center gap-5 border-t border-line bg-white px-4">
+        <span className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[#0b1630]/60">Season 2 sponsors</span>
+        <Season2Logos />
       </div>
     </div>
   );

@@ -18,14 +18,14 @@ import k04 from "./brand/gallery/k04.jpg";
 import k05 from "./brand/gallery/k05.jpg";
 import k06 from "./brand/gallery/k06.jpg";
 import PhotoGallery, { type Photo } from "./home/PhotoGallery";
-import Countdown from "./home/Countdown";
+import MatchOne from "./home/MatchOne";
 import { getAuctionSeasonId } from "@/lib/auction/target";
 import { readLiveLot } from "@/lib/auction/read";
 import { LEAGUE } from "@/lib/league";
 import { PlayerPhoto } from "./register/PlayerCard";
 import TeamCrest from "./TeamCrest";
 import { FRANCHISES, findFranchise } from "./franchises";
-import { TITLE_SPONSOR, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
+import { SEASON2_SPONSORS, TITLE_SPONSOR, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
 import { DEMO_MODE, PORTAL_PAGES } from "./site-config";
 
 // Public front door of the league (no login — see PUBLIC_PATHS in proxy.ts).
@@ -56,14 +56,12 @@ const STATS = [
 ];
 
 // Where the season stands. `now` marks the current step.
-const ROAD = [
-  { when: "Open now", what: "Player registration", note: "Returning players in two taps", now: true },
-  { when: "19 Dec 2026", what: "Live auction", note: "14 franchises, one room, one purse each" },
-  { when: "23 Jan 2027", what: "Season opener", note: "Weekend day games from 8 AM" },
+const ROAD: { when: string; what: string; note: string; now?: boolean }[] = [
+  { when: "Done", what: "Player registration", note: "Closed 9 December 2026" },
+  { when: "19 Dec 2026", what: "Live auction", note: "12 franchises, one room, one purse each", now: true },
+  { when: "23 Jan 2027", what: "Match 01", note: "Season opener, first ball 8 AM" },
   { when: "13–14 Mar 2027", what: "Knockout weekend", note: "Two semi-finals on 13 Mar, the final on 14 Mar" },
 ];
-
-const OPENER = "2027-01-23T08:00:00+05:30";
 
 const AT_A_GLANCE = [
   { k: "Season window", v: "23 Jan – 14 Mar 2027" },
@@ -91,21 +89,6 @@ const HONOURS = [
     logo: goanLogo,
     banner: goanRunnersUp,
     gold: false,
-  },
-];
-
-const STEPS = [
-  {
-    title: "Register",
-    body: "Played with us before? Enter your phone number or name and your profile comes up ready. New players fill one short form.",
-  },
-  {
-    title: "Review",
-    body: "The league checks every registration before the auction pool is published.",
-  },
-  {
-    title: "Auction",
-    body: "Fourteen franchises bid live for their squads. Selected players pay the ₹4,000 registration fee.",
   },
 ];
 
@@ -231,6 +214,8 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col">
+      <MatchOne />
+
       {/* ---------- hero ---------- */}
       <section className="band relative overflow-hidden text-white">
         {/* floodlights */}
@@ -263,9 +248,6 @@ export default async function Home() {
               <p className="mt-4 font-display text-lg uppercase tracking-[0.06em] text-white/85 sm:text-xl">
                 Delhi NCR&apos;s T20 league
               </p>
-              <div className="mt-5">
-                <Countdown to={OPENER} label="To the Season 2 opener" />
-              </div>
             </div>
           </div>
 
@@ -299,9 +281,6 @@ export default async function Home() {
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/register" className="btn-accent">
-                Register for Season 2
-              </Link>
               <Link
                 href="/auction"
                 className="rounded-full border border-white/30 px-6 py-2.5 text-[0.813rem] font-medium text-white transition hover:border-white"
@@ -372,11 +351,6 @@ export default async function Home() {
                 </p>
                 <p className="mt-1 font-display text-xl uppercase leading-tight">{r.what}</p>
                 <p className="mt-1 text-sm text-muted">{r.note}</p>
-                {r.now && (
-                  <Link href="/register" className="mt-2 inline-block text-sm font-medium text-red underline underline-offset-4">
-                    Register →
-                  </Link>
-                )}
               </div>
             </li>
           ))}
@@ -544,33 +518,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---------- registration ---------- */}
-      <section id="register" className="mx-auto w-full max-w-[1200px] scroll-mt-32 px-4 pt-16 sm:px-7">
-        <div className="card p-6 sm:p-8">
-          <Heading kicker="Player registration · Season 2" lead="Enter the" accent="pool" />
-          <p className="mt-3 max-w-2xl text-muted">
-            Returning players won&apos;t fill anything twice: enter your mobile number or name and
-            your profile, stats and photo come up ready. You only add your kit details.
-          </p>
-          <Link href="/register" className="btn-primary mt-5 inline-block">
-            Start registration
-          </Link>
-          <ol className="mt-7 grid gap-4 md:grid-cols-3">
-            {STEPS.map((s, k) => (
-              <li key={s.title} className="tile p-5">
-                <p className="label-mono">Step {k + 1}</p>
-                <h3 className="mt-2 text-xl">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 rounded-[10px] border border-gold-line bg-gold-fill px-4 py-3 text-sm text-gold">
-            A mandatory registration fee of ₹4,000 applies only if you are selected in the auction.
-            Registering does not guarantee selection.
-          </p>
-        </div>
-      </section>
-
       {/* ---------- sponsors ---------- */}
       <section className="mx-auto w-full max-w-[1200px] px-4 pt-20 text-center sm:px-7">
         <p className="eyebrow">Season 2</p>
@@ -579,6 +526,17 @@ export default async function Home() {
         </h2>
 
         <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          {SEASON2_SPONSORS.map((s) => (
+            <div key={s.name} className="rounded-[16px] border-2 border-red/70 bg-white p-6 shadow-[var(--elev)]">
+              <p className="label-mono">{s.role}</p>
+              <div className="mt-4 flex h-28 items-center justify-center">
+                <Image src={s.logo} alt={s.name} style={logoSize(s.logo, 16000, 108)} sizes="260px" />
+              </div>
+              <p className="mt-3 text-sm font-medium text-[#0b1630]">{s.name}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
           {[TITLE_SPONSOR, PRESENTED_BY].map((s) => (
             <div key={s.name} className="rounded-[16px] border-2 border-red/70 bg-surface p-6 shadow-[var(--elev)]">
               <p className="label-mono">{s.role}</p>
@@ -677,9 +635,6 @@ export default async function Home() {
             Essex Farms Cricket Club &amp; Academy, near Shokeen International School, Chhawla, New Delhi 110071
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/register" className="btn-accent">
-              Register
-            </Link>
             <Link href="/login" className="rounded-full border border-white/30 px-6 py-2.5 text-[0.813rem] font-medium text-white hover:border-white">
               Owner login
             </Link>

@@ -48,7 +48,7 @@ const USCL_RULES: Rules = {
 };
 
 /** SLL-2 Rules & Regulations (decided 4–5 Nov 2026; no category above A since 9 Dec 2026): squad of 18 =
- *  Legend 2 · A up to 6 · B up to 10 (playing XII: at least 1 Legend, at most 5 A, the rest B);
+ *  Legend 2 · A up to 6 · B the rest, 10 or more when A is under 6 (playing XII: at least 1 Legend, at most 5 A, the rest B);
  *  base / raise / cap: Legend 15K/5K/50K · A 35K/10K/75K · B 20K/5K/50K.
  *  Used by the owners' Plan tiles. NOTE: the live board's checks (SDLL_RULES + auction_rules in the
  *  database) still carry the Season 1 numbers — align both before the 19 Dec auction. */

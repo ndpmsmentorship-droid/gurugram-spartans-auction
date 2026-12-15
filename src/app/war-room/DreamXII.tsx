@@ -544,7 +544,7 @@ function RulesCheck({ xii, owners }: { xii: { p: PoolEntry | undefined; i: numbe
   const rows: { ok: boolean; text: string; head?: string }[] = [
     { ok: all.length === SLOTS.length, text: `Squad: ${all.length} of 18 — a squad of 18 is mandatory`, head: "Squad of 18" },
     { ok: squadLeg === 2, text: `Legends in the squad: ${squadLeg} of 2 (two are mandatory)` },
-    { ok: true, text: "A up to 6 · B up to 10 in the squad — checked once SPI grades are out" },
+    { ok: true, text: "A up to 6 · B the rest (10 or more) in the squad — checked once SPI grades are out" },
     { ok: u35 <= 1, text: `Under 35: ${u35} of max 1`, head: "Playing XII (slots 1–12)" },
     { ok: mid <= 4, text: `Aged 35–39: ${mid} of max 4` },
     { ok: legends.length >= 1, text: `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)` },

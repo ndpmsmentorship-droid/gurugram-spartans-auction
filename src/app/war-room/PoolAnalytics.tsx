@@ -346,7 +346,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
     [null, "Squad of 18"],
     [all.length === SLOTS.length, `Squad: ${all.length} of 18, a squad of 18 is mandatory`],
     [sqLeg === 2, `Legends in the squad: ${sqLeg} of 2 (two are mandatory)`],
-    [true, "A up to 6 · B up to 10 in the squad, checked once SPI grades are out"],
+    [true, "A up to 6 · B the rest (10 or more) in the squad, checked once SPI grades are out"],
     [null, "Playing XII (slots 1–12)"],
     [u35 <= 1, `Under 35: ${u35} of max 1`],
     [mid <= 4, `Aged 35–39: ${mid} of max 4`],

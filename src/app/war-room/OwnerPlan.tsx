@@ -109,7 +109,9 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
             <Tile k="Squad" v={`${mine.length}/${SLL2_SQUAD.size}`} sub="rules: squad of 18" compact />
             {(["Legend", "A", "B"] as const).map((c) => {
               const have = cats[c === "Legend" ? "Special" : c] ?? 0;
-              return <Tile key={c} k={c} v={`${have}/${SLL2_SQUAD.mix[c]}`} sub={`base ${inr(SLL2_SQUAD.base[c])}`} warn={have > SLL2_SQUAD.mix[c]} compact />;
+              // rule 6.1: B fills whatever A leaves open, so its limit moves with the A count
+              const max = c === "B" ? SLL2_SQUAD.size - SLL2_SQUAD.mix.Legend - Math.min(cats.A ?? 0, SLL2_SQUAD.mix.A) : SLL2_SQUAD.mix[c];
+              return <Tile key={c} k={c} v={`${have}/${SLL2_SQUAD.mix[c]}${c === "B" ? "+" : ""}`} sub={`base ${inr(SLL2_SQUAD.base[c])}`} warn={have > max} compact />;
             })}
           </div>
         ) : (

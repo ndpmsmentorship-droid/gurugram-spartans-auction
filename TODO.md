@@ -92,16 +92,17 @@ Last updated: 2026-12-15
 
 **B. Wed 16 — freeze the pool**
 - [ ] B1. 3 pm: late registration closes. Clear the 33 still in profile check and the 12 unpaid
-- [x] Category A = top 80 by SPI across the whole pool, no age brackets (rules 2.13-2.16, Nikhil 15 Dec). Today: 54 A to auction for 46 places, 128 B for 92, 27 Legends for 19
-- [ ] Decide: let a squad hold more than 10 B when A runs short? A squad of 18 = exactly 2 + 6 + 10 now, only 8 A spare, and 15 of the 54 are under 35 (one per XII)
-- [ ] B2. Grade: top 80 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
+- [x] Category A = top 90 by SPI across the whole pool, no age brackets (rules 2.13-2.16, Nikhil 15 Dec). Today: 59 A to auction for 41 places, 123 B for 97, 27 Legends for 19; re-count after late entries
+- [x] B fills the rest of the squad, above 10 when A is under 6 (rule 6.1, 15 Dec)
+- [ ] Abhishek Kohli (Bhiwadi owner) has no SPI score: get his CricHeroes record, then grade him
+- [ ] B2. Grade: top 90 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
 - [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank
 - [ ] B5. Put owner + retained players in their teams at base price; purses reduce to match
 - [ ] B6. Owners' AI chat: ANTHROPIC_API_KEY on Vercel
 
 **C. Wed 16 – Thu 17 — auction engine on Season 2 rules**
-- [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, up to 10 B
+- [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, B for the rest (10 or more)
 - [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
 - [ ] C4. "At the cap" screen: mark the teams still in, record each sealed figure (paper slips, or the owners' login if Nikhil says build it), reveal on the big screen, tie = chit draw, all kept in the log

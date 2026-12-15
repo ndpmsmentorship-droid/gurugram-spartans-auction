@@ -18,6 +18,7 @@ Last updated: 2026-12-15
 - [x] Extra (15 Dec): league emails back on; bouncing addresses blocked, list updates itself
 - [x] Extra (15 Dec): Punjab's third retention Vishal Dullu; Barrington's three retained confirmed; 35 owners + 26 retained. Excel with phones + kit sizes made (not in git)
 - [x] Extra (15 Dec): Delhi Expat CC = first diplomats' team, name + logo on landing, showcase, pitch deck
+- [x] Extra (15 Dec): rule book checked; one-page summary added on playfulventures.co.in/rules#summary and as page 2 of the PDF
 
 **Partly done**
 - [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do
@@ -47,6 +48,10 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
+- [ ] Rule 12.3: how a tie at the cap is decided (same as auction plan A1); then amend the rule, summary and PDF
+- [ ] Rule 6.5: Punjab and Barrington have a third retained player because they have two playing owners; the rule book does not say this is allowed
+- [ ] Rule 6.11 vs owners' meeting deck: the rule says owners may be any mix of A, B and Legends; the deck says owners + retained = three A and two B
+- [ ] Rule 2.3: CricHeroes figures freeze on 7 Dec, but late entries run to 16 Dec
 - [x] Sponsor roles: Pepsi Title, PlayfulNeuro Associate Title, Jimmy's Powered By (15 Dec)
 - [x] Logo: keep the PepsiCo file he shared (15 Dec)
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)

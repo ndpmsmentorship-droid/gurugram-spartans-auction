@@ -2,6 +2,7 @@
 // -> A4 PDF with that band as the header and a page-numbered footer on every
 // page. Needs headless Chrome on CDP port 9351.
 //   node render.mjs "<out.pdf>" [body.html] [footer label] [band.png]
+// The live rule book: body = playful-site/public/rules/index.html (absolute path).
 import fs from "node:fs";
 import path from "node:path";
 const dir = path.dirname(new URL(import.meta.url).pathname);
@@ -35,7 +36,7 @@ t.close();
 if (bandOut) fs.writeFileSync(bandOut, Buffer.from(band, "base64"));
 
 // 2. the book
-const book = tmp(".book.html", fs.readFileSync(path.resolve(dir, src), "utf8").replace("WATERMARK", wm));
+const book = tmp(".book.html", fs.readFileSync(path.resolve(dir, src), "utf8").replace("WATERMARK", wm).replace('<html lang="en">', '<html lang="en" class="pdf">'));
 t = await tab();
 await t.send("Page.navigate", { url: "file://" + book }); await new Promise((r) => setTimeout(r, 2500));
 const header = `<div style="width:100%;margin:0;padding:0;-webkit-print-color-adjust:exact"><img src="data:image/png;base64,${band}" style="display:block;width:210mm;height:auto;margin:0"></div>`;

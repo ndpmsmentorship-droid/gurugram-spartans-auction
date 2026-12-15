@@ -50,9 +50,12 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
-- [ ] Rule 12.3 (Nikhil, 15 Dec): open bidding stops at 75K, then each team writes a final figure up to Rs 1.5 lakh; highest wins; tie at 1.5 lakh = lucky draw. Base prices, raises and caps stay as published (Nikhil, 15 Dec), so A stops at 75K, B and Legend at 50K. To confirm before it goes in the rules: is the 1.5 lakh ceiling the same for B and Legend? top-up allowed until the end of the A round? ties below 1.5 lakh also by draw?
-- [ ] Rule 6.9: 18 before the accelerated round needs 96 B places filled from about 107 B players at first listing. Suggested: call unsold players once more inside the same round
-- [ ] Do retained players pay the Rs 4,000 participation fee? (13.1 says players bought at the auction)
+- [x] Rule 12.3: bidding stops at the cap (A 75K, B and Legend 50K), sealed final figure up to Rs 1.5 lakh for any category, highest wins, any tie = lucky draw; live 15 Dec
+- [x] Rule 12.4: unspent purse not refunded; live 15 Dec
+- [ ] Who is the Rs 1 lakh top-up paid to, and by when? (rules don't say)
+- [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
+- [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec
+- [x] Rule 13.1: retained players also pay the Rs 4,000 fee; live 15 Dec
 - [ ] Extra people in the auction area: a team with three retained players (12.1 says two)
 - [x] Rule 6.5: more retentions allowed with SLL Committee approval (two owners, a non-playing owner, special case); live 15 Dec
 - [ ] Rule 6.11 vs owners' meeting deck: the rule says owners may be any mix of A, B and Legends; the deck says owners + retained = three A and two B
@@ -80,7 +83,7 @@ Last updated: 2026-12-15
 - Big-screen video clips are listed for 103 of the 268 players; no local clip folder found on this Mac.
 
 **A. Decisions from Nikhil (Tue 15 / Wed 16)**
-- [ ] A1. At the cap: how is the player decided when 2+ teams reach it? Rule 12.3 says "secret tender at the capped price" but not how it is won. Suggested: every team willing to pay the cap says so; one team = sold, two or more = chit draw, price stays at the cap
+- [x] A1. At the cap: sealed final figure up to Rs 1.5 lakh, highest wins, tie = lucky draw (rule 12.3, 15 Dec)
 - [ ] A2. Internet or fully offline? Suggested: bidding online with two separate connections, all clips and photos stored on the hall laptop, and a paper + Excel fallback. A fully offline system with sync-back is too risky to build and test in 3 days
 - [ ] A3. Start time, venue, breaks, and who does what: auctioneer, pad operator, second person checking every sale, tender/chit desk, clips + screen
 - [ ] A4. Unsold players: re-list at the same base price? How many rounds?
@@ -99,7 +102,7 @@ Last updated: 2026-12-15
 - [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, up to 10 B
 - [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
-- [ ] C4. "At the cap" screen for A1: pick the teams, record the winner, keep it in the log
+- [ ] C4. "At the cap" screen: mark the teams still in, record each sealed figure (paper slips, or the owners' login if Nikhil says build it), reveal on the big screen, tie = chit draw, all kept in the log
 - [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000
 - [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 18 players and 2 Legends
 - [ ] C7. Rounds: Legends, then A, then B, random order inside each, then accelerated rounds for the unsold

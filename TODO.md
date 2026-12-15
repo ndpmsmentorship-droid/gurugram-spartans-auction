@@ -50,7 +50,7 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
-- [x] Rule 12.3: bidding stops at the cap (A 75K, B and Legend 50K), sealed final figure up to Rs 1.5 lakh for any category, highest wins, any tie = lucky draw; live 15 Dec
+- [x] Rule 12.3: bidding stops at the cap (75K in every category, Nikhil 15 Dec evening), sealed final figure up to Rs 1.5 lakh for any category, highest wins, any tie = lucky draw; live 15 Dec
 - [x] Rule 12.4: unspent purse not refunded; live 15 Dec
 - [ ] Who is the Rs 1 lakh top-up paid to, and by when? (rules don't say)
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
@@ -104,7 +104,7 @@ Last updated: 2026-12-15
 
 **C. Wed 16 – Thu 17 — auction engine on Season 2 rules**
 - [ ] C1. Squad exactly 18, complete before the accelerated rounds (rule 6.9, 15 Dec): 2 Legends, up to 6 A, B for the rest (10 or more)
-- [ ] C2. Legend 15K, +5K, cap 50K · A 35K, +10K, cap 75K · B 20K, +5K, cap 50K; jump bids allowed, nothing above the cap
+- [ ] C2. Legend 15K, +5K, cap 75K · A 35K, +10K, cap 75K · B 20K, +5K, cap 75K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
 - [x] C4. Secret tender built and live 15 Dec: T on the pad at the cap, 60 seconds, one sealed figure from each owner's phone (paper slip as back-up), opens lowest to highest on the big screen, tie = chit draw recorded by tap. Still to do: rehearse with real owner logins at Friday's dry run
 - [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000

@@ -36,6 +36,9 @@ export async function POST(req: Request) {
     return Response.json({ error: `Recommendations are closed for ${team.name} by the League. You can still withdraw one you made.` }, { status: 409 });
   const { data: reg } = await sb.from("registrations").select("status, fee_status, admin_note").eq("id", id).maybeSingle();
   if (reg?.status !== "under_review") return Response.json({ error: "This player doesn't need a recommendation." }, { status: 409 });
+  // Only a player whose registration fee is verified can be recommended (Nikhil, 15 Dec 2026; rule book 2.28).
+  if (reg.fee_status !== "verified")
+    return Response.json({ error: "His registration fee isn't verified yet. You can recommend him once it is." }, { status: 409 });
   // Up to two per franchise (rule book 2.29, Nikhil 9 Dec 2026), counting the players it recommended AND any player it
   // retained who still needs a recommendation (Nikhil, 9 Dec): withdraw one to pick another.
   const used = await recommendationsUsed(sb, team, id);

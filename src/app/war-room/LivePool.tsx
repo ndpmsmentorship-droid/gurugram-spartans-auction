@@ -160,7 +160,7 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const send = async (on: boolean) => {
-    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend up to two players. If his fee is verified he goes straight into the auction pool.`)) return;
+    if (on && !confirm(`Recommend ${p.name} for SLL-2 on behalf of ${team}?\n\nEach franchise can recommend up to two players. He goes straight into the auction pool.`)) return;
     if (!on && p.viaRec && !confirm(`Withdraw your recommendation for ${p.name}?\n\nHe is in the auction pool because of it, so unless another franchise recommends him he goes back to "Needs recommendation".`)) return;
     setBusy(true);
     setErr(null);
@@ -183,6 +183,9 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
   ) : recsClosed(team) ? (
     // Closed by the League for this franchise (Nikhil, 9 Dec 2026); the route refuses it too.
     <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 text-[0.65rem] text-muted">Recommendations closed</span>
+  ) : !p.feePaid ? (
+    // Fee not verified: cannot be recommended (Nikhil, 15 Dec 2026); the route refuses it too.
+    <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 text-[0.65rem] text-muted">Fee not verified · can&rsquo;t recommend yet</span>
   ) : (
     <span className="flex flex-col items-end gap-0.5">
       <button type="button" disabled={busy} onClick={() => send(true)} className="rounded-full bg-ink px-3 py-1.5 text-[0.75rem] font-semibold text-white disabled:opacity-50">
@@ -396,7 +399,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {team ? " Each franchise can recommend up to two players who need it (a retained player who still needs one counts as one of the two), and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
+        {team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

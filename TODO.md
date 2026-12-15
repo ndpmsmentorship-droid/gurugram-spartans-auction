@@ -58,6 +58,7 @@ Last updated: 2026-12-15
 - [x] Rule 12.3: bidding stops at the cap (75K in every category, Nikhil 15 Dec evening), sealed final figure up to Rs 1.5 lakh for any category, highest wins, any tie = lucky draw; live 15 Dec
 - [x] Rule 12.4: unspent purse not refunded; live 15 Dec
 - [x] Rule 6.3: at most 2 players under 35 in a squad, owners included; live 15 Dec. 23 in the auction for up to 22 places. Open: most under-35 ages have no ID on file
+- [x] Rule 2.28: a player can be recommended only once his registration fee is verified (portal + API, rules, deck; Nikhil 15 Dec)
 - [ ] Who is the Rs 1 lakh top-up paid to, and by when? (rules don't say)
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
 - [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec

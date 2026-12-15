@@ -1,0 +1,59 @@
+{
+ "source": "Screen recording 2026-12-15 19:07 (Mac), CricHeroes profile (all four tabs + tags), read by Claude; averages, economy and bowling SR checked.",
+ "players": [
+  {
+   "ch_id": "3271016",
+   "ch_name": "Mohd Taqi",
+   "names": [
+    "Mohd Taqi"
+   ],
+   "link": "https://cricheroes.com/player-profile/3271016/Mohd-Taqi",
+   "stats": {
+    "matches": 106,
+    "innings": 79,
+    "not_outs": 7,
+    "runs": 2754,
+    "highest": "161",
+    "bat_avg": 38.25,
+    "bat_sr": 158.73,
+    "thirties": 14,
+    "fifties": 20,
+    "hundreds": 4,
+    "fours": 306,
+    "sixes": 138,
+    "ducks": 7,
+    "bat_won": 59,
+    "bat_lost": 44,
+    "bowl_innings": 94,
+    "overs": 322.1,
+    "maidens": 12,
+    "wickets": 97,
+    "bowl_runs": 2508,
+    "best_bowling": "3/13",
+    "three_w": 6,
+    "five_w": 0,
+    "economy": 7.78,
+    "bowl_sr": 19.93,
+    "bowl_avg": 25.86,
+    "wides": 87,
+    "noballs": 6,
+    "dot_balls": 899,
+    "bowl_fours": 310,
+    "bowl_sixes": 73,
+    "catches": 49,
+    "caught_behind": 1,
+    "run_outs": 11,
+    "stumpings": 1,
+    "assisted_run_outs": 7,
+    "captain_matches": 65,
+    "captain_toss_won": 31,
+    "captain_win_pct": 56.25,
+    "captain_loss_pct": 43.75,
+    "ch_tags": [
+     "Hard Hitter",
+     "Wildcard"
+    ]
+   }
+  }
+ ]
+}

@@ -100,6 +100,7 @@ Last updated: 2026-12-15
 - [x] Category A = top 90 by SPI across the whole pool, no age brackets (rules 2.13-2.16, Nikhil 15 Dec). Today: 59 A to auction for 41 places, 123 B for 97, 27 Legends for 19; re-count after late entries
 - [x] B fills the rest of the squad, above 10 when A is under 6 (rule 6.1, 15 Dec)
 - [ ] Abhishek Kohli (Bhiwadi owner) has no SPI score: get his CricHeroes record, then grade him
+- [ ] B1a. Legends: decide on 7 pool players who meet the rule 2.17(a) figures but are not on the list: Ajay Kumar, Ravi Kumar, Rahul Kumar, Atul Sharma, Sanjay Singh, Varun Gupta, Gaurav Gupta (found 15 Dec)
 - [ ] B2. Grade: top 90 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
 - [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank

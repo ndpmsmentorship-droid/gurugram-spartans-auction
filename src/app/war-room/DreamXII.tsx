@@ -165,7 +165,7 @@ export default function DreamXII({ profileId, team }: { profileId: string; team:
     const onShow = () => document.visibilityState === "visible" && void pull();
     document.addEventListener("visibilitychange", onShow);
     window.addEventListener("storage", local);
-    const id = setInterval(pull, 60000);
+    const id = setInterval(() => { if (document.visibilityState === "visible") void pull(); }, 60000);
     return () => {
       alive = false;
       document.removeEventListener("visibilitychange", onShow);

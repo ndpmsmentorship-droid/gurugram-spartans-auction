@@ -228,7 +228,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
     void pull();
     const onShow = () => document.visibilityState === "visible" && void pull();
     document.addEventListener("visibilitychange", onShow);
-    const id = setInterval(pull, 60000);
+    const id = setInterval(() => { if (document.visibilityState === "visible") void pull(); }, 60000);
     return () => { alive = false; document.removeEventListener("visibilitychange", onShow); clearInterval(id); };
   }, [storeKey, api]); // eslint-disable-line react-hooks/exhaustive-deps
 

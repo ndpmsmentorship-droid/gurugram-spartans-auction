@@ -142,7 +142,7 @@ export function usePool() {
       }
     };
     pull();
-    const id = setInterval(pull, 30000);
+    const id = setInterval(() => { if (document.visibilityState === "visible") void pull(); }, 30000); // hidden tabs do not poll: they used up Vercel's CPU limit, 15 Dec 2026
     const onShow = () => { if (document.visibilityState === "visible") pull(); };
     document.addEventListener("visibilitychange", onShow);
     return () => {

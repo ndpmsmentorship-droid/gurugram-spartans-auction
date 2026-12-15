@@ -79,6 +79,14 @@ function squadSize(teamId: string) {
   return rows().filter((p) => p.team_id === teamId).length;
 }
 
+/** The secret tender's winner (sealed-actions.ts): his figure becomes the last bid, whoever led at the cap. */
+export function tenderBid(teamId: string, amount: number) {
+  lot.current_bid = amount;
+  lot.leading_team_id = teamId;
+  lot.updated_at = stamp();
+  events.push({ id: ++store.seq, player_id: lot.player_id, team_id: teamId, kind: "raise", amount });
+}
+
 /** Returns an error string, or null on success. Mirrors the SQL check order. */
 export function call(fn: string, args: Record<string, unknown>): string | null {
   const r = DEFAULT_RULES;

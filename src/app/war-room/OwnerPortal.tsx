@@ -7,6 +7,7 @@ import OwnerPlan, { type PlanTeam, type PoolPlayer } from "./OwnerPlan";
 import LivePool from "./LivePool";
 import AIChat from "./AIChat";
 import OwnersCircle from "./OwnersCircle";
+import SealedBid from "./SealedBid";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
@@ -158,6 +159,9 @@ export default function OwnerPortal({
           )}
         </div>
       </div>
+
+      {/* The sealed final figure (rule 12.3) comes up over any tab when this franchise is in the tender. */}
+      {!warRoom.canRecord && <SealedBid />}
 
       <AIChat snapshot={() => snapshot.current?.() ?? ""} />
     </main>

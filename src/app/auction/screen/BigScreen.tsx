@@ -11,6 +11,7 @@ import sdllCrest from "@/app/brand/crest.png";
 import playfulWhite from "@/app/brand/playful-ventures-white.png";
 import Crest from "./Crest";
 import { CardThenReel } from "./BallReel";
+import SealedStage from "./SealedStage";
 
 // The hall screen, built from the USCL dry run's official screen (4 Oct):
 // header with the lot number, the player on the block, the bid, every purse,
@@ -87,6 +88,9 @@ export default function BigScreen({ board }: { board: BoardData }) {
       <Purses teams={teams} leaderId={live ? lot.leading_team_id : null} soldTo={sold ? lot.leading_team_id : null} squadMax={board.squadMax} />
 
       <Sponsors />
+
+      {/* rule 12.3: covers everything below the header while a sealed round is on */}
+      <SealedStage teams={teams} />
 
       <FullscreenButton />
     </div>

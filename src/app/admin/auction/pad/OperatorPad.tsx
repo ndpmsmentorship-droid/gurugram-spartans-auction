@@ -10,6 +10,10 @@ import { catLabel, normCategory } from "@/lib/scout/tier";
 import type { BoardData, Bid, QueuePlayer } from "@/lib/auction/board-data";
 import Crest from "@/app/auction/screen/Crest";
 import { CAT_COLOUR } from "@/app/auction/screen/BigScreen";
+import { useSealed } from "@/app/auction/sealed/useSealed";
+import { sealedMin } from "@/lib/auction/sealed-rules";
+import { LEAGUE } from "@/lib/league";
+import SealedDesk from "./SealedDesk";
 
 // The operator pad. One tap (or one key) on a team = that team bids the next
 // step. The bid shows on the pad INSTANTLY and is written in the background,
@@ -20,6 +24,7 @@ import { CAT_COLOUR } from "@/app/auction/screen/BigScreen";
 //   Backspace           take back the last bid   U          unsold (asks first if there are bids)
 //   F                   wrong team: tap the team that really bid, same amount
 //   N                   put up the next player   /          search the pool   Esc  cancel
+//   T                   secret tender, once the bid is at the cap (rule 12.3)
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "q", "w", "e", "r", "t", "y"];
 const STEPS = [500, 1000, 2000, 2500, 5000, 10000];
@@ -49,6 +54,10 @@ export default function OperatorPad({ board }: { board: BoardData }) {
   // "Wrong team" mode: the next team tap moves the last bid to that team at the same amount.
   const [fixing, setFixing] = useState(false);
   const search = useRef<HTMLInputElement>(null);
+  // The secret tender (rule 12.3): its desk covers the pad, so no bid can slip in while figures are sealed.
+  const sealed = useSealed("/spartansscout/auction/sealed");
+  const tender = sealed.data?.tender ?? null;
+  const [desk, setDesk] = useState(false);
 
   const server: View = { bid: lot.current_bid, leader: lot.leading_team_id, bids: board.bids, gen: 0 };
   const v = opt ?? server;
@@ -61,6 +70,7 @@ export default function OperatorPad({ board }: { board: BoardData }) {
     return bid + (step === "auto" ? autoStep(bid) : step);
   };
   const nextAmount = nextFrom(v.bid);
+  const atCap = LEAGUE === "sdll" && live && (lot.current_bid ?? 0) >= sealedMin(cat);
   const leader = v.leader ? teams.find((t) => t.id === v.leader) : undefined;
 
   const reasonFor = (t: (typeof teams)[number], amount: number, leaderId: string | null) =>
@@ -195,6 +205,7 @@ export default function OperatorPad({ board }: { board: BoardData }) {
       if (e.key === "Escape") el.blur();
       return;
     }
+    if (desk || tender) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     const i = KEYS.indexOf(k);
@@ -209,6 +220,9 @@ export default function OperatorPad({ board }: { board: BoardData }) {
       takeBack();
     } else if (k === "u" && live) {
       unsold();
+    } else if (k === "t" && live) {
+      // T is also the 15th team key; only reached when fewer teams are on the pad
+      if (atCap && !pending) setDesk(true);
     } else if (k === "f" && live && current().bids.length) {
       setFixing((f) => !f);
     } else if (e.key === "Escape") {
@@ -230,6 +244,19 @@ export default function OperatorPad({ board }: { board: BoardData }) {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col overflow-hidden bg-[#fff8ec] text-ink">
+      {((desk && atCap) || tender) && (
+        <SealedDesk
+          key={tender ? "on" : `pick-${lot.player_id}`}
+          board={board}
+          tender={tender}
+          offset={sealed.offset}
+          onClose={() => setDesk(false)}
+          onDone={() => {
+            sealed.refresh();
+            router.refresh();
+          }}
+        />
+      )}
       {/* ---- top bar ---- */}
       <header className="flex shrink-0 items-center gap-4 bg-[#0b1630] px-5 py-2.5 text-white">
         <span className="font-display text-[1.1rem] font-bold tracking-[0.04em]">OPERATOR PAD</span>
@@ -349,6 +376,17 @@ export default function OperatorPad({ board }: { board: BoardData }) {
               </div>
             )}
           </section>
+
+          {atCap && (
+            <p className="flex shrink-0 items-center justify-between gap-4 rounded-[10px] bg-[#0b1630] px-4 py-2.5 text-[0.95rem] text-white">
+              <span>
+                At the cap, {inr(sealedMin(cat))}. One team left: press SOLD. Two or more: secret tender.
+              </span>
+              <button onClick={() => setDesk(true)} disabled={!!pending} className="shrink-0 rounded-[8px] bg-[#e8352b] px-4 py-2 font-semibold disabled:opacity-50">
+                Secret tender <Kbd dark>T</Kbd>
+              </button>
+            </p>
+          )}
 
           {/* step + jump */}
           <section className="flex shrink-0 flex-wrap items-center gap-2">

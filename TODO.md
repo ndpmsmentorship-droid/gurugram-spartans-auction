@@ -40,9 +40,10 @@ Last updated: 2026-12-15
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
 **Waiting on Nikhil**
-- [ ] Sponsor roles: pitch deck says Pepsi = Title, Jimmy's = Powered by; sites say "Season 2 Sponsor" and PlayfulNeuro keeps "Title Sponsor"
-- [ ] PepsiCo corporate logo or the Pepsi brand logo? (the file sent is PepsiCo)
-- [ ] Take "Beverages" and "Hydration" off the open partnership categories (showcase + pitch deck)?
+- [x] Sponsor roles: Pepsi Title, PlayfulNeuro Associate Title, Jimmy's Powered By (15 Dec)
+- [x] Logo: keep the PepsiCo file he shared (15 Dec)
+- [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
+- [ ] CWCC brief: nothing public found online (their site blocks automated reading); need their profile, office-bearers and founding year from Peter
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [ ] Deck: Rohit Rathi shows under UP's retained players; he is a recommendation (under 35)
 

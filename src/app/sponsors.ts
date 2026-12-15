@@ -17,25 +17,26 @@ import jimmys from "./brand/sponsors/jimmys.png";
 // Change a sponsor here and every page's sponsor bar + the landing wall follow.
 export type Sponsor = { name: string; role: string; logo: StaticImageData };
 
-export const TITLE_SPONSOR: Sponsor = {
-  name: "PlayfulNeuro Development Centre",
-  role: "Title Sponsor",
-  logo: playfulneuro,
-};
-
 export const PRESENTED_BY: Sponsor = {
   name: "Playful Ventures",
   role: "Presented By",
   logo: playfulVentures,
 };
 
-// Season 2 sponsors signed (Nikhil, 15 Dec 2026), shown ahead of everyone else on both sites. Logos are the files
-// they sent (PepsiCo corporate mark; Jimmy's navy). Roles are not announced yet, so the label stays neutral.
-// The same list is in both repos (playful-site and gurugram-spartans-auction): change them together.
-export const SEASON2_SPONSORS: Sponsor[] = [
-  { name: "PepsiCo", role: "Season 2 Sponsor", logo: pepsico },
-  { name: "Jimmy’s Cocktails", role: "Season 2 Sponsor", logo: jimmys },
-];
+// Season 2 headline sponsors, in rank order (Nikhil, 15 Dec 2026): Pepsi is the title sponsor, PlayfulNeuro
+// sits second to it, Jimmy's is "Powered By". Logos are the files the sponsors sent (the PepsiCo corporate mark is
+// the one he wants). The same list is in both repos (playful-site and gurugram-spartans-auction): change them together.
+export const TITLE_SPONSOR: Sponsor = { name: "PepsiCo", role: "Title Sponsor", logo: pepsico };
+
+export const ASSOCIATE_TITLE_SPONSOR: Sponsor = {
+  name: "PlayfulNeuro Development Centre",
+  role: "Associate Title Sponsor",
+  logo: playfulneuro,
+};
+
+export const POWERED_BY: Sponsor = { name: "Jimmy’s Cocktails", role: "Powered By", logo: jimmys };
+
+export const SEASON2_SPONSORS: Sponsor[] = [TITLE_SPONSOR, ASSOCIATE_TITLE_SPONSOR, POWERED_BY];
 
 export const PARTNERS: Sponsor[] = [
   { name: "Saanvika Films", role: "Associate Sponsor", logo: saanvika },

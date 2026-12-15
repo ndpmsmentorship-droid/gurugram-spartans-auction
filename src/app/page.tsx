@@ -25,7 +25,7 @@ import { LEAGUE } from "@/lib/league";
 import { PlayerPhoto } from "./register/PlayerCard";
 import TeamCrest from "./TeamCrest";
 import { FRANCHISES, findFranchise } from "./franchises";
-import { SEASON2_SPONSORS, TITLE_SPONSOR, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
+import { SEASON2_SPONSORS, TITLE_SPONSOR, POWERED_BY, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
 import { DEMO_MODE, PORTAL_PAGES } from "./site-config";
 
 // Public front door of the league (no login — see PUBLIC_PATHS in proxy.ts).
@@ -97,7 +97,6 @@ const OPPORTUNITIES = [
   {
     title: "Premium positions",
     items: [
-      "Title Sponsor — naming rights, chest of all 12 jerseys",
       "Co-Sponsor — limited to two",
       "Associate Sponsor",
       "Commercial advertising packages",
@@ -277,7 +276,7 @@ export default async function Home() {
               </p>
               <p className="mt-4 text-white/75">
                 Fourteen franchises, one ground and a live auction that builds every squad. Presented
-                by {PRESENTED_BY.name}, title sponsor {TITLE_SPONSOR.name}.
+                by {PRESENTED_BY.name}, title sponsor {TITLE_SPONSOR.name}, powered by {POWERED_BY.name}.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -525,7 +524,7 @@ export default async function Home() {
           Our <span className="text-red">sponsors &amp; partners</span>
         </h2>
 
-        <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-3">
           {SEASON2_SPONSORS.map((s) => (
             <div key={s.name} className="rounded-[16px] border-2 border-red/70 bg-white p-6 shadow-[var(--elev)]">
               <p className="label-mono">{s.role}</p>
@@ -536,8 +535,8 @@ export default async function Home() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
-          {[TITLE_SPONSOR, PRESENTED_BY].map((s) => (
+        <div className="mx-auto mt-4 grid max-w-sm gap-4">
+          {[PRESENTED_BY].map((s) => (
             <div key={s.name} className="rounded-[16px] border-2 border-red/70 bg-surface p-6 shadow-[var(--elev)]">
               <p className="label-mono">{s.role}</p>
               <div className="mt-4 flex h-24 items-center justify-center">

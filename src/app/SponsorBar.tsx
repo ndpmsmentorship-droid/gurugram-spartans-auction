@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { SEASON2_SPONSORS, TITLE_SPONSOR, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
+import { SEASON2_SPONSORS, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
 import crest from "./brand/crest.png";
 
-// The bar under the masthead on every page: title sponsor and presenter on the left; on the right
+// The bar under the masthead on every page: presenter on the left; on the right
 // the league crest with the season and the auction date (Nikhil, 25 Nov 2026: replaced the running
 // partner-logo marquee — PARTNERS in sponsors.ts is kept for other pages).
+// The strip below it carries the Season 2 headline sponsors with their roles (15 Dec 2026).
 function Lockup({ s }: { s: Sponsor }) {
   return (
     <div className="flex shrink-0 items-center gap-2.5">
@@ -25,17 +26,6 @@ function Lockup({ s }: { s: Sponsor }) {
   );
 }
 
-// Season 2 sponsors (15 Dec 2026): a slim strip of their own under the bar (no room beside the league name).
-const Season2Logos = () => (
-  <>
-    {SEASON2_SPONSORS.map((s) => (
-      <span key={s.name} className="flex shrink-0 items-center rounded-[6px] bg-white px-1.5">
-        <Image src={s.logo} alt={`${s.name} — ${s.role}`} style={logoSize(s.logo, 2900, 44)} sizes="120px" />
-      </span>
-    ))}
-  </>
-);
-
 export default function SponsorBar() {
   return (
     <div className="border-b border-line bg-surface">
@@ -45,8 +35,6 @@ export default function SponsorBar() {
           <span className="block font-display text-[1.1rem] font-bold uppercase leading-none tracking-[0.05em] xl:text-[1.35rem] xl:tracking-[0.06em] text-ink">Shanti Devi Legend’s League</span>
           <span className="mt-1 block font-mono text-[0.58rem] uppercase tracking-[0.3em] text-red">Legends never retire</span>
         </p>
-        <Lockup s={TITLE_SPONSOR} />
-        <span className="h-8 w-px shrink-0 bg-line" aria-hidden />
         <Lockup s={PRESENTED_BY} />
         <div className="ml-auto flex min-w-0 items-center gap-3">
           <Image src={crest} alt="Shanti Devi Legend’s League crest" className="h-10 w-auto shrink-0" sizes="40px" />
@@ -57,9 +45,13 @@ export default function SponsorBar() {
           </span>
         </div>
       </div>
-      <div className="flex h-12 items-center justify-center gap-5 border-t border-line bg-white px-4">
-        <span className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[#0b1630]/60">Season 2 sponsors</span>
-        <Season2Logos />
+      <div className="flex h-12 items-center justify-center gap-5 sm:gap-9 border-t border-line bg-white px-4">
+        {SEASON2_SPONSORS.map((s) => (
+          <span key={s.name} className="flex shrink-0 items-center gap-2.5">
+            <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[#0b1630]/70 sm:block">{s.role}</span>
+            <Image src={s.logo} alt={`${s.name} — ${s.role}`} style={logoSize(s.logo, 2900, 42)} sizes="120px" />
+          </span>
+        ))}
       </div>
     </div>
   );

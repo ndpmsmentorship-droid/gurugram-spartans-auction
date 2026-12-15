@@ -20,8 +20,8 @@ const two = (n: number) => String(n).padStart(2, "0");
 // Set here, not in the private directory.json, so the order and badges don't depend on that file.
 type Tone = "red" | "silver";
 const HONOURS: Record<string, { label: string; tone: Tone; rank: number }> = {
-  ACCI: { label: "Season 1 Champions", tone: "red", rank: 0 },
-  "Goan Monks": { label: "Season 1 Runners-up", tone: "silver", rank: 1 },
+  "ACCI Disruptors": { label: "Season 1 Champions", tone: "red", rank: 0 },
+  "Goa Monks Cricket Club": { label: "Season 1 Runners-up", tone: "silver", rank: 1 },
 };
 const TONE: Record<Tone, { box: string; badge: string; num: string; ring: string; dot: string }> = {
   red: {

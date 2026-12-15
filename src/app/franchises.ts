@@ -20,14 +20,14 @@ import delhiExpat from "./brand/teams/delhi-expat-cc.webp";
 export type Franchise = { name: string; group: "A" | "B"; logo?: StaticImageData; owners: string[] };
 
 export const FRANCHISES: Franchise[] = [
-  { name: "ACCI", group: "A", logo: acci, owners: ["Vishal Salgy", "Russell A Stamets", "Pradeep Mahalawat"] },
+  { name: "ACCI Disruptors", group: "A", logo: acci, owners: ["Vishal Salgy", "Russell A Stamets", "Pradeep Mahalawat"] },
   { name: "Bengal Tigers", group: "A", logo: bengalTigers, owners: ["Dipak Kumar Singh", "K. Raj Bhansali"] },
   { name: "Chennai Thalaiva", group: "A", logo: chennaiThalaivas, owners: ["Vasant Kumar"] },
   { name: "Lucknow Strikers", group: "A", logo: lucknowStrikers, owners: ["Prashant Yadav", "Luvi Grover"] },
   { name: "UP Chandigarh Warriors", group: "A", logo: upChandigarh, owners: ["Sandeep Kumar", "Gaganpreet Singh", "Vished Banger"] }, // renamed from UP Warriors 7 Dec 2026 (login upchandigarhwarriors since 15 Dec)
   { name: "Tokyo Drifters", group: "A", logo: tokyoDrifters, owners: ["Vikram Chaddha", "Sumit Talwar", "Saurabh Anand"] },
   { name: "Delhi Expat CC", group: "A", logo: delhiExpat, owners: [] }, // diplomats' team, was "Diplomats 1"; named 15 Dec 2026
-  { name: "Goan Monks", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },
+  { name: "Goa Monks Cricket Club", group: "B", logo: goanMonks, owners: ["Sameer Bhalla", "Aditya Sharma"] },
   { name: "Gurugram Gladiators", group: "B", logo: gurugramGladiators, owners: ["Ayush Jagga", "Prateek Suneja", "Gaurav Sethi"] }, // renamed 7 Dec 2026 (login stays gurugramknights); Gaurav Sethi Owner 3 from 10 Dec
   { name: "Jaipur Blasters", group: "B", logo: jaipurBlasters, owners: ["Ankit Bajpai", "Nikhil Raina", "Siddharth Juneja"] }, // Jaipur Royals slot; Jaipur Blasters confirmed 8 Dec 2026 (login jaipurblasters; teams row was "Franchise 14 (name TBA)")
   { name: "Punjab Royals Legends", group: "B", logo: punjabRoyals, owners: ["Sunil Bansal", "Ravinder Nandal"] }, // renamed 4 Dec 2026 (login stays punjabroyals)
@@ -40,6 +40,7 @@ export const FRANCHISES: Franchise[] = [
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export function findFranchise(name: string | null | undefined): Franchise | undefined {
   if (!name) return undefined;
-  const k = key(name);
+  // Season 1 records still say "Goan Monks" (renamed Goa Monks Cricket Club, 15 Dec 2026).
+  const k = key(name).replace(/^goanmonks/, "goamonks");
   return FRANCHISES.find((f) => key(f.name).startsWith(k) || k.startsWith(key(f.name)));
 }

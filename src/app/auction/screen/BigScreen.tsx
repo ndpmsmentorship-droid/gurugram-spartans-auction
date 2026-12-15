@@ -6,7 +6,7 @@ import { PlayerPhoto } from "@/app/register/PlayerCard";
 import { inr } from "@/lib/auction/rules";
 import { catLabel, normCategory } from "@/lib/scout/tier";
 import type { BoardData, ScreenTeam } from "@/lib/auction/board-data";
-import { SEASON2_SPONSORS, PRESENTED_BY, PARTNERS, logoSize } from "@/app/sponsors";
+import { SHOW_SPONSORS, SEASON2_SPONSORS, PRESENTED_BY, PARTNERS, logoSize } from "@/app/sponsors";
 import sdllCrest from "@/app/brand/crest.png";
 import playfulWhite from "@/app/brand/playful-ventures-white.png";
 import Crest from "./Crest";
@@ -454,7 +454,7 @@ function Purses({
 function Sponsors() {
   return (
     <footer className="flex shrink-0 items-center gap-[2vw] bg-white px-[2.2vw] py-[0.6vw] text-[#0b1630]">
-      {[...SEASON2_SPONSORS, PRESENTED_BY].map((s) => {
+      {[...(SHOW_SPONSORS ? SEASON2_SPONSORS : []), PRESENTED_BY].map((s) => {
         const sz = logoSize(s.logo, 5200, 46);
         return (
           <span key={s.name} className="flex shrink-0 items-center gap-[0.6vw]">
@@ -471,7 +471,7 @@ function Sponsors() {
       })}
       <span className="h-[2.4vw] w-px bg-[#0b1630]/15" />
       <div className="flex min-w-0 flex-1 items-center justify-between gap-[1.2vw]">
-        {PARTNERS.map((s) => {
+        {(SHOW_SPONSORS ? PARTNERS : []).map((s) => {
           const sz = logoSize(s.logo, 2600, 34);
           return (
             <Image key={s.name} src={s.logo} alt={s.name} title={s.role} style={{ width: `${sz.width / 19.2}vw`, height: "auto" }} />

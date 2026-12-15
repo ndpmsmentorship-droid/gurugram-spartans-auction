@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SEASON2_SPONSORS, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
+import { SHOW_SPONSORS, SEASON2_SPONSORS, PRESENTED_BY, logoSize, type Sponsor } from "./sponsors";
 import crest from "./brand/crest.png";
 
 // The bar under the masthead on every page: presenter on the left; on the right
@@ -45,6 +45,7 @@ export default function SponsorBar() {
           </span>
         </div>
       </div>
+      {SHOW_SPONSORS && (
       <div className="flex h-12 items-center justify-center gap-5 sm:gap-9 border-t border-line bg-white px-4">
         {SEASON2_SPONSORS.map((s) => (
           <span key={s.name} className="flex shrink-0 items-center gap-2.5">
@@ -53,6 +54,7 @@ export default function SponsorBar() {
           </span>
         ))}
       </div>
+      )}
     </div>
   );
 }

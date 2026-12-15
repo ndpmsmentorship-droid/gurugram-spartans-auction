@@ -15,6 +15,11 @@ import jimmys from "./brand/sponsors/jimmys.png";
 // ground sponsor strip (Drive: SLL'26 Repository › Grounds PRINTABLES ›
 // SPONSOR STRIP). The logos were cut from that strip so they share one scale.
 // Change a sponsor here and every page's sponsor bar + the landing wall follow.
+// Sponsors are a surprise until the League announces them (Nikhil, 15 Dec 2026): false hides every sponsor and partner
+// logo and name on the site; set it to true in BOTH repos (playful-site and gurugram-spartans-auction) to bring them back.
+// Playful Ventures ("Presented By") is the organiser and stays.
+export const SHOW_SPONSORS = false as boolean;
+
 export type Sponsor = { name: string; role: string; logo: StaticImageData };
 
 export const PRESENTED_BY: Sponsor = {

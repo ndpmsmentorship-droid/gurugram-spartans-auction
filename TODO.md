@@ -10,7 +10,7 @@ Last updated: 2026-12-15
 - [x] 3. Delhi Giants: owners Chetan Sharma, Parakh Kapoor, Shubhendu Kaushik; retained Sachin Jangra, Devender Mann
 - [x] 15. Private registration link (live until Wed 16 Dec 3 pm)
 - [x] 19. League pages: bold Match 01 countdown (Sat 23 Jan 2027, 8 AM), Register buttons off
-- [x] 20. Sponsor logos with roles: PepsiCo (Title), PlayfulNeuro (Associate Title), Jimmy's (Powered By), CWCC; both sites, top of /sdll, /diplomats, big screen, pitch deck
+- [x] 20. Sponsor logos with roles: [sponsor 1] (Title), [sponsor 2] (Associate Title), [sponsor 3] (Powered By), CWCC; both sites, top of /sdll, /diplomats, big screen, pitch deck
 - [x] Extra: logins for UP Chandigarh Warriors (renamed) and Lucknow Strikers (reset)
 - [x] Extra: diplomats' player form www.playfulventures.co.in/diplomats (due Wed 16 Dec, end of day); own private database at /admin/diplomats with a Download data (Excel) button
 
@@ -49,6 +49,11 @@ Last updated: 2026-12-15
 - [ ] Open the War Zone to owners
 - [ ] /spi re-run: Abhishek Kohli + late registrants, after Wed 16 Dec 3 pm
 
+**Sponsors hidden (Nikhil, 15 Dec evening: a surprise, to be published on 16 Dec)**
+- [ ] When he says go: SHOW_SPONSORS = true in src/app/sponsors.ts of BOTH repos; owners' pitch deck partners slide + 3 logo files come back from playful-site git history (commit before "Hide sponsors")
+- [ ] Auction invite mails: 20 owners got the first version, whose image showed the sponsors; the rest get the version without
+- [x] Renamed: ACCI Disruptors, Goa Monks Cricket Club (15 Dec). Season 1 history keeps the old names
+
 **Waiting on Nikhil**
 - [x] Rule 12.3: bidding stops at the cap (75K in every category, Nikhil 15 Dec evening), sealed final figure up to Rs 1.5 lakh for any category, highest wins, any tie = lucky draw; live 15 Dec
 - [x] Rule 12.4: unspent purse not refunded; live 15 Dec
@@ -60,15 +65,14 @@ Last updated: 2026-12-15
 - [x] Rule 6.5: more retentions allowed with SLL Committee approval (two owners, a non-playing owner, special case); live 15 Dec
 - [ ] Rule 6.11 vs owners' meeting deck: the rule says owners may be any mix of A, B and Legends; the deck says owners + retained = three A and two B
 - [ ] Rule 2.3: CricHeroes figures freeze on 7 Dec, but late entries run to 16 Dec
-- [x] Sponsor roles: Pepsi Title, PlayfulNeuro Associate Title, Jimmy's Powered By (15 Dec)
-- [x] Logo: keep the PepsiCo file he shared (15 Dec)
+- [x] Sponsor roles: [sponsor 1] Title, [sponsor 2] Associate Title, [sponsor 3] Powered By (15 Dec)
+- [x] Logo: keep the [sponsor 1] file he shared (15 Dec)
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [x] Deck: Rohit Rathi taken out of UP's retained players; he is a recommendation (15 Dec)
 - [ ] Landing page (cricvideos.in): which teams, in which groups? Still lists Bengal Tigers, Chennai Thalaiva, SLL 13, Srinagar; lacks Haryana Hammers, Delhi Giants, Barrington Red Fox, Bhiwadi Power Wings
 - [ ] /showcase: keep or remove Gurugram Spartans? Heading says twelve franchises, 13 are listed
 - [x] Logos: all 12 franchises have Season 2 logos (Drive > Franchise Logo, 15 Dec); on the portal, landing, showcase, invites
-- [ ] Names: the new logos say ACCI Disruptors and Goa Monks; we write ACCI and Goan Monks. Which one stays?
 - [ ] Second diplomats' team: name + logo. Confirm Delhi Expat CC is in Group A (placed in the old Diplomats 1 slot)
 - [ ] New email addresses for the 7 players whose mails bounce
 - [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?

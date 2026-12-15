@@ -7,7 +7,8 @@ export const REC_LIMIT = 2;
 
 // Franchises whose recommendations the League has closed (Nikhil, 9 Dec 2026): no new recommendation,
 // whatever the count. Withdrawing one still works.
-export const RECS_CLOSED = ["ACCI", "Goan Monks"];
+// Both renamed 15 Dec 2026 (were ACCI and Goan Monks).
+export const RECS_CLOSED = ["ACCI Disruptors", "Goa Monks Cricket Club"];
 
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export const sameTeam = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && key(a) === key(b);

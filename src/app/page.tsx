@@ -25,7 +25,7 @@ import { LEAGUE } from "@/lib/league";
 import { PlayerPhoto } from "./register/PlayerCard";
 import TeamCrest from "./TeamCrest";
 import { FRANCHISES, findFranchise } from "./franchises";
-import { SEASON2_SPONSORS, TITLE_SPONSOR, POWERED_BY, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
+import { SHOW_SPONSORS, SEASON2_SPONSORS, TITLE_SPONSOR, POWERED_BY, PRESENTED_BY, PARTNERS, logoSize } from "./sponsors";
 import { DEMO_MODE, PORTAL_PAGES } from "./site-config";
 
 // Public front door of the league (no login — see PUBLIC_PATHS in proxy.ts).
@@ -276,7 +276,7 @@ export default async function Home() {
               </p>
               <p className="mt-4 text-white/75">
                 Fourteen franchises, one ground and a live auction that builds every squad. Presented
-                by {PRESENTED_BY.name}, title sponsor {TITLE_SPONSOR.name}, powered by {POWERED_BY.name}.
+                by {PRESENTED_BY.name}{SHOW_SPONSORS && `, title sponsor ${TITLE_SPONSOR.name}, powered by ${POWERED_BY.name}`}.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -461,7 +461,7 @@ export default async function Home() {
               <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                 {FRANCHISES.filter((f) => f.group === g).map((f) => {
                   const own = ownersOf(f);
-                  const champs = f.name === "ACCI" ? "★ SLL-1 champions" : f.name === "Goan Monks" ? "SLL-1 runners-up" : null;
+                  const champs = f.name === "ACCI Disruptors" ? "★ SLL-1 champions" : f.name === "Goa Monks Cricket Club" ? "SLL-1 runners-up" : null;
                   return (
                     <li
                       key={f.name}
@@ -518,7 +518,8 @@ export default async function Home() {
       </section>
 
       {/* ---------- sponsors ---------- */}
-      <section className="mx-auto w-full max-w-[1200px] px-4 pt-20 text-center sm:px-7">
+      {SHOW_SPONSORS && (
+<section className="mx-auto w-full max-w-[1200px] px-4 pt-20 text-center sm:px-7">
         <p className="eyebrow">Season 2</p>
         <h2 className="mt-2 text-4xl sm:text-5xl">
           Our <span className="text-red">sponsors &amp; partners</span>
@@ -559,6 +560,7 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+)}
 
       {/* ---------- sponsorship opportunities ---------- */}
       <section className="mx-auto w-full max-w-[1200px] px-4 pt-20 sm:px-7">

@@ -22,6 +22,8 @@ Last updated: 2026-12-15
 
 - [x] Extra (15 Dec): rules 2.30, 3.5, 6.5, 6.8, 6.9, 6.10, 12.1, 12.6, 13.1, 13.3, 13.4 amended + PDF; franchise fee due 31 Dec 2026, player fee before 20 Jan 2027
 
+- [x] Extra (17 Dec): POOL LOCKED, no more additions: recommendations closed, approvals blocked; owners' deck, rules 2.23 / 2.28 / 2.29 and PDF updated
+
 **Partly done**
 - [ ] 9. Commonwealth: CWCC logo is live; its own page is still to do
 - [ ] 16. Sahil: link shared with Nikhil; waiting for Sahil to fill the form before Wed 16 Dec 3 pm

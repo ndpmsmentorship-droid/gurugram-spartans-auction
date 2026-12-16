@@ -2,6 +2,11 @@
 // route (server) both read it. playful-site keeps a copy in src/lib/recommend-rules.ts for /admin:
 // change both together.
 
+// The auction pool is locked (Nikhil, 17 Dec 2026): no new player, no new recommendation, no withdrawal. The League
+// can still remove a player on /admin. Set in BOTH repos' recommend-rules.ts.
+export const POOL_LOCKED = true;
+export const POOL_LOCKED_ON = "17 December 2026";
+
 // Each franchise may recommend up to two players (rule book 2.29, Nikhil 9 Dec 2026).
 export const REC_LIMIT = 2;
 

@@ -6,7 +6,7 @@ import { PlayerPhoto } from "@/app/register/PlayerCard";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
 import AgeChart, { emptyAgeCounts } from "@/components/AgeChart";
-import { recsClosed } from "@/lib/auction/recommend-rules";
+import { POOL_LOCKED, POOL_LOCKED_ON, recsClosed } from "@/lib/auction/recommend-rules";
 
 // Season 2 registrations as they come in, with the league's call on each:
 // new, one check done, in the pool, or rejected. Refreshes every 30 s.
@@ -19,7 +19,7 @@ const STAGE: Record<Tab, { label: string; colour: string; hint: string }> = {
   fee_pending: { label: "Fee pending", colour: "#b7791f", hint: "Profiling passed; the league is verifying the fee." },
   profiling_pending: { label: "Profiling pending", colour: "#2563eb", hint: "Fee verified; corporate profiling still to do." },
   new: { label: "New", colour: "#64748b", hint: "Just registered — fee and profiling both still to check." },
-  recommend: { label: "Needs recommendation", colour: "#7c3aed", hint: "The league needs a franchise owner's recommendation before he can join the pool." },
+  recommend: { label: "Needs recommendation", colour: "#7c3aed", hint: POOL_LOCKED ? "Was not recommended before the pool was locked, so he is not in the auction." : "The league needs a franchise owner's recommendation before he can join the pool." },
   unpaid: { label: "Payment pending", colour: "#bc2423", hint: "Filled the form but hasn't paid the registration fee yet." },
   rejected: { label: "Rejected", colour: "#94a3b8", hint: "Not accepted by the league." },
 };
@@ -177,9 +177,11 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
   return p.mine ? (
     <span className="flex items-center gap-1.5">
       <span className="rounded-full bg-[color-mix(in_srgb,var(--up)_12%,transparent)] px-2 py-1 text-[0.688rem] font-semibold text-up">✓ You recommended</span>
-      <button type="button" disabled={busy} onClick={() => send(false)} className="text-[0.625rem] text-muted underline">Withdraw</button>
+      {!POOL_LOCKED && <button type="button" disabled={busy} onClick={() => send(false)} className="text-[0.625rem] text-muted underline">Withdraw</button>}
       {err && <span className="text-[0.625rem] text-red-deep">{err}</span>}
     </span>
+  ) : POOL_LOCKED ? (
+    <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 text-[0.65rem] text-muted">Pool locked</span>
   ) : recsClosed(team) ? (
     // Closed by the League for this franchise (Nikhil, 9 Dec 2026); the route refuses it too.
     <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 text-[0.65rem] text-muted">Recommendations closed</span>
@@ -399,7 +401,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain him within its five owners and retained players (rule book 2.30); the league makes the final call." : ""}
+        {POOL_LOCKED ? ` The auction pool was locked on ${POOL_LOCKED_ON}: no player will be added, and recommendations are closed.` : team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain him within its five owners and retained players (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

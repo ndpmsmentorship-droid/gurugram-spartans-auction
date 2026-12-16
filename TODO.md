@@ -117,7 +117,7 @@ Last updated: 2026-12-15
 - [x] B1a. Legends now 39 (Nikhil, 15 Dec): 7 pool players who meet rule 2.17(a) added: Ajay Kumar, Ravi Kumar, Rahul Kumar, Atul Sharma, Sanjay Singh, Varun Gupta, Gaurav Gupta; list, rule 8.2, PDF, /spi, deck done
 - [x] B1d. 16 Dec evening (Nikhil): one Goa Monks retention cancelled (not eligible); five players moved from Legends to B, Legends now 34; pool 282, 223 in the auction; everything updated
 - [ ] B1e. Goa Monks to name a replacement for the open retention place (or fill it at the auction)
-- [ ] B1f. Check the registrants listed in DDCA league squads (list given to Nikhil 16 Dec) and decide on each before the freeze
+- [ ] B1f. Fri 18 Dec, 12 noon: read the eight written declarations (asked by mail 16 Dec) and decide on each before the freeze; one is an owner, one is retained. Two others already rejected; pool 281, 222 in the auction
 - [ ] B2. Grade: top 90 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
 - [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank

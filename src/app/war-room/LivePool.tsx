@@ -399,7 +399,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain one of them if approved (rule book 2.30); the league makes the final call." : ""}
+        {team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain him within its five owners and retained players (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

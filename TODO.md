@@ -59,6 +59,9 @@ Last updated: 2026-12-15
 - [x] Rule 12.4: unspent purse not refunded; live 15 Dec
 - [x] Rule 6.3: at most 2 players under 35 in a squad, owners included; live 15 Dec. 23 in the auction for up to 22 places. Open: most under-35 ages have no ID on file
 - [x] Rule 2.28: a player can be recommended only once his registration fee is verified (portal + API, rules, deck; Nikhil 15 Dec)
+- [x] Rules 2.30, 6.4, 6.5 (Nikhil 16 Dec): at most 5 players before the auction, owners + retained together; max 3 owners, 3 not compulsory; 1 + 4 allowed. Live
+- [ ] Rule 12.1 still says 3 owners + 2 retained in the auction area: change to match the five? (Nikhil to decide)
+- [ ] 16 Dec after 3 pm: re-run /spi and recount A / B everywhere
 - [ ] Who is the Rs 1 lakh top-up paid to, and by when? (rules don't say)
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
 - [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec

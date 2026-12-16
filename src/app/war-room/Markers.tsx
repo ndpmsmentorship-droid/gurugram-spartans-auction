@@ -186,8 +186,8 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
     items: [
       {
         mark: <span className="flex"><span className="rounded-full px-1.5 py-0.5 text-[0.625rem] font-semibold leading-tight text-white" style={{ background: "#14274e" }}>Death bowler · #2 in top leagues</span></span>,
-        name: "Role in the top leagues",
-        text: "Top 10 this season at one job: new ball, opening spell, death overs, big wickets, middle order or finishing. Information only: no effect on SPI, category or price. No tag does not mean weak; many players are not in these leagues.",
+        name: "Role tag",
+        text: "Top 10 this season in the top leagues at one job: new ball, opening spell, death overs, big wickets, middle order or finishing. Wicket-keeper is ranked in this pool on lifetime stumpings and catches behind per match. Information only: no effect on SPI, category or price. No tag does not mean weak; many players are not in these leagues.",
       },
       { mark: <TagChips tags={["Hard Hitter"]} />, name: "CricHeroes tag", text: "Hard Hitter, Accumulator, Economist, Spearhead and more." },
       {

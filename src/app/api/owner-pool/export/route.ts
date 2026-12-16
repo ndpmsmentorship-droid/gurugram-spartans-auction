@@ -59,7 +59,7 @@ export async function GET() {
       "Best bowling": p.stats?.best ?? "",
       Catches: n(p.stats?.ct),
       Stumpings: n(p.stats?.stp),
-      "Role in top leagues": p.roleTags.map((t) => `${t.label} #${t.rank} (${t.fig})`).join("; "),
+      "Role tags": p.roleTags.map((t) => `${t.label} #${t.rank} ${t.where ?? "in top leagues"} (${t.fig})`).join("; "),
       "Player tags": p.tags.join(", "),
       "CricHeroes profile": p.chLink ?? "",
       "Stats checked on": day(p.checkedOn),

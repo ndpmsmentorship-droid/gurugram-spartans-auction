@@ -64,7 +64,8 @@ Last updated: 2026-12-15
 - [x] 16 Dec after 3 pm: /spi re-run and A / B recounted everywhere: pool 279 = 90 A, 150 B, 39 Legends; 219 in the auction, 60 held (29 A, 26 B, 5 L); no owner or retained player changed category
 - [ ] Recount again if anyone else is approved: Ullas Singh (Barrington) is the 90th and last A. One approval rated above him moves him to B and Barrington to Rs 1,25,000
 - [ ] 2 late registrants of 16 Dec (before 3 pm) need their fee checked; 29 under review with the fee verified; Gaurav Gupta is approved with his fee still pending
-- [x] Wicket-keeper role tag (catches behind + stumpings, top leagues), 16 Dec
+- [x] Wicket-keeper role tag: lifetime stumpings + catches behind per match, ranked in the approved pool, 16 Dec
+- [ ] Run playful-site scripts/role-tags.mts --save again whenever a keeper is approved
 - [x] Rules 3.1, 3.4, 12.4 (Nikhil 16 Dec): fee plus GST; local sponsor share to the League 40% (was 20%); top-up at any time during the auction. Live
 - [ ] Franchise agreement: 12 team copies + blank company and individual versions built 16 Dec (Mac: Downloads/SDLL/Teams & Owners/Franchise agreements); mail to owners waits for Nikhil's OK; print 2 per team for Sat 19 Dec; registered office still blank
 - [ ] Rs 1 lakh top-up: agreement says payable to the League with GST by 31 Dec 2026 (my assumption, Nikhil to confirm); rules don't say

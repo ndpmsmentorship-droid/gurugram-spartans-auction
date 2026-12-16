@@ -60,7 +60,7 @@ Last updated: 2026-12-15
 - [x] Rule 6.3: at most 2 players under 35 in a squad, owners included; live 15 Dec. 23 in the auction for up to 22 places. Open: most under-35 ages have no ID on file
 - [x] Rule 2.28: a player can be recommended only once his registration fee is verified (portal + API, rules, deck; Nikhil 15 Dec)
 - [x] Rules 2.30, 6.4, 6.5 (Nikhil 16 Dec): at most 5 players before the auction, owners + retained together; max 3 owners, 3 not compulsory; 1 + 4 allowed. Live
-- [ ] Rule 12.1 still says 3 owners + 2 retained in the auction area: change to match the five? (Nikhil to decide)
+- [x] Rule 12.1: all five of a team's owners and retained players, plus any non-playing owner, may enter the auction area (16 Dec)
 - [ ] 16 Dec after 3 pm: re-run /spi and recount A / B everywhere
 - [x] Rules 3.1, 3.4, 12.4 (Nikhil 16 Dec): fee plus GST; local sponsor share to the League 40% (was 20%); top-up at any time during the auction. Live
 - [ ] Franchise agreement: 12 team copies + blank company and individual versions built 16 Dec (Mac: Downloads/SDLL/Teams & Owners/Franchise agreements); mail to owners waits for Nikhil's OK; print 2 per team for Sat 19 Dec; registered office still blank
@@ -68,7 +68,7 @@ Last updated: 2026-12-15
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
 - [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec
 - [x] Rule 13.1: retained players also pay the Rs 4,000 fee; live 15 Dec
-- [ ] Extra people in the auction area: a team with three retained players (12.1 says two)
+- [x] Extra people in the auction area: settled by the new rule 12.1 (16 Dec)
 - [x] Rule 6.5: more retentions allowed with SLL Committee approval (two owners, a non-playing owner, special case); live 15 Dec
 - [ ] Rule 6.11 vs owners' meeting deck: the rule says owners may be any mix of A, B and Legends; the deck says owners + retained = three A and two B
 - [ ] Rule 2.3: CricHeroes figures freeze on 7 Dec, but late entries run to 16 Dec

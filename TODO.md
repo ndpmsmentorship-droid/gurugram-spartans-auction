@@ -62,7 +62,9 @@ Last updated: 2026-12-15
 - [x] Rules 2.30, 6.4, 6.5 (Nikhil 16 Dec): at most 5 players before the auction, owners + retained together; max 3 owners, 3 not compulsory; 1 + 4 allowed. Live
 - [ ] Rule 12.1 still says 3 owners + 2 retained in the auction area: change to match the five? (Nikhil to decide)
 - [ ] 16 Dec after 3 pm: re-run /spi and recount A / B everywhere
-- [ ] Who is the Rs 1 lakh top-up paid to, and by when? (rules don't say)
+- [x] Rules 3.1, 3.4, 12.4 (Nikhil 16 Dec): fee plus GST; local sponsor share to the League 40% (was 20%); top-up at any time during the auction. Live
+- [ ] Franchise agreement: 12 team copies + blank company and individual versions built 16 Dec (Mac: Downloads/SDLL/Teams & Owners/Franchise agreements); mail to owners waits for Nikhil's OK; print 2 per team for Sat 19 Dec; registered office still blank
+- [ ] Rs 1 lakh top-up: agreement says payable to the League with GST by 31 Dec 2026 (my assumption, Nikhil to confirm); rules don't say
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
 - [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec
 - [x] Rule 13.1: retained players also pay the Rs 4,000 fee; live 15 Dec
@@ -119,7 +121,7 @@ Last updated: 2026-12-15
 - [ ] C2. Legend 15K, +5K, cap 75K · A 35K, +10K, cap 75K · B 20K, +5K, cap 75K; jump bids allowed, nothing above the cap
 - [ ] C3. Same rules in the database, so a wrong tap is refused there too (Nikhil runs one SQL file in Supabase)
 - [x] C4. Secret tender built and live 15 Dec: T on the pad at the cap, 60 seconds, one sealed figure from each owner's phone (paper slip as back-up), opens lowest to highest on the big screen, tie = chit draw recorded by tap. Still to do: rehearse with real owner logins at Friday's dry run
-- [ ] C5. Purse top-up button (+1 lakh), refused once the team has spent Rs 3,50,000
+- [ ] C5. Purse top-up button (+1 lakh), allowed once per team at any time during the auction (rule 12.4, 16 Dec)
 - [ ] C6. Maximum safe bid per team: keeps enough money and places to finish 18 players and 2 Legends
 - [ ] C7. Rounds: Legends, then A, then B, random order inside each, then accelerated rounds for the unsold
 - [ ] C8. Remove the test sale and old test lots from the Season 2 board (backup first)

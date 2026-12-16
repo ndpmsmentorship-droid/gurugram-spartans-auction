@@ -67,8 +67,8 @@ Last updated: 2026-12-15
 - [x] Wicket-keeper role tag: lifetime stumpings + catches behind per match, ranked in the approved pool, 16 Dec
 - [ ] Run playful-site scripts/role-tags.mts --save again whenever a keeper is approved
 - [x] Rules 3.1, 3.4, 12.4 (Nikhil 16 Dec): fee plus GST; local sponsor share to the League 40% (was 20%); top-up at any time during the auction. Live
-- [ ] Franchise agreement: 12 team copies + blank company and individual versions built 16 Dec (Mac: Downloads/SDLL/Teams & Owners/Franchise agreements); mailed to 32 of 34 owners 16 Dec night (not reached: Mandeep Sangwan, inbox full; Gaurav Sethi, mistyped address, get the correct one); replies due Fri 18 Dec noon; print 2 per team for Sat 19 Dec; registered office still blank
-- [ ] Rs 1 lakh top-up: agreement says payable to the League with GST by 31 Dec 2026 (my assumption, Nikhil to confirm); rules don't say
+- [ ] Franchise agreement: 12 team copies + blank company and individual versions built 16 Dec (Mac: Downloads/SDLL/Teams & Owners/Franchise agreements); mailed to 32 of 34 owners 16 Dec night (not reached: Mandeep Sangwan, inbox full; Gaurav Sethi, mistyped address, get the correct one); replies due Fri 18 Dec noon; print 2 per team for Sat 19 Dec; registered office filled from the GST certificate (16 Dec), final files ready; League signatory filled by hand
+- [x] Rs 1 lakh top-up: agreement says payable to the League with GST by 31 Dec 2026 (my assumption, Nikhil to confirm); rules don't say (Nikhil confirmed 16 Dec: everything pending, top-up included, by 31 Dec; sponsor share within 15 days. Rules 3.5 and 12.4 now say the top-up date)
 - [ ] Player registration terms say a team can replace a player who doesn't pay; rule 13.4 now says no replacement. Lawyer / Nikhil to align the terms
 - [x] Rule 12.6: unsold players called once more in the same round; live 15 Dec
 - [x] Rule 13.1: retained players also pay the Rs 4,000 fee; live 15 Dec

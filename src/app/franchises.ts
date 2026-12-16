@@ -10,6 +10,7 @@ import gurugramGladiators from "./brand/teams/gurugram-gladiators.webp";
 import jaipurBlasters from "./brand/teams/jaipur-blasters.webp";
 import upChandigarh from "./brand/teams/up-chandigarh-warriors.webp";
 import delhiExpat from "./brand/teams/delhi-expat-cc.webp";
+import theDiplomats from "./brand/teams/the-diplomats-cc.webp";
 // 13 + 15 Dec 2026: Season 2 logos for all 12 franchises from the league Drive (Franchise Logo folder); the same files are in
 // public/brand/teams and on teams.logo_url for the portal.
 
@@ -31,7 +32,7 @@ export const FRANCHISES: Franchise[] = [
   { name: "Gurugram Gladiators", group: "B", logo: gurugramGladiators, owners: ["Ayush Jagga", "Prateek Suneja", "Gaurav Sethi"] }, // renamed 7 Dec 2026 (login stays gurugramknights); Gaurav Sethi Owner 3 from 10 Dec
   { name: "Jaipur Blasters", group: "B", logo: jaipurBlasters, owners: ["Ankit Bajpai", "Nikhil Raina", "Siddharth Juneja"] }, // Jaipur Royals slot; Jaipur Blasters confirmed 8 Dec 2026 (login jaipurblasters; teams row was "Franchise 14 (name TBA)")
   { name: "Punjab Royals Legends", group: "B", logo: punjabRoyals, owners: ["Sunil Bansal", "Ravinder Nandal"] }, // renamed 4 Dec 2026 (login stays punjabroyals)
-  { name: "Diplomats 2", group: "B", owners: [] },
+  { name: "The Diplomats CC", group: "B", logo: theDiplomats, owners: [] }, // diplomats' team, was "Diplomats 2"; named 16 Dec 2026
   { name: "SLL 13", group: "B", owners: ["Puneet"] },
   { name: "Srinagar", group: "B", owners: [] }, // was placeholder SLL 14; confirmed 27 Nov 2026, owners TBA
 ];

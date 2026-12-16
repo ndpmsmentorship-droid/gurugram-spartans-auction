@@ -115,6 +115,9 @@ Last updated: 2026-12-15
 - [x] B1b. Role tags in the top leagues (Nikhil, 15 Dec): six tags, top 10 each, 23 players; live on /spi, owners' portal, War Room and hall screen
 - [ ] B1c. Refresh the role tags before Sat 19 Dec (after the weekend's scorecards and late entries): season-cards.py, then role-tags.mts --save; look at them in Friday's dry run
 - [x] B1a. Legends now 39 (Nikhil, 15 Dec): 7 pool players who meet rule 2.17(a) added: Ajay Kumar, Ravi Kumar, Rahul Kumar, Atul Sharma, Sanjay Singh, Varun Gupta, Gaurav Gupta; list, rule 8.2, PDF, /spi, deck done
+- [x] B1d. 16 Dec evening (Nikhil): one Goa Monks retention cancelled (not eligible); five players moved from Legends to B, Legends now 34; pool 282, 223 in the auction; everything updated
+- [ ] B1e. Goa Monks to name a replacement for the open retention place (or fill it at the auction)
+- [ ] B1f. Check the registrants listed in DDCA league squads (list given to Nikhil 16 Dec) and decide on each before the freeze
 - [ ] B2. Grade: top 90 by SPI = A. Re-run /spi (Abhishek Kohli + late entries); grading panel signs off A / B / Legend
 - [ ] B3. Freeze: final list with base prices, owner players and retained players per team; Nikhil checks it
 - [ ] B4. Back up the old pool, then load only the frozen players into the auction board with photo, category and SPI rank

@@ -75,6 +75,7 @@ Last updated: 2026-12-15
 - [x] Sponsor roles: [sponsor 1] Title, [sponsor 2] Associate Title, [sponsor 3] Powered By (15 Dec)
 - [x] Logo: keep the [sponsor 1] file he shared (15 Dec)
 - [x] Beverages + Hydration taken off showcase + pitch deck; sponsor logos + photo header on /diplomats (15 Dec)
+- [x] Delhi Expat CC: new round crest (16 Dec) on landing, showcase, pitch deck, auction app
 - [ ] Refund Rajesh Varma's Rs 1,000 now that he is an owner?
 - [x] Deck: Rohit Rathi taken out of UP's retained players; he is a recommendation (15 Dec)
 - [ ] Landing page (cricvideos.in): which teams, in which groups? Still lists Bengal Tigers, Chennai Thalaiva, SLL 13, Srinagar; lacks Haryana Hammers, Delhi Giants, Barrington Red Fox, Bhiwadi Power Wings

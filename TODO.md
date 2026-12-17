@@ -91,6 +91,12 @@ Last updated: 2026-12-15
 - [ ] New email addresses for the 7 players whose mails bounce
 - [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?
 
+## 🔴 TOMORROW, Fri 18 Dec 2026 — remind Nikhil (added 17 Dec; parked, don't start until Nikhil says go)
+- [ ] Auction board photos: 46 auction players need a new photo (sunglasses, two people, face too small), 33 need only a better crop from their original uploads, 4 are Nikhil's call. 14 owners/retained need a new photo and 4 a new crop (can wait). Names and pictures: `~/Downloads/SDLL/Players/SLL-2 Photos to fix (17 Dec 2026).pdf` on Nikhil's Mac
+  - No AI-generated faces. Plan: real crops, same face size, plain navy background, for Nikhil to review before the board changes
+  - Ask the 46 on WhatsApp for a clear selfie; if no reply, use the best crop of the current photo
+  - Check which photos the live auction board actually uses; the photo PDF also leaves out one Category B player (#116) and one owner
+
 ## 🔴 AUCTION PLAN — Tue 15 → Sat 19 Dec 2026 (written 15 Dec; don't start until Nikhil says go)
 
 **Where we stand (checked 15 Dec, live data + rule book amended 13 Dec)**

@@ -27,6 +27,7 @@ export default function SealedBid({ url = "/spartansscout/api/owner-sealed" }: {
 
   const left = data?.left ?? 0;
   const mine = data?.mine ?? null;
+  const myTeam = t.teams.find((x) => x.id === data?.me)?.name;
   const amount = Number(digits) || 0;
   const secs = Math.max(0, Math.ceil((t.endsAt - now) / 1000));
   const max = Math.min(t.max, left);
@@ -60,6 +61,11 @@ export default function SealedBid({ url = "/spartansscout/api/owner-sealed" }: {
   return (
     <div role="dialog" aria-modal="true" aria-label="Sealed final figure" className="fixed inset-0 z-[200] overflow-y-auto bg-[#0b1630] text-white">
       <div className="mx-auto flex min-h-full w-full max-w-[480px] flex-col px-5 pb-8 pt-6">
+        {myTeam && (
+          <p className="mb-4 rounded-[12px] bg-white/10 px-4 py-2.5 text-sm text-white/75">
+            Your team <span className="ml-1.5 font-display text-[1.15rem] font-bold uppercase text-white">{myTeam}</span>
+          </p>
+        )}
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#ff8a80]">Sealed final figure</p>
@@ -141,7 +147,7 @@ export default function SealedBid({ url = "/spartansscout/api/owner-sealed" }: {
               ))}
             </div>
             <button type="submit" className="mt-5 w-full rounded-[14px] bg-[#e8352b] px-5 py-4 text-lg font-semibold">
-              Next
+              Submit your bid
             </button>
             <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-white/15 pt-4 text-sm">
               <dt className="text-white/75">Your purse left</dt>

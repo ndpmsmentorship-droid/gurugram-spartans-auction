@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { usePool } from "./LivePool";
+import { POOL_LOCKED } from "@/lib/auction/recommend-rules";
 import { ownerClipsUrl } from "@/lib/scout/clips";
 import s from "./PoolAnalytics.module.css";
 
@@ -417,7 +418,8 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
       <div className={s.bar} role="group" aria-label="Filters">
         <div className={s.tabs}>{VIEWS.map((x) => <button key={x.key} type="button" aria-pressed={view === x.key} onClick={() => { setView(x.key); if (sel == null) setSort({ k: x.sort, dir: x.cols.find((c) => c.k === x.sort)?.lower ? 1 : -1 }); }}>{x.name}</button>)}</div>
         <input type="search" className={s.search} placeholder="Find a player" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find a player" />
-        <select className={s.select} value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Pool stage">{STAGES.map((x) => <option key={x}>{x}</option>)}</select>
+        {/* The pool is final: no registration stages left to filter by (17 Dec 2026). */}
+        {!POOL_LOCKED && <select className={s.select} value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Pool stage">{STAGES.map((x) => <option key={x}>{x}</option>)}</select>}
         <select className={s.select} value={role} onChange={(e) => setRole(e.target.value)} aria-label="Role">{ROLES.map((x) => <option key={x} value={x}>{x === "All" ? "All roles" : x}</option>)}</select>
         <select className={s.select} value={band} onChange={(e) => setBand(e.target.value)} aria-label="Age">{BANDS.map((x) => <option key={x}>{x}</option>)}</select>
         <label className={s.minf}>{v0.minLbl} <input type="number" min={0} step={5} value={min} onChange={(e) => setMins((m) => ({ ...m, [view]: Math.max(0, +e.target.value || 0) }))} /></label>

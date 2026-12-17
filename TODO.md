@@ -655,7 +655,7 @@ Not yet approved — for the next discussion:
 
 ## Before 19 Dec — from the owners' deck, 17 Dec
 - [ ] **Live board still enforces Season 1 numbers** (`auction_rules`: base 20K/10K/5K, raise 500, squad 16–25, ceiling 4L). Set SLL-2: 35K/20K/15K, raise 10K/5K/5K, squad 18, stop at 75K, sealed up to 1.5L
-- [ ] Budget check on every bid (open and sealed): purse left after the bid must cover the base price of every place still empty
+- [ ] Budget check on every bid (open and sealed): WARN, never block (Nikhil, 17 Dec), when the purse left after the bid would not cover the base price of every place still empty
 - [ ] Top-up of ₹1L only if asked for before ₹3.5L is spent
 - [ ] "Up next" order: Legends 30 → Under 35 21 → A1 23 → A2 24 → B1–B3 30 each → B4 34 (board today: A, B, then Legends, best rank first)
 - [ ] After the draw on stage, set each team's group and position (A1–A7, B1–B7) and publish the schedule

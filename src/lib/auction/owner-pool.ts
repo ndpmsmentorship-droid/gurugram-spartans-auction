@@ -374,5 +374,5 @@ export async function loadOwnerPool({
     };
   });
   // Rejected players never reach the owners (Nikhil, 25 Nov 2026): dropped here, on the server.
-  return [...fromRegs.filter((p) => p.status !== "rejected"), ...fromStarts].sort((a, b) => b.at.localeCompare(a.at));
+  return [...fromRegs.filter((p) => p.status !== "rejected"), ...fromStarts].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "en", { sensitivity: "base" })); // A to Z (Nikhil, 17 Dec 2026; was newest first)
 }

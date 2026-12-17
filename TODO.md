@@ -92,7 +92,7 @@ Last updated: 2026-12-15
 - [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?
 
 ## 🔴 TOMORROW, Fri 18 Dec 2026 — remind Nikhil (added 17 Dec; parked, don't start until Nikhil says go)
-- [ ] Updated official auction list to all owners (Nikhil, 17 Dec: "send tomorrow, wait"). One player was added after the 17 Dec mail: 222 became 223 in the auction. Rebuild after the 12 noon corrections and eligibility replies, show Nikhil the draft, send only on a yes. Keep owners-private/categories.json in step
+- [ ] Updated official auction list to all owners (Nikhil, 17 Dec: "send tomorrow, wait"). Two changes after the 17 Dec mail: one Category B player added, and one Category B player out because they play for a Diplomats' team. Still 222 in the auction (61 A, 131 B, 30 Legends), pool 281. Rebuild after the 12 noon corrections and eligibility replies, show Nikhil the draft, send only on a yes. Keep owners-private/categories.json in step
 - [ ] Auction board photos: 46 auction players need a new photo (sunglasses, two people, face too small), 33 need only a better crop from their original uploads, 4 are Nikhil's call. 14 owners/retained need a new photo and 4 a new crop (can wait). Names and pictures: `~/Downloads/SDLL/Players/SLL-2 Photos to fix (17 Dec 2026).pdf` on Nikhil's Mac
   - No AI-generated faces. Plan: real crops, same face size, plain navy background, for Nikhil to review before the board changes
   - Ask the 46 on WhatsApp for a clear selfie; if no reply, use the best crop of the current photo

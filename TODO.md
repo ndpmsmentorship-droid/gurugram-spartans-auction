@@ -652,3 +652,11 @@ Not yet approved — for the next discussion:
 - [ ] Once the SPI formula is signed off: compute scores, both ranks and categories from player_master.stats for the pool; show them in the War Room / pool list
   - 7 Nov: Planner + War Room now show unsold players as "SPI pending" (tier.ts SPI_PUBLISHED). After reg closes 7 Dec (was 29 Nov): get missing DOBs, compute SPI, panel sign-off (~3 Dec), write auction_category, set SPI_PUBLISHED true before the 19 Dec auction
 - [ ] Old rule book doc (7fziqrSJa5TWeyBrMbCFzp) is stale (12 teams, ₹6L purse, 2 Jan auction, ₹3,000) — superseded by the new draft
+
+## Before 19 Dec — from the owners' deck, 17 Dec
+- [ ] **Live board still enforces Season 1 numbers** (`auction_rules`: base 20K/10K/5K, raise 500, squad 16–25, ceiling 4L). Set SLL-2: 35K/20K/15K, raise 10K/5K/5K, squad 18, stop at 75K, sealed up to 1.5L
+- [ ] Budget check on every bid (open and sealed): purse left after the bid must cover the base price of every place still empty
+- [ ] Top-up of ₹1L only if asked for before ₹3.5L is spent
+- [ ] "Up next" order: Legends 30 → Under 35 21 → A1 23 → A2 24 → B1–B3 30 each → B4 34 (board today: A, B, then Legends, best rank first)
+- [ ] After the draw on stage, set each team's group and position (A1–A7, B1–B7) and publish the schedule
+- [ ] Rule book: top-up limit, penalty wording, lot order, no schedule change (waiting for Nikhil's yes)

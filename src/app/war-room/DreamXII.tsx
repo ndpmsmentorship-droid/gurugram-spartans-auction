@@ -345,7 +345,7 @@ export default function DreamXII({ profileId, team }: { profileId: string; team:
         {/* right: recommendations for the chosen role */}
         <div ref={panel} className="scroll-mt-32 lg:sticky lg:top-32 lg:self-start">
           {pool === null ? (
-            <p className="rounded-[14px] border border-line bg-surface p-4 text-sm text-muted">Loading the live pool…</p>
+            <p className="rounded-[14px] border border-line bg-surface p-4 text-sm text-muted">Loading the pool…</p>
           ) : (
             <Panel
               pool={pool}
@@ -462,7 +462,7 @@ function Panel({
           </button>
         ))}
         <span className="ml-2 text-[0.68rem] text-muted">Category:</span>
-        {(["Legend"] as Category[]).map((c) => (
+        {(["Legend", "A", "B"] as Category[]).map((c) => (
           <button key={c} type="button" onClick={() => setCatF(catF === c ? null : c)} className={`rounded-full ${catF === c ? "ring-2 ring-ink ring-offset-1" : "opacity-70"}`} aria-pressed={catF === c}>
             <CategoryChip cat={c} />
           </button>
@@ -544,12 +544,12 @@ function RulesCheck({ xii, owners }: { xii: { p: PoolEntry | undefined; i: numbe
   const rows: { ok: boolean; text: string; head?: string }[] = [
     { ok: all.length === SLOTS.length, text: `Squad: ${all.length} of 18 — a squad of 18 is mandatory`, head: "Squad of 18" },
     { ok: squadLeg === 2, text: `Legends in the squad: ${squadLeg} of 2 (two are mandatory)` },
-    { ok: true, text: "A up to 6 · B the rest (10 or more) in the squad — checked once SPI grades are out" },
+    { ok: all.filter((x) => x.p.cat === "A").length <= 6, text: `Category A in the squad: ${all.filter((x) => x.p.cat === "A").length} of max 6` },
     { ok: u35 <= 1, text: `Under 35: ${u35} of max 1`, head: "Playing XII (slots 1–12)" },
     { ok: mid <= 4, text: `Aged 35–39: ${mid} of max 4` },
     { ok: legends.length >= 1, text: `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)` },
     ...(legends.length ? [{ ok: legends.every((x) => x.i <= 3), text: "A Legend must bat in the top 4" }] : []),
-    { ok: true, text: "A cap: at most 5 Category A in the XII, whatever their age — checked once SPI grades are out" },
+    { ok: ps.filter((x) => x.p.cat === "A").length <= 5, text: `Category A in the XII: ${ps.filter((x) => x.p.cat === "A").length} of max 5, whatever their age` },
   ];
   return (
     <div className="rounded-[14px] border border-line bg-surface px-3 py-2.5">

@@ -3,6 +3,7 @@ import { getCurrentProfile } from "@/lib/auth";
 import { loadOwnerPool, type PoolEntry } from "@/lib/auction/owner-pool";
 import { ownTeam } from "@/lib/auction/owner-team";
 import { logOwnerActivity } from "@/lib/owner-activity";
+import { POOL_LOCKED } from "@/lib/auction/recommend-rules";
 
 // Live pool as an Excel file for owners (Nikhil, 1 Dec 2026): everything the Live pool shows, never phone or
 // email (loadOwnerPool doesn't hand those out at all). Photos are left out (their links expire within the hour)
@@ -34,11 +35,16 @@ export async function GET() {
     .sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.name.localeCompare(b.name))
     .map((p) => ({
       Name: p.name,
-      Stage: STAGE[p.status],
-      "Fee verified": p.status === "pool" || p.status === "profiling_pending" || p.feePaid ? "Yes" : "No",
-      "Needs recommendation": p.recommend ? "Yes" : "",
-      "Owners recommending": p.recommend ? p.recBy.length : "",
-      "You recommended": p.recommend ? (p.mine ? "Yes" : "No") : "",
+      // Final pool (17 Dec 2026): in the auction, or already with a team. The registration stages are over.
+      ...(POOL_LOCKED
+        ? { Status: p.owner ? "Franchise owner" : p.retained ? "Retained" : "In the auction" }
+        : {
+            Stage: STAGE[p.status],
+            "Fee verified": p.status === "pool" || p.status === "profiling_pending" || p.feePaid ? "Yes" : "No",
+            "Needs recommendation": p.recommend ? "Yes" : "",
+            "Owners recommending": p.recommend ? p.recBy.length : "",
+            "You recommended": p.recommend ? (p.mine ? "Yes" : "No") : "",
+          }),
       "New / returning": p.returning ? "Returning" : "New",
       "Season 1 team": p.lastTeam ?? "",
       Role: p.role,
@@ -70,7 +76,7 @@ export async function GET() {
   ws["!cols"] = Object.keys(rows[0] ?? { Name: "" }).map((k) => ({ wch: Math.min(40, Math.max(k.length + 2, ...rows.map((r) => String((r as Record<string, unknown>)[k] ?? "").length + 1))) }));
   ws["!autofilter"] = { ref: ws["!ref"] ?? "A1" };
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Live pool");
+  XLSX.utils.book_append_sheet(wb, ws, POOL_LOCKED ? "Final pool" : "Live pool");
   const buf = XLSX.write(wb, { type: "buffer", bookType: "xlsx" }) as Buffer;
 
   await logOwnerActivity(profile, "download", `${rows.length} players`);
@@ -78,7 +84,7 @@ export async function GET() {
   return new Response(new Uint8Array(buf), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "Content-Disposition": `attachment; filename="SLL-2 Live pool ${stamp}.xlsx"`,
+      "Content-Disposition": `attachment; filename="SLL-2 ${POOL_LOCKED ? "Final" : "Live"} pool ${stamp}.xlsx"`,
       "Cache-Control": "no-store",
     },
   });

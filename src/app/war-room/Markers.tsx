@@ -1,6 +1,7 @@
 "use client";
 
 import RoleTags from "@/app/RoleTags";
+import { POOL_LOCKED } from "@/lib/auction/recommend-rules";
 import type { AgeBand, Category, PoolEntry } from "@/lib/auction/owner-pool";
 
 // The small marks on every player in the owners' portal (Plan + Live pool), and the key that
@@ -78,13 +79,15 @@ export function RetainedChip({ team }: { team: string | null }) {
 // else, under 35 included (9 Dec 2026), A or B by SPI rank in his age bracket once grading is published ("A/B · SPI pending" until then).
 const CAT_STYLE: Record<Category, { bg: string; fg: string; label: string; title: string }> = {
   Legend: { bg: "var(--gold)", fg: "#fff", label: "Legend", title: "Legend: aged 55+ on 31 July 2027, or named by the League under rule 2.17(a) (batting average under 15.5, Legend bowling score under 60; list of 9 Dec 2026)" },
-  "A/B": { bg: "transparent", fg: "var(--muted)", label: "A/B · SPI pending", title: "A or B by SPI rank in his age bracket, published after registration closes" },
+  A: { bg: "#14274e", fg: "#fff", label: "Category A", title: "Category A on the official auction list: the top 90 players by SPI, Legends left out" },
+  B: { bg: "transparent", fg: "var(--ink)", label: "Category B", title: "Category B on the official auction list" },
+  "A/B": { bg: "transparent", fg: "var(--muted)", label: "Category pending", title: "Not on the official category list yet" },
 };
 export function CategoryChip({ cat }: { cat: Category | null }) {
   if (!cat) return null;
   const c = CAT_STYLE[cat];
   return (
-    <span className={`${pill} ${cat === "A/B" ? "border border-line" : ""}`} style={{ background: c.bg, color: c.fg }} title={c.title}>
+    <span className={`${pill} ${cat === "A/B" || cat === "B" ? "border border-line" : ""}`} style={{ background: c.bg, color: c.fg }} title={c.title}>
       {c.label}
     </span>
   );
@@ -151,7 +154,7 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
     items: [
       { mark: <Seal colour="var(--red)" label="CricHeroes" title="" />, name: "Numbers verified", text: "CricHeroes figures checked and entered by the league, with the date." },
       { mark: <Seal colour="var(--up)" label="Fee paid" title="" />, name: "Fee paid", text: "Registration fee received and verified." },
-      { mark: <PaymentPending />, name: "Payment pending", text: "Form filled, fee not paid — not in the pool yet." },
+...(POOL_LOCKED ? [] : [{ mark: <PaymentPending />, name: "Payment pending", text: "Form filled, fee not paid — not in the pool yet." }]),
     ],
   },
   {
@@ -172,10 +175,12 @@ const KEY: { title: string; items: { mark: React.ReactNode; name: string; text: 
         mark: (
           <span className="flex flex-wrap gap-1">
             <CategoryChip cat="Legend" />
+            <CategoryChip cat="A" />
+            <CategoryChip cat="B" />
           </span>
         ),
         name: "Category",
-        text: "Legend: 55+ on 31 July 2027 (SPI-rank Legends added once the pool is final). Everyone else is A or B once SPI is out, graded within his age bracket.",
+        text: "As on the official auction list. Category A is the top 90 players by SPI, Legends left out; everyone else is B. Legends are 55+ on 31 July 2027 or named by the League.",
       },
       { mark: <OwnerChip team="Team" />, name: "Owner", text: "Plays for his own franchise; placed in its XII first." },
       { mark: <RetainedChip team="Team" />, name: "Retained", text: "Kept by his franchise before the auction; not up for bidding." },

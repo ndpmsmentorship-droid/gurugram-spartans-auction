@@ -346,13 +346,13 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
     [null, "Squad of 18"],
     [all.length === SLOTS.length, `Squad: ${all.length} of 18, a squad of 18 is mandatory`],
     [sqLeg === 2, `Legends in the squad: ${sqLeg} of 2 (two are mandatory)`],
-    [true, "A up to 6 · B the rest (10 or more) in the squad, checked once SPI grades are out"],
+    [all.filter((p) => p.cat === "A").length <= 6, `Category A in the squad: ${all.filter((p) => p.cat === "A").length} of max 6`],
     [null, "Playing XII (slots 1–12)"],
     [u35 <= 1, `Under 35: ${u35} of max 1`],
     [mid <= 4, `Aged 35–39: ${mid} of max 4`],
     [legends.length >= 1, `Legend in the XII: ${legends.length} (at least 1 is mandatory; 25-run penalty if none)`],
     ...(legends.length ? [[legends.every((x) => x.i <= 3), "A Legend must bat in the top 4"] as [boolean, string]] : []),
-    [true, "A cap: at most 5 Category A in the XII, whatever their age, checked once SPI grades are out"],
+    [cnt((p) => p.cat === "A") <= 5, `Category A in the XII: ${cnt((p) => p.cat === "A")} of max 5, whatever their age`],
   ];
   const pinned = pins.map((id) => byId.get(id)).filter(Boolean) as Row[];
 

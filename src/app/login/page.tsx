@@ -75,7 +75,7 @@ export default async function LoginPage({
           </h1>
           <ul className="mt-6 space-y-3 text-[0.95rem] leading-relaxed text-white/80">
             <li><b className="text-white">Plan</b> · five squad strategies, the best squad your purse can buy</li>
-            <li><b className="text-white">Live pool</b> · every player as they register, selected, under review or rejected</li>
+            <li><b className="text-white">Final pool</b> · the pool is closed; every player you can bid for, with stats</li>
             <li><b className="text-white">War Room</b> · purse, max safe bid and a verdict on every player on auction night</li>
             <li><b className="text-white">AI scout</b> · ask who to buy next</li>
           </ul>

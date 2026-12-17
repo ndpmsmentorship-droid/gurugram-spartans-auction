@@ -11,10 +11,13 @@ import { POOL_LOCKED, POOL_LOCKED_ON, recsClosed } from "@/lib/auction/recommend
 // Season 2 registrations as they come in, with the league's call on each:
 // new, one check done, in the pool, or rejected. Refreshes every 30 s.
 // The league's own four stages (same as its admin), so owners see exactly where each player stands.
-type Tab = PoolStatus | "all" | "recommend";
+type Tab = PoolStatus | "all" | "recommend" | "auction" | "teams";
+const withTeam = (p: PoolEntry) => !!(p.owner || p.retained);
 // One colour per stage, used on the filter bar and on every card (Nikhil, 25 Nov 2026: a calmer, clearer look).
 const STAGE: Record<Tab, { label: string; colour: string; hint: string }> = {
-  all: { label: "All", colour: "#0b1630", hint: "Every Season 2 registration, newest first." },
+  all: { label: "All", colour: "#0b1630", hint: POOL_LOCKED ? "Everyone in the auction, plus owners and retained players." : "Every Season 2 registration, newest first." },
+  auction: { label: "In the auction", colour: "#2e7d50", hint: "Players you can bid for on Saturday, 19 December." },
+  teams: { label: "With teams", colour: "#b7791f", hint: "Franchise owners and retained players. They are already with their teams and do not go to auction." },
   pool: { label: "In the pool", colour: "#2e7d50", hint: "Fee verified and corporate profiling passed — in the auction pool." },
   fee_pending: { label: "Fee pending", colour: "#b7791f", hint: "Profiling passed; the league is verifying the fee." },
   profiling_pending: { label: "Profiling pending", colour: "#2563eb", hint: "Fee verified; corporate profiling still to do." },
@@ -23,7 +26,8 @@ const STAGE: Record<Tab, { label: string; colour: string; hint: string }> = {
   unpaid: { label: "Payment pending", colour: "#bc2423", hint: "Filled the form but hasn't paid the registration fee yet." },
   rejected: { label: "Rejected", colour: "#94a3b8", hint: "Not accepted by the league." },
 };
-const TABS: Tab[] = ["all", "pool", "fee_pending", "profiling_pending", "new", "recommend", "unpaid"];
+// The pool is final (17 Dec 2026): the registration stages are gone, only who is in the auction and who is with a team.
+const TABS: Tab[] = POOL_LOCKED ? ["auction", "teams", "all"] : ["all", "pool", "fee_pending", "profiling_pending", "new", "recommend", "unpaid"];
 
 const Dot = ({ c, dashed }: { c: string; dashed?: boolean }) => (
   <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={dashed ? { border: `1.5px dashed ${c}` } : { background: c }} />
@@ -51,6 +55,15 @@ function LibraryTag({ name }: { name: string }) {
 }
 
 function Stage({ p }: { p: PoolEntry }) {
+  if (POOL_LOCKED) {
+    const st = STAGE[withTeam(p) ? "teams" : "auction"];
+    return (
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.72rem] font-semibold" style={{ background: `color-mix(in srgb, ${st.colour} 11%, transparent)`, color: st.colour }}>
+        <Dot c={st.colour} />
+        {withTeam(p) ? (p.owner ? "Franchise owner" : "Retained") : "In the auction"}
+      </span>
+    );
+  }
   const st = STAGE[p.status];
   const prof = p.status === "pool" || p.status === "fee_pending";
   const fee = p.status === "pool" || p.status === "profiling_pending" || p.feePaid;
@@ -200,12 +213,13 @@ function Recommend({ p, team, onDone }: { p: PoolEntry; team: string; onDone: (o
 
 export default function LivePool() {
   const { pool, at, team, setPool } = usePool();
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>(POOL_LOCKED ? "auction" : "all");
   const [q, setQ] = useState("");
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: pool?.length ?? 0, recommend: 0, unpaid: 0, new: 0, fee_pending: 0, profiling_pending: 0, pool: 0, rejected: 0 };
+    const c: Record<string, number> = { all: pool?.length ?? 0, recommend: 0, unpaid: 0, new: 0, fee_pending: 0, profiling_pending: 0, pool: 0, rejected: 0, auction: 0, teams: 0 };
     for (const p of pool ?? []) {
       c[p.status] += 1;
+      c[withTeam(p) ? "teams" : "auction"] += 1;
       if (p.recommend) c.recommend += 1;
     }
     return c;
@@ -226,7 +240,7 @@ export default function LivePool() {
   const noRole = (p: PoolEntry) => (p.status === "unpaid" ? 2 : 0) + (/^role not given/i.test(p.role) ? 1 : 0);
   const matching = (pool ?? [])
     .filter(
-      (p) => (tab === "all" || (tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
+      (p) => (tab === "all" || (tab === "auction" ? !withTeam(p) : tab === "teams" ? withTeam(p) : tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
     )
     .sort((a, b) => Number(noRole(a)) - Number(noRole(b)));
   // Players per page: 10, 20 or 50 (Nikhil, 25 Nov 2026). A new tab, search or page size starts at page 1.
@@ -264,8 +278,9 @@ export default function LivePool() {
     <section id="pool-top" className="mx-auto w-full max-w-[1120px] scroll-mt-32">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="eyebrow">Live pool · Season 2</p>
-          <h2 className="mt-1 font-display text-2xl font-bold uppercase leading-tight">Players as they register</h2>
+          <p className="eyebrow">{POOL_LOCKED ? "Final pool" : "Live pool"} · Season 2</p>
+          <h2 className="mt-1 font-display text-2xl font-bold uppercase leading-tight">{POOL_LOCKED ? "The player pool is closed" : "Players as they register"}</h2>
+          {POOL_LOCKED && <p className="mt-2 max-w-[62ch] text-sm text-muted">This is the final auction pool for Season 2, drafted by the league and shared with franchise owners. It is closed to new players and new recommendations. If the league makes a change before the auction, it shows here.</p>}
         </div>
         {at && <p className="text-[0.75rem] text-muted">Updated {new Date(at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</p>}
       </div>
@@ -357,12 +372,12 @@ export default function LivePool() {
                 <Stage p={p} />
                 <CricHeroesLink href={p.chLink} />
                 <LibraryTag name={p.name} />
-                {p.recommend && (
+                {!POOL_LOCKED && p.recommend && (
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.65rem] font-semibold" style={{ background: "color-mix(in srgb, #7c3aed 10%, transparent)", color: "#7c3aed" }}>
                     <Dot c="#7c3aed" /> Needs a recommendation
                   </span>
                 )}
-                {team && (p.recommend || (p.viaRec && p.mine)) && (
+                {!POOL_LOCKED && team && (p.recommend || (p.viaRec && p.mine)) && (
                   <Recommend
                     p={p}
                     team={team}
@@ -384,10 +399,10 @@ export default function LivePool() {
                     }
                   />
                 )}
-                {p.viaRec && !p.recommend && (
+                {!POOL_LOCKED && p.viaRec && !p.recommend && (
                   <span className="text-right text-[0.625rem] leading-snug text-muted">In the pool on a franchise&rsquo;s recommendation</span>
                 )}
-                {p.recommend && p.recBy.length > 0 && (
+                {!POOL_LOCKED && p.recommend && p.recBy.length > 0 && (
                   <span className="text-right text-[0.625rem] leading-snug text-muted">
                     {p.recBy.length === 1 ? "1 owner has" : `${p.recBy.length} owners have`} recommended
                   </span>
@@ -401,7 +416,7 @@ export default function LivePool() {
       )}
       <p className="mt-3 text-[0.688rem] text-muted">
         The league vets every registration. Contact details stay with the league office.
-        {POOL_LOCKED ? ` The auction pool was locked on ${POOL_LOCKED_ON}: no player will be added, and recommendations are closed.` : team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain him within its five owners and retained players (rule book 2.30); the league makes the final call." : ""}
+        {POOL_LOCKED ? ` The auction pool was locked on ${POOL_LOCKED_ON}, and recommendations are closed.` : team ? " Each franchise can recommend up to two players who need it, once their registration fee is verified (a retained player who still needs one counts as one of the two), and may retain him within its five owners and retained players (rule book 2.30); the league makes the final call." : ""}
       </p>
       {pool && <AgeChart counts={ages.c} unknown={ages.unknown} />}
       <MarkerKey />

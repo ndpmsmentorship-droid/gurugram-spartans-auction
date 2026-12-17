@@ -1,8 +1,9 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { privateFile } from "@/lib/owners-private";
 import { loadRoleTags, type RoleTag } from "@/lib/auction/role-tags";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { byRec } from "@/lib/auction/recommend-rules";
+import { byRec, POOL_LOCKED } from "@/lib/auction/recommend-rules";
 
 // The live player pool for the owners' portal: every Season 2 registration as
 // it comes in, grouped Selected / Under review / Rejected from the league's
@@ -23,7 +24,10 @@ export type AgeBand = "Under 35" | "35–39" | "40+";
 // It lives in owners-private/legends.json (player_master ids), read below, so it can change without a deploy.
 // Everyone else, in every age bracket (Under 35 included since 9 Dec 2026: no category above A), splits A / B by
 // SPI rank within the bracket, published after registration closes — until then "A/B" (SPI pending).
-export type Category = "Legend" | "A/B";
+// A and B are out (17 Dec 2026): the official auction list's categories, owners-private/categories.json { cats: { <key>: "A" | "B" | "L" } },
+// keyed like playful-site src/lib/spi-key.ts. A player missing from that file still reads "A/B" (pending).
+export type Category = "Legend" | "A" | "B" | "A/B";
+const spiKey = (id: string, masterId: string | null) => createHash("sha256").update(`sll2:${masterId ?? `r:${id}`}`).digest("hex").slice(0, 12);
 export const AGE_CUTOFF = "2027-07-31";
 export const LEGEND_AGE_CUTOFF = "2027-07-31";
 // League decisions on one player's age bracket, whatever his date of birth gives (keyed by player_master id).
@@ -115,6 +119,10 @@ function roleOf(
   return bits.join(" · ") || "Role not given";
 }
 
+// Once the pool is locked (Nikhil, 17 Dec 2026) owners get the FINAL pool only: approved players, plus owners and
+// retained players, who are with their teams. Everyone who didn't make it (unpaid, new, held) stays on the server.
+const inFinalPool = (p: PoolEntry) => !POOL_LOCKED || p.status === "pool" || !!p.owner || !!p.retained;
+
 export async function loadOwnerPool({
   photos = true,
   teamId = null,
@@ -192,6 +200,11 @@ export async function loadOwnerPool({
   try {
     const f = await privateFile(sb, "legends.json");
     if (f) for (const l of (JSON.parse(await f.text()) as { legends?: { id: string }[] }).legends ?? []) legendByMaster.add(l.id);
+  } catch {}
+  let official: Record<string, string> = {};
+  try {
+    const f = await privateFile(sb, "categories.json");
+    if (f) official = (JSON.parse(await f.text()) as { cats?: Record<string, string> }).cats ?? {};
   } catch {}
   const roleTags = await loadRoleTags(sb);
   const masters = new Map<string, Master>();
@@ -292,6 +305,13 @@ export async function loadOwnerPool({
     if ((ageOn(dob, LEGEND_AGE_CUTOFF) ?? 0) >= LEGEND_MIN_AGE) return "Legend";
     return "A/B";
   };
+  // The official category first. Someone left off the list (a non-playing owner) shows no category, not "pending".
+  const grade = (r: { id: string; master_id: string | null }, dob: string | null): Category | null => {
+    const c = ({ A: "A", B: "B", L: "Legend" } as Record<string, Category>)[official[spiKey(r.id, r.master_id)]];
+    if (c) return c;
+    const own = catOf(dob, r.master_id);
+    return own === "A/B" && Object.keys(official).length ? null : own;
+  };
   // Only a real CricHeroes web address becomes a link; anything else typed in the form is dropped.
   const chUrl = (...xs: (string | null | undefined)[]) => {
     for (const x of xs) {
@@ -364,7 +384,7 @@ export async function loadOwnerPool({
       at: r.created_at,
       feePaid: r.fee_status === "verified",
       ageBand: band(r.dob ?? m?.dob ?? null, r.master_id),
-      cat: catOf(r.dob ?? m?.dob ?? null, r.master_id),
+      cat: grade(r, r.dob ?? m?.dob ?? null),
       owner: r.owner_team ?? ((r.master_id && ownerByMaster.get(r.master_id)) || null),
       retained: r.owner_team ? null : retainedFor(r.master_id, r.dob ?? m?.dob ?? null),
       keeper: !!r.is_keeper || /keeper/i.test(m?.primary_role ?? ""),
@@ -374,5 +394,5 @@ export async function loadOwnerPool({
     };
   });
   // Rejected players never reach the owners (Nikhil, 25 Nov 2026): dropped here, on the server.
-  return [...fromRegs.filter((p) => p.status !== "rejected"), ...fromStarts].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "en", { sensitivity: "base" })); // A to Z (Nikhil, 17 Dec 2026; was newest first)
+  return [...fromRegs.filter((p) => p.status !== "rejected"), ...fromStarts].filter(inFinalPool).sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "en", { sensitivity: "base" })); // A to Z (Nikhil, 17 Dec 2026; was newest first)
 }

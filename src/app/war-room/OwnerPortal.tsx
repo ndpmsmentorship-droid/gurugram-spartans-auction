@@ -17,7 +17,7 @@ export type PortalTab = "plan" | "pool" | "spi" | "owners" | "live";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "plan", label: "Plan", short: "Plan" },
-  { key: "pool", label: "Live pool", short: "Pool" },
+  { key: "pool", label: "Final pool", short: "Pool" },
   { key: "spi", label: "SPI", short: "SPI" },
   { key: "owners", label: "Owners’ Circle", short: "Owners" },
   { key: "live", label: "War Zone", short: "War Zone" },
@@ -146,13 +146,13 @@ export default function OwnerPortal({
               <p className="mx-auto mt-3 max-w-[46ch] text-sm text-muted">
                 Purse, open slots, the player on the block and who can still afford him — live on auction night, Sat 19 Dec. We&rsquo;re still building it and will open it before the auction.
               </p>
-              <p className="mx-auto mt-2 max-w-[46ch] text-sm text-muted">Until then, build your squad of 18 on the Plan tab and keep an eye on the Live pool.</p>
+              <p className="mx-auto mt-2 max-w-[46ch] text-sm text-muted">Until then, build your squad of 18 on the Plan tab and go through the Final pool.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 <button type="button" onClick={() => setTab("plan")} className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white">
                   Plan your squad
                 </button>
                 <button type="button" onClick={() => setTab("pool")} className="rounded-full border border-line px-5 py-2.5 text-sm font-medium">
-                  Live pool
+                  Final pool
                 </button>
               </div>
             </section>

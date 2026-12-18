@@ -29,6 +29,15 @@ Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–
 - [ ] Print: 2 agreements per team, 12 team sheets, player list by lot, sealed-bid slips, chits, 10 envelopes (A3–A7, B3–B7) + cue cards, rules summary page
 - [ ] Hall props: top-up suitcases, sealed-bid performers, table name cards for 14 teams
 
+**Pending creatives (list shared 18 Dec; Nikhil picks the order)**
+- [ ] 1. Auction top-up sunboard, ₹1 lakh: to print. Carried on stage with the top-up suitcase (event flow, "Add-On"). Need: size, wording
+- [ ] 2. Table card: event schedule, A5: to print. Source: event flow sheet (Downloads/SDLL/event timelline.jpeg, 17:30 welcome to 23:55 close). Check the auction blocks against the deck's lot order
+- [ ] 3. Auction stage cue cards, A5: to print. Source: the same flow sheet + deck timeline. Need: who holds them (emcee, auctioneer), one per segment?
+- [ ] 4. Trophy streaker: to print. Need: size, wording (trophy reveal 18:40)
+- [ ] 5. Invitation, press
+- [ ] 6. Press release note. Need: chief guest name, quotes (Kanishk, Nikhil), what can be said (no sponsors until announced)
+- [ ] 7. YouTube auction thumbnail, 1280x720
+
 **Sat 19 — last-minute checks**
 - [ ] 2 hours before: both internet connections, hall screen, pad, sound; one test lot on the TEST season only
 - [ ] Zero check on the live board: right rules (15K/35K/20K, raises 5K/10K/5K, stop 75K, sealed to 1.5L, squad 18), purses less owners and retained, owners + retained in their teams, 0 sales, no live test lot, no Demo XI

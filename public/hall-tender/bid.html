@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1630">
+<title>SLL-2 · Secret bid</title>
+<link rel="stylesheet" href="/spartansscout/hall-tender/common.css">
+<!-- The owner's secret-bid page in the big screen's own look (chosen 17 Dec 2026): the ivory paper, navy header
+     and red rule while the owner bids; the big screen's dark sealed-bids room (gold locks, envelope, wax seal,
+     SOLD stamp) from the moment the figure is sealed. -->
+<style>
+  :root { --gold2: #d9b25e; }
+  html, body { background: var(--ivory); }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; color: var(--ink); font-family: var(--sans); transition: background .5s; }
+  /* the big screen's paper */
+  body.paper::before { content: ""; position: fixed; inset: 0; pointer-events: none; background:
+    radial-gradient(520px 320px at 50% -12%, #fff 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(380px 280px at 104% 112%, rgba(188,36,35,.07), transparent 60%),
+    radial-gradient(380px 280px at -4% 112%, rgba(31,74,154,.08), transparent 60%); }
+  body.paper .wm { display: block; }
+  .wm { display: none; position: fixed; left: 50%; top: 54%; width: min(78vw, 320px); transform: translate(-50%, -50%); opacity: .035; pointer-events: none; }
+  /* the big screen's sealed-bids dim */
+  body.dim { background: #050a18; color: #fff; }
+  body.dim::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 62% at 50% 48%, rgba(22,40,82,.98), rgba(5,10,24,1)); }
+
+  header { position: relative; z-index: 2; display: flex; align-items: center; gap: 11px; padding: 14px 16px; color: #fff;
+    background: linear-gradient(180deg, var(--navy), var(--ink)); border-bottom: 3px solid var(--red); box-shadow: 0 10px 24px -16px rgba(11,22,48,.7); }
+  body.dim header { background: transparent; border-bottom-color: rgba(232,53,43,.7); box-shadow: none; }
+  header img.cr { height: 40px; }
+  header b { font: 600 18px/1 var(--display); letter-spacing: .05em; display: block; }
+  header b em { color: var(--accent); font-style: normal; font-size: 12px; letter-spacing: .1em; margin-left: 4px; }
+  header small { display: block; font: 500 9.5px var(--mono); letter-spacing: .24em; color: var(--steel); margin-top: 5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header .tm { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #fff; flex: none; display: grid; place-items: center; overflow: hidden; }
+  header .tm > * { width: 80% !important; height: 80% !important; }
+  main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; padding: 20px 18px 22px; max-width: 480px; width: 100%; margin: 0 auto; }
+
+  .lbl { font: 600 11px var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--red); }
+  .lbl.m { color: var(--faint); }
+  .rule { height: 3px; width: 130px; background: linear-gradient(90deg, var(--red), rgba(188,36,35,0)); margin: 10px 0 16px; }
+  .cardw { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--elev); }
+  .h1 { font: 700 46px/1 var(--display); text-transform: uppercase; }
+  .p { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.55; }
+
+  .pc { display: flex; gap: 12px; align-items: center; padding: 11px; }
+  .pc .ph { width: 58px; height: 72px; border-radius: 10px; flex: none; background: radial-gradient(90px 70px at 30% 50%, #24478c, var(--ink)); display: grid; place-items: center; font: 700 26px var(--display); color: rgba(255,255,255,.55); }
+  .pc .nm { font: 700 25px/1 var(--display); text-transform: uppercase; }
+  .pc .mt { font: 500 10px var(--mono); letter-spacing: .14em; color: var(--faint); margin-top: 7px; text-transform: uppercase; }
+  .pc .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; border-radius: inherit; display: block; }
+  .pst { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 4px 0; margin-top: 8px; }
+  .pst div { text-align: center; padding: 7px 2px; border-right: 1px solid var(--line, rgba(11,22,48,.08)); }
+  .pst div:nth-child(4n) { border-right: 0; } .pst div:nth-child(-n+4) { border-bottom: 1px solid var(--line, rgba(11,22,48,.08)); }
+  .pst b { display: block; font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .pst span { display: block; font: 600 9px var(--mono); letter-spacing: .18em; color: var(--faint); margin-top: 4px; text-transform: uppercase; }
+  .amt .pts { font: 700 18px var(--mono); letter-spacing: .12em; color: var(--faint); margin-left: 6px; align-self: flex-end; padding-bottom: 8px; }
+  .amt .pts.cur { font-size: 34px; margin: 0 6px 0 0; align-self: center; padding: 0; letter-spacing: 0; }
+  .fgrid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .fb { flex: 1; display: flex; flex-direction: column; }
+  /* Any screen (18 Dec 2026): small phones shrink, tablets and laptops get two columns */
+  @media (max-width: 360px) { main { padding: 14px 12px 16px; } .pc .ph { width: 48px; height: 60px; } .pc .nm { font-size: 21px; } .pst b { font-size: 16px; } }
+  @media (max-height: 640px) { .pc .ph { width: 44px; height: 54px; } .pst div { padding: 4px 2px; } }
+  @media (min-width: 760px) {
+    main { max-width: 980px; padding: 28px 32px; }
+    .fgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .pc .ph { width: 120px; height: 150px; } .pc .nm { font-size: 34px; }
+    .pst b { font-size: 26px; } .fb { min-height: 60vh; }
+  }
+  .pc .clk { margin-left: auto; text-align: center; padding-left: 6px; }
+  .pc .clk b { display: block; font: 700 34px/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .pc .clk span { font: 600 9px var(--mono); letter-spacing: .24em; color: var(--faint); }
+
+  .fig { margin-top: 16px; padding: 16px 16px 14px; text-align: center; }
+  .amt { display: flex; align-items: baseline; justify-content: center; margin-top: 8px; }
+  .amt span { font: 700 32px var(--display); color: var(--faint); margin-right: 4px; }
+  .amt input { width: 1.4ch; max-width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 700 clamp(44px, 15vw, 58px)/1 var(--display); letter-spacing: .01em; padding: 0; text-align: left; caret-color: var(--red); font-variant-numeric: tabular-nums; }
+  .amt input::placeholder { color: rgba(11,22,48,.18); }
+  .fig.over .amt input { color: #b45309; }
+  .capbar { height: 6px; border-radius: 6px; background: #eef1f6; margin-top: 14px; position: relative; }
+  .capbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(90deg, var(--royal), var(--red)); transition: width .25s var(--out); }
+  .fig.over .capbar i { background: linear-gradient(90deg, #d08b1c, #b45309); }
+  .capbar u { position: absolute; top: -4px; width: 2px; height: 14px; background: var(--ink); border-radius: 2px; }
+  .scale { display: flex; justify-content: space-between; font: 500 9.5px var(--mono); letter-spacing: .1em; color: var(--faint); margin-top: 7px; text-transform: uppercase; }
+  .sub { font: 500 13px var(--sans); color: var(--royal); margin-top: 10px; min-height: 18px; }
+  .fig.over .sub { color: #b45309; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .steps button { background: #fff; border: 1px solid rgba(11,22,48,.16); border-radius: 11px; padding: 12px 0; font: 600 15px var(--display); letter-spacing: .04em; color: var(--ink); }
+  .steps button:active { background: var(--wash); }
+  .grow { flex: 1; min-height: 18px; }
+  .go { width: 100%; border: 0; border-radius: 15px; padding: 18px; font: 700 20px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--red); box-shadow: 0 12px 26px -14px rgba(188,36,35,.8); }
+  .go.ink { background: var(--ink); box-shadow: 0 12px 26px -14px rgba(11,22,48,.8); }
+  .go.amber { background: #d08b1c; box-shadow: 0 12px 26px -14px rgba(208,139,28,.8); }
+  .go:disabled { opacity: .45; }
+  .hint { text-align: center; font: 500 9.5px var(--mono); letter-spacing: .16em; color: var(--faint); margin-top: 10px; text-transform: uppercase; line-height: 1.6; }
+  .err { text-align: center; color: var(--red); font: 600 14px var(--sans); min-height: 20px; margin-top: 8px; }
+
+  .warn { margin-top: 14px; border: 1px solid #e8b15a; background: #fdf3df; border-radius: 14px; padding: 13px 15px; font-size: 13.5px; line-height: 1.5; color: #5b3c06; }
+  .warn b { display: block; font: 700 17px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #8c6008; margin-bottom: 4px; }
+  .warn .chip { display: inline-block; margin-top: 8px; font: 600 9.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--green); background: #e8f4ec; border-radius: 999px; padding: 5px 10px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .two button { border-radius: 14px; padding: 15px 0; font: 700 16px var(--display); letter-spacing: .1em; text-transform: uppercase; }
+  .two .o { background: #fff; border: 1px solid rgba(11,22,48,.2); color: var(--ink); }
+  .two .k { background: #d08b1c; border: 0; color: #fff; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .kv { padding: 13px 14px; } .kv b { display: block; font: 700 26px var(--display); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .alerts { margin-top: 18px; }
+
+  /* ---------- dim room ---------- */
+  .room { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 0; }
+  .dk { font: 600 11px var(--mono); letter-spacing: .4em; color: var(--gold2); text-transform: uppercase; display: inline-flex; gap: 9px; align-items: center; }
+  .dk svg { width: 13px; height: 13px; fill: var(--gold2); }
+  .room h2 { font: 700 40px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; margin: 12px 0 8px; padding-left: .12em; }
+  .room h2.sm { font-size: 32px; }
+  .room p { font-size: 14px; color: rgba(255,255,255,.62); line-height: 1.55; max-width: 30ch; }
+  .room p b { color: #fff; font-weight: 500; }
+  .env { position: relative; width: 150px; height: 184px; border-radius: 14px; margin-top: 18px; background: linear-gradient(160deg, #1d376d, var(--ink)); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 26px 50px -24px #000; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 26px; animation: drop .8s var(--out); }
+  @keyframes drop { from { transform: translateY(-24px) scale(.96); opacity: 0; } }
+  .env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 88px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 14px 14px 0 0; }
+  .ec { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; flex: none; }
+  .ec > * { width: 78% !important; height: 78% !important; }
+  .env b { font: 700 19px var(--display); letter-spacing: .12em; margin-top: 12px; }
+  .env .wax { position: absolute; bottom: 14px; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f05a4f, #8f1716 70%); box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.12); }
+  .env.open { justify-content: center; padding-top: 0; background: #fff; color: var(--ink); animation: flipin .7s var(--out); }
+  @keyframes flipin { from { transform: rotateY(90deg); } }
+  .env.open::before { display: none; }
+  .env.open .ec { box-shadow: var(--elev); }
+  .env.open .v { font: 700 34px/1 var(--display); margin-top: 12px; }
+  .env.open span.s { font: 600 9px var(--mono); letter-spacing: .18em; color: var(--faint); margin-top: 8px; text-transform: uppercase; }
+  .myfig { font: 600 11px var(--mono); letter-spacing: .26em; color: rgba(255,255,255,.55); margin-top: 14px; text-transform: uppercase; }
+  .myfig b { display: block; font: 700 30px var(--display); letter-spacing: .02em; color: #fff; margin-top: 6px; }
+  .ring { position: relative; width: 104px; height: 104px; margin-top: 16px; }
+  .ring svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+  .ring .rv { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .rv b { font: 700 38px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .ring .rv span { font: 600 8px var(--mono); letter-spacing: .3em; color: rgba(255,255,255,.5); margin-top: 2px; }
+  #rp { transition: stroke-dashoffset .25s linear; }
+  .seals { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; justify-content: center; max-width: 300px; }
+  .sc { position: relative; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.14); display: grid; place-items: center; overflow: hidden; transition: all .6s var(--out); }
+  .sc > * { width: 72% !important; height: 72% !important; filter: grayscale(1) brightness(1.7); opacity: .26; transition: all .7s; }
+  .sc.lk { background: #fff; border-color: var(--gold2); box-shadow: 0 0 0 3px rgba(217,178,94,.22), 0 0 18px rgba(217,178,94,.45); }
+  .sc.lk > * { filter: none; opacity: 1; }
+  .sc.hold { border-color: rgba(232,53,43,.8); background: rgba(255,255,255,.92); }
+  .sc.hold > * { filter: none; opacity: 1; }
+  .cnt { font: 600 10px var(--mono); letter-spacing: .26em; color: rgba(255,255,255,.55); margin-top: 12px; text-transform: uppercase; }
+  .stamp { margin-top: 24px; color: var(--red); background: rgba(255,250,240,.985); border: 4px solid var(--red); border-radius: 14px; padding: 12px 24px 10px; transform: rotate(-4deg);
+           box-shadow: inset 0 0 0 3px #fff8ec, inset 0 0 0 5px var(--red), 0 20px 40px -20px rgba(0,0,0,.6); text-align: center; animation: stampin .5s cubic-bezier(.34,1.45,.5,1) .5s both; }
+  @keyframes stampin { from { transform: rotate(-4deg) scale(1.8); opacity: 0; } }
+  .stamp .sw { font: 700 54px/.9 var(--display); letter-spacing: .1em; padding-left: .1em; }
+  .stamp .sr { font: 700 15px var(--mono); margin-top: 6px; }
+</style>
+</head>
+<body class="paper">
+<img class="wm" src="/spartansscout/hall-tender/crest.png" alt="">
+<header id="hd"><img class="cr" src="/spartansscout/hall-tender/crest.png" alt=""><div><b>SHANTI DEVI<em>★★★</em></b><small>Secret bid</small></div></header>
+<main id="main"><div class="room"><div class="lbl m">Connecting…</div></div></main>
+<script type="module">
+// Helpers from the hall's client.js; team logos from the portal's copy.
+const inr = (n) => (n == null ? "–" : "$" + Math.round(n).toLocaleString("en-IN"));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+function crest(team, size = "100%") {
+  if (!team) return "";
+  if (team.logo) return `<img class="crest" src="/spartansscout/hall-tender/teams/${team.logo}" alt="" style="width:${size};height:${size}">`;
+  return `<div class="crest-fallback" style="background:${team.color};width:${size};height:${size}"><b>${esc(team.short)}</b></div>`;
+}
+const CAT_NAME = { A: "Category A", B: "Category B", L: "Legend" };
+const API = "/spartansscout/api/hall/tender";
+const $ = (id) => document.getElementById(id);
+let S = null, offset = 0, alerted = null, rid = 0, typed = "", tapped = false, built = null, armed = 0, armT;
+const BASE = 75000, RC = 2 * Math.PI * 52;
+const lockSvg = `<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1h1zm2 0h6V7a3 3 0 00-6 0v3z"/></svg>`;
+const theme = (t) => { document.body.className = t; };
+const secs = () => Math.max(0, Math.ceil((S?.tender?.frozenLeft ?? ((S?.tender?.endsAt ?? 0) - (Date.now() + offset))) / 1000)); // frozen on a break
+
+// The portal relays everything (19 Dec 2026): the hall pushes this team's view to the portal on every change,
+// and the figure goes to the portal, which hands it to the hall within about a second. Works on any network.
+let lastMsg = Date.now(), seenErr = null, polling = false;
+const ws = { send(raw) { const m = JSON.parse(raw); if (m.kind === "act") post(m); } }; // the page's own calls stay as they were
+async function post(m) {
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: m.type, amount: m.amount, anyway: !!m.anyway }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) showErr(j.error || "Could not send, try again");
+    poll(); setTimeout(poll, 700); setTimeout(poll, 1500);
+  } catch { showErr("No connection, try again"); }
+}
+function showErr(msg) { $("err") && ($("err").textContent = msg); $("seal") && ($("seal").disabled = false); $("any") && ($("any").disabled = false); }
+async function poll() {
+  if (polling) return; polling = true;
+  try {
+    const r = await fetch(API, { cache: "no-store" });
+    if (r.status === 401 || r.redirected) { location.href = "/spartansscout/login?next=" + encodeURIComponent("/hall-tender/bid.html"); return; }
+    const j = await r.json();
+    lastMsg = Date.now();
+    if (!j.state) { built = null; theme("paper"); $("main").innerHTML = note(j.title || "No secret bid open", j.text || "This page wakes up by itself the moment the operator opens sealed bids for your team."); return; }
+    offset = j.state.now - Date.now(); S = j.state; render();
+    // The hall refused the figure (over the purse, time up, safe limit...): show it once.
+    if (j.error && j.error.id !== seenErr) { seenErr = j.error.id; showErr(String(j.error.message).replace(/^SAFE_LIMIT: /, "")); }
+  } catch {
+    if (Date.now() - lastMsg > 8000) { built = null; theme("paper"); $("main").innerHTML = note("Reconnecting…", "Keep this page open. If the internet is down, hand your figure to the desk on a paper slip."); }
+  } finally { polling = false; }
+}
+poll();
+setInterval(() => { if (!document.hidden) poll(); }, 1000);
+const wake = () => poll();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+addEventListener("focus", wake); addEventListener("online", wake); addEventListener("pageshow", wake);
+
+const note = (h, p) => `<div class="lbl m">Secret bid</div><div class="rule"></div><div class="h1">${h}</div><p class="p">${p}</p>`;
+const header = () => {
+  const t = S.team;
+  $("hd").innerHTML = `<img class="cr" src="/spartansscout/hall-tender/crest.png" alt=""><div style="min-width:0"><b>SHANTI DEVI<em>★★★</em></b><small>Secret bid · ${esc(t.name)}</small></div><span class="tm">${crest(t)}</span>`;
+};
+// The owner sees who he is bidding for (18 Dec 2026): photo, the big screen's numbers, and the clock.
+const fmt = (v, d) => (v == null || v === "" ? "–" : Number(v).toFixed(d));
+const playerCard = (L) => { const s = L.stats ?? {};
+  const st = [["SPI", s.spi, 0], ["Mat", s.m, 0], ["Runs", s.runs, 0], ["Avg", s.avg, 1], ["SR", s.sr, 1], ["Wkts", s.wk, 0], ["Econ", s.econ, 2], ["Rank", s.rank ? "#" + s.rank : null, -1]];
+  return `<div class="cardw pc"><div class="ph">${L.photo ? `<img src="${esc(L.photo)}" alt="">` : esc(initials(L.name))}</div><div style="min-width:0"><div class="nm">${esc(L.name)}</div><div class="mt">${esc(L.grp ?? "Lot")} No. ${L.catN ?? L.n}${L.role ? " · " + esc(L.role) : ""}${L.cat ? " · " + esc(CAT_NAME[L.cat] ?? L.cat) : ""}${L.keeper ? " · Keeper" : ""}${L.u35 ? " · U35" : ""}</div></div><div class="clk"><b id="clock">${secs()}</b><span>SEC</span></div></div>
+  <div class="cardw pst">${st.map(([l, v, d]) => `<div><b>${d < 0 ? (v ?? "–") : fmt(v, d)}</b><span>${l}</span></div>`).join("")}</div>`; };
+
+function render() {
+  const L = S.lot, TD = S.tender, T = S.team;
+  header();
+  if (S.paused && !TD?.open) { built = null; theme("paper"); $("main").innerHTML = note("Short break", "The auction is paused. This page lights up again when bidding restarts."); return; }
+
+  // Standing by: no tender for this team right now.
+  if (!TD || !TD.inTender || (!TD.open && !TD.closed)) {
+    built = null; theme("paper");
+    $("main").innerHTML = `<div class="lbl m">Sealed bids · standing by</div><div class="rule"></div>
+      <div class="h1">Nothing<br>to seal yet</div>
+      <p class="p">This page lights up by itself the moment the operator opens sealed bids for your team. Keep it open.</p>
+      ${S.warn ? `<div class="warn"><b>Over your safe limit</b>${esc(S.warn)}<br><span style="color:var(--muted)">Your bid stands. Only you and the operator see this.</span></div>` : ""}
+      ${L ? `<div class="cardw kv" style="margin-top:20px"><div class="lbl m">On the block</div><b style="font-size:21px;text-transform:uppercase">${esc(L.name)}${L.lastBid ? " · " + inr(L.lastBid) : ""}</b></div>` : ""}
+      <div class="grid2"><div class="cardw kv"><div class="lbl m">Purse left</div><b>${inr(T.left)}</b></div><div class="cardw kv"><div class="lbl m">Places</div><b>${T.places}</b></div></div>
+      <div class="grow"></div><button class="go ink alerts" id="tap">${tapped ? "🔔 Alerts on" : "Tap to turn on alerts"}</button>`;
+    $("tap").onclick = () => { tapped = true; try { navigator.vibrate?.(80); } catch {} beep(); render(); };
+    return;
+  }
+
+  if (TD.open) {
+    if (alerted !== L.n) { alerted = L.n; try { navigator.vibrate?.([300, 100, 300, 100, 300]); } catch {} beep(); }
+    // Sealed: the big screen's dark room until the reveal.
+    if (TD.mine != null) { built = null; typed = ""; sealedRoom(L, TD); return; }
+    if (built !== L.n) buildForm(L); else update();
+    return;
+  }
+
+  // Closed: the reveal.
+  built = null; typed = ""; theme("dim");
+  const r = TD.result;
+  if (r && r.mine) {
+    $("main").innerHTML = `<div class="room"><span class="dk">${lockSvg}Revealed</span>
+      <div class="env open"><span class="ec">${crest(T)}</span><div class="v">${inr(r.price)}</div><span class="s">${r.price > BASE ? "Highest figure" : "Held at $75,000"}</span></div>
+      <div class="stamp"><div class="sw">SOLD</div></div>
+      <p style="margin-top:18px">${esc(L.name)} joins ${esc(T.name)}.</p></div>`;
+  } else if (r) {
+    $("main").innerHTML = `<div class="room"><span class="dk">${lockSvg}Revealed</span><h2 class="sm">Won by<br>${esc(r.team)}</h2>
+      <div class="env open" style="width:150px;height:184px"><span class="ec" style="width:60px;height:60px">${crest({ name: r.team, short: r.short, logo: r.logo })}</span><div class="v" style="font-size:28px">${inr(r.price)}</div><span class="s">Winning figure</span></div>
+      ${TD.mine != null ? `<div class="myfig">Your figure<b>${inr(TD.mine)}</b></div>` : ""}</div>`;
+  } else if (TD.tied) {
+    $("main").innerHTML = `<div class="room"><span class="dk">${lockSvg}Tie</span><h2>Lucky draw</h2><p>Equal top figures: <b>${TD.tied.map(esc).join(" · ")}</b>. Watch the big screen.</p></div>`;
+  } else {
+    $("main").innerHTML = `<div class="room"><span class="dk">${lockSvg}Sealed bids</span><h2 class="sm">Closed</h2><p>Result on the big screen.</p></div>`;
+  }
+}
+
+function sealedRoom(L, TD) {
+  theme("dim");
+  const f = TD.field ?? [];
+  const n = f.filter((x) => !x.holder && x.sealed).length, of = f.filter((x) => !x.holder).length;
+  $("main").innerHTML = `<div class="room"><span class="dk">${lockSvg}Sealed bids</span><h2>Sealed</h2>
+    <p>Your figure for <b>${esc(L.name)}</b> is in the envelope. It opens with the others on the big screen.</p>
+    <div class="env"><span class="ec">${crest(S.team)}</span><b>${esc(S.team.short)}</b><span class="wax"></span></div>
+    <div class="myfig">Your figure<b>${inr(TD.mine)}</b></div>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle id="rp" cx="60" cy="60" r="52" fill="none" stroke="#e8352b" stroke-width="5" stroke-linecap="round" stroke-dasharray="${RC}" stroke-dashoffset="0"/></svg><div class="rv"><b id="clock">${secs()}</b><span>SECONDS</span></div></div>
+    ${f.length ? `<div class="seals">${f.map((x) => `<span class="sc ${x.holder ? "hold" : x.sealed ? "lk" : ""}" title="${esc(x.short)}">${crest(x)}</span>`).join("")}</div>
+    <div class="cnt">${n} of ${of} sealed${TD.holderName ? ` · ${esc(f.find((x) => x.holder)?.short ?? "")} holds $75,000` : ""}</div>` : ""}</div>`;
+  tick();
+}
+
+function buildForm(L) {
+  built = L.n; theme("paper");
+  $("main").innerHTML = `<div class="lbl">Sealed bids open</div><div class="rule"></div><div class="fgrid"><div class="fa">${playerCard(L)}</div><div class="fb">
+    <div class="cardw fig" id="fig"><div class="lbl m">Your figure</div>
+      <label class="amt"><span class="pts cur">$</span><input id="amt" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Your sealed figure in dollars"></label>
+      <div class="capbar"><i id="bar" style="width:0"></i><u id="tickS"></u></div>
+      <div class="scale"><span>${inr(BASE).replace(",000", "K")}</span><span id="safeL"></span><span id="maxL"></span></div>
+      <div class="sub" id="sub"></div></div>
+    <div class="steps" id="steps"><button data-d="-5000">−5K</button><button data-d="-1000">−1K</button><button data-d="1000">+1K</button><button data-d="5000">+5K</button></div>
+    <div id="warnbox"></div>
+    <div class="grow"></div>
+    <button class="go" id="seal"><span id="sealT">Submit sealed bid</span></button>
+    <div class="err" id="err"></div>
+    <p class="hint" id="hint"></p></div></div>`;
+  const amt = $("amt");
+  amt.value = typed ? (+typed).toLocaleString("en-IN") : "";
+  amt.oninput = () => { typed = amt.value.replace(/[^\d]/g, "").slice(0, 7); amt.value = typed ? (+typed).toLocaleString("en-IN") : ""; clearWarn(); update(); };
+  $("steps").onclick = (e) => {
+    const d = Number(e.target.dataset.d); if (!d) return;
+    const v = Math.min(S.tender.max, Math.max(BASE + 1000, (figure() || BASE) + d));
+    typed = String(v); amt.value = v.toLocaleString("en-IN"); clearWarn(); update();
+    try { navigator.vibrate?.(10); } catch {}
+  };
+  $("seal").onclick = () => submit(false, armed > 0 && armed === figure());
+  update();
+}
+
+const figure = () => { let v = +typed || 0; if (v && v < 1000) v *= 1000; return v; };
+const short = (n) => "$" + (n >= 100000 ? (n / 100000).toFixed(2).replace(/\.?0+$/, "") + "L" : Math.round(n / 1000) + "K");
+function disarm() { armed = 0; clearTimeout(armT); $("sealT") && ($("sealT").textContent = "Submit sealed bid"); $("seal") && $("seal").classList.remove("ink"); }
+function clearWarn() { disarm(); $("warnbox") && ($("warnbox").innerHTML = ""); $("err") && ($("err").textContent = ""); $("seal") && ($("seal").disabled = false); }
+
+function update() {
+  const TD = S.tender; if (!$("fig")) return;
+  const v = figure(), max = TD.max, safe = TD.safe, span = Math.max(1, max - BASE);
+  const over = v > 0 && v > safe;
+  $("bar").style.width = `${Math.max(0, Math.min(1, (v - BASE) / span)) * 100}%`;
+  const sf = (safe - BASE) / span;
+  $("tickS").style.display = sf > 0 && sf < 1 ? "" : "none";
+  $("tickS").style.left = `${Math.max(0, Math.min(1, sf)) * 100}%`;
+  $("safeL").textContent = safe > BASE && safe < max ? `Safe ${short(safe)}` : "";
+  $("maxL").textContent = short(max);
+  $("fig").classList.toggle("over", over);
+  const a = $("amt"); a.style.width = Math.max(1, (a.value || a.placeholder).length) + 0.4 + "ch";
+  $("sub").textContent = !v ? `Above ${inr(BASE)}, up to ${inr(max)}`
+    : v > max ? `Above your cap of ${inr(max)}`
+    : over ? (safe > 0 ? `${inr(v - safe)} over your safe limit` : "No safe room left")
+    : `${inr(safe - v)} under your safe limit`;
+  $("hint").textContent = `${TD.holder ? `You hold ${inr(BASE)}: send nothing and it stands · ` : ""}One figure · revealed together · can't be changed`;
+}
+
+// Submit: the first tap checks the figure and asks "Tap again to confirm X"; a second tap within 4 s sends it.
+function submit(anyway, confirmed) {
+  const TD = S.tender, v = figure();
+  clearWarn();
+  if (!v) return ($("err").textContent = "Enter your figure first");
+  if (v <= BASE) return ($("err").textContent = `Your figure must be above ${inr(BASE)}`);
+  if (v > TD.max) return ($("err").textContent = `The most you can bid is ${inr(TD.max)}`);
+  // Over this team's safe limit: warn and let them choose. Never blocks.
+  if (!anyway && v > TD.safe) {
+    const need = TD.places ? ` You'd still need ${TD.places} player${TD.places === 1 ? "" : "s"}${TD.legendsNeeded ? ` (${TD.legendsNeeded} Legend${TD.legendsNeeded === 1 ? "" : "s"})` : ""} at base price.` : "";
+    const top = TD.canTopup && v <= TD.safe + TD.topup ? `<br><span class="chip">Safe with the ${inr(TD.topup)} top-up · ask the operator</span>` : "";
+    $("seal").disabled = true;
+    $("warnbox").innerHTML = `<div class="warn"><b>Over your safe limit</b>${TD.safe > 0 ? `${inr(v - TD.safe)} over ${inr(TD.safe)}.` : `You are already ${inr(-TD.safe)} short of filling your places at base price.`}${need}${top}
+      <div class="two"><button class="o" id="chg">Change</button><button class="k" id="any">Bid anyway</button></div></div>`;
+    $("chg").onclick = () => { ws.send(JSON.stringify({ kind: "act", rid: ++rid, type: "tender_warning_declined", amount: v })); clearWarn(); $("amt").focus(); };
+    $("any").onclick = () => { $("any").disabled = true; ws.send(JSON.stringify({ kind: "act", rid: ++rid, type: "tender_submit", amount: v, anyway: true })); };
+    try { navigator.vibrate?.([40, 60, 40]); } catch {}
+    return;
+  }
+  if (!confirmed) {
+    armed = v; $("sealT").textContent = `Tap again to confirm ${inr(v)}`; $("seal").classList.add("ink");
+    try { navigator.vibrate?.(30); } catch {}
+    armT = setTimeout(disarm, 4000);
+    return;
+  }
+  $("seal").disabled = true;
+  try { navigator.vibrate?.(120); } catch {}
+  ws.send(JSON.stringify({ kind: "act", rid: ++rid, type: "tender_submit", amount: v }));
+}
+
+function tick() {
+  if (!S?.tender?.endsAt) return;
+  const s = secs(), c = $("clock");
+  if (c) c.textContent = s;
+  const rp = $("rp");
+  if (rp) { const total = Math.max(1, (S.tender.endsAt - (S.tender.openedAt ?? S.tender.endsAt - 60000)) / 1000); rp.setAttribute("stroke-dashoffset", String(RC * (1 - Math.min(1, s / total)))); }
+}
+setInterval(tick, 250);
+function beep() { try { const a = new AudioContext(); const o = a.createOscillator(); const g = a.createGain(); o.frequency.value = 880; g.gain.value = .2; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .4); } catch {} }
+</script>
+</body>
+</html>

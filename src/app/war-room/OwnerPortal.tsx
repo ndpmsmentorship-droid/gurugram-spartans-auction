@@ -92,7 +92,7 @@ export default function OwnerPortal({
             {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
                 book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
             {/* Secret bid: always in the bar, live only while the operator has a sealed tender open (Nikhil, 17 Dec 2026). */}
-            <TenderButton team={plan.team.name} />
+            <TenderButton />
             <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium text-white/65 transition hover:text-white sm:px-4 sm:text-sm">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>

@@ -1,0 +1,41 @@
+/* SLL-2 brand kit, light, as on the owners' portal (ndpms.in/spartansscout):
+   ivory page, white cards, navy header with a crimson rule, Oswald / Jost / JetBrains Mono. */
+@font-face { font-family: "Oswald"; src: url(/spartansscout/hall-tender/fonts/oswald.woff2) format("woff2"); font-weight: 200 700; font-display: block; }
+@font-face { font-family: "Jost"; src: url(/spartansscout/hall-tender/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url(/spartansscout/hall-tender/fonts/jetbrainsmono.woff2) format("woff2"); font-weight: 100 800; font-display: block; }
+
+:root {
+  --ivory: #fff8ec; --surface: #fff; --tile: #f6f9fe; --wash: #eef3fb; --stone: #f3efe6;
+  --ink: #0b1630; --midnight: #0b1630; --navy: #14274e;
+  --muted: rgba(11,22,48,.64); --faint: rgba(11,22,48,.45);
+  --line: rgba(11,22,48,.1); --line2: rgba(11,22,48,.2);
+  --red: #bc2423; --crimson: #bc2423; --accent: #e8352b; --legend: #e8352b;
+  --royal: #1f4a9a; --steel: #8fa3c7; --gold: #8c6008; --gold-fill: #fbf3df; --green: #2e7d50;
+  --elev: 0 1px 2px rgba(11,22,48,.06), 0 14px 32px -20px rgba(11,22,48,.35);
+  --display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Jost", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.65,0,.35,1); --out: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ivory); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.display { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--elev); }
+.chip { display: inline-flex; align-items: center; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: .35em .9em; border: 1px solid var(--line2); color: var(--muted); }
+.chip.A { background: #fdeceb; border-color: rgba(188,36,35,.3); color: var(--red); }
+.chip.B { background: var(--wash); border-color: rgba(31,74,154,.3); color: var(--royal); }
+.chip.L { background: var(--gold-fill); border-color: #ddbd78; color: var(--gold); }
+.crest { width: 100%; height: 100%; object-fit: contain; display: block; }
+.crest-fallback { display: flex; align-items: center; justify-content: center; border-radius: 50%; font-family: var(--display); font-weight: 700; color: #fff; width: 100%; height: 100%; container-type: size; }
+.crest-fallback b { font-size: 30cqw; }
+/* header, same as the portal */
+.hdr { height: 64px; flex: none; background: linear-gradient(180deg, #14274e, #0b1630); color: #fff; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 3px solid var(--red); }
+.hdr .brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 19px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.05; }
+.hdr .brand img { height: 42px; }
+.hdr .brand small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .24em; color: var(--steel); }
+.conn { position: fixed; right: 10px; bottom: 10px; font: 11px var(--mono); padding: 4px 10px; border-radius: 99px; background: #fff; color: var(--green); border: 1px solid var(--line); z-index: 99; }
+.conn.bad { background: var(--red); color: #fff; font-size: 15px; padding: 8px 14px; }

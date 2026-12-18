@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   "/login",
   "/register", // player registration form
   "/api/hall/push", // the auction hall sends its state here; checks its own HALL_PUSH_SECRET (18 Dec 2026)
+  "/api/hall/queue", // the hall collects owners' secret-bid figures here; same secret (19 Dec 2026)
   ...(LEAGUE === "uscl" ? [] : ["/auction", "/squad"]), // live board, squad display
 ];
 

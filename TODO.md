@@ -18,6 +18,9 @@ Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–
 - [ ] Invite mail and video say 5:30 PM, deck says 6 PM: send a one-line correction?
 
 **Due today**
+- [x] Auction-eve mail to players (pool, lot, YouTube link) sent 18 Dec evening; log owners-private/auction-eve/sent.json, never mailed twice
+- [ ] WhatsApp the players that mail could not reach: Dheeraj Nasa, Deepak Begraj (no email; ask date of birth), Ajay Kumar, N Rajan, Kundan Chandrhans, Vineet Trehan, Dharmender
+- [ ] Schedule the auction live stream on YouTube tonight
 - [ ] 12 noon: the eight DDCA declarations; decide each
 - [ ] 12 noon: franchise agreement replies; Mandeep Sangwan and Gaurav Sethi never got it
 - [x] CANCELLED 18 Dec (Nikhil): no mail about the player pool or auction list to any owner or team contact

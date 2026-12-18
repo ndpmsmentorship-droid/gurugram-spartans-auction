@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hallSeason, type HallState } from "@/lib/hall";
+import { hallSignal, realtimeConfig } from "@/lib/hall-signal";
 
 // The auction hall pushes its live state here on every change (hall/server.mjs, data/portal-push.json), 18 Dec 2026.
 // Saved in hall_live (one row; supabase/hall_live.sql) and announced through hall_live_tick, so every owner's War Zone
@@ -38,6 +39,8 @@ export async function POST(req: Request) {
   const seq = Number.isSafeInteger(state.pushedAt) ? state.pushedAt! : Date.now();
   const { error } = await sb.from("hall_live").upsert({ id: 1, state, seq, updated_at: now });
   if (error) return Response.json({ error: "save failed" }, { status: 500 });
-  await sb.from("hall_live_tick").upsert({ id: 1, seq, updated_at: now });
-  return Response.json({ ok: true });
+  // Tell every open page at once (19 Dec 2026): the broadcast is the fast path, the tick row the steady one.
+  await Promise.all([sb.from("hall_live_tick").upsert({ id: 1, seq, updated_at: now }), hallSignal("hall-live", "tick", { seq })]);
+  // The hall listens for owners' figures with this (public) address and key, so it collects them the moment they land.
+  return Response.json({ ok: true, rt: realtimeConfig() });
 }

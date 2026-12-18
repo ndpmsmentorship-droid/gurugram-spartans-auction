@@ -175,32 +175,108 @@ const secs = () => Math.max(0, Math.ceil((S?.tender?.frozenLeft ?? ((S?.tender?.
 
 // The portal relays everything (19 Dec 2026): the hall pushes this team's view to the portal on every change,
 // and the figure goes to the portal, which hands it to the hall within about a second. Works on any network.
-let lastMsg = Date.now(), seenErr = null, polling = false;
+let lastMsg = Date.now(), seenErr = null, polling = false, pollAgain = false;
 const ws = { send(raw) { const m = JSON.parse(raw); if (m.kind === "act") post(m); } }; // the page's own calls stay as they were
+// Sending a figure (hardened 19 Dec 2026). On weak or dropping mobile data it keeps trying, every half second to two
+// seconds, for as long as sealed bids are open. That is safe: the same figure sent twice is counted once (the portal and
+// the hall both check). A refusal (closed, out of range, already sealed, signed out) is shown at once and not retried.
+// After it gets through, the page waits for the hall to say "Sealed"; if that takes too long the owner is told to
+// tell the desk, so nobody is left guessing.
+let sending = null, watchT = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const say = (msg) => { $("err") && ($("err").textContent = msg); }; // a message that does not re-open the button
+const label = (msg) => { $("sealT") && ($("sealT").textContent = msg); };
 async function post(m) {
-  try {
-    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: m.type, amount: m.amount, anyway: !!m.anyway }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) showErr(j.error || "Could not send, try again");
-    poll(); setTimeout(poll, 700); setTimeout(poll, 1500);
-  } catch { showErr("No connection, try again"); }
+  const body = JSON.stringify({ type: m.type, amount: m.amount, anyway: !!m.anyway });
+  const isFig = m.type === "tender_submit";
+  if (isFig) {
+    if (sending && sending.amount === m.amount) return; // a double tap: already on its way
+    sending = { amount: m.amount, started: Date.now() };
+    label("Sending…");
+  }
+  for (let attempt = 1, wait = 500; ; attempt++) {
+    let r = null, j = {};
+    try {
+      r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body, cache: "no-store", signal: AbortSignal.timeout(8000) });
+      j = await r.json().catch(() => ({}));
+    } catch { r = null; }
+    if (r && r.ok) {
+      if (!isFig) return;
+      label("Sent · waiting for the hall…");
+      poll(); setTimeout(poll, 400); setTimeout(poll, 1000);
+      clearTimeout(watchT);
+      watchT = setTimeout(() => { if (sending && S?.tender?.mine == null) say("The hall has not confirmed your figure yet. Keep this page open. If “Sealed” does not appear before the clock ends, tell the desk your figure."); }, 6000);
+      return;
+    }
+    if (r && r.status === 401) {
+      sending = null; showErr(j.error || "You were signed out, so your figure was NOT sent. Sign in again.");
+      $("err") && ($("err").innerHTML += ` <a href="/spartansscout/login?next=${encodeURIComponent("/hall-tender/bid.html")}" style="color:inherit;font-weight:700">Sign in</a>`);
+      return;
+    }
+    if (r && r.status >= 400 && r.status < 500) { sending = null; showErr(j.error || "Not accepted"); poll(); return; }
+    // No answer, or the portal had a hiccup: try again while it can still count.
+    if (S?.tender?.mine != null) { sending = null; return; } // it got through after all
+    const closedNow = !S?.tender?.open || (S.tender.frozenLeft == null && Date.now() + offset > (S.tender.endsAt ?? 0) + 2000);
+    if (closedNow || Date.now() - (sending?.started ?? Date.now()) > 45000) {
+      sending = null; showErr("Your figure could not be sent: no connection. Tell the desk your figure now.");
+      return;
+    }
+    if (isFig) label(navigator.onLine === false ? "No internet · still trying…" : `Weak connection · trying again (${attempt})…`);
+    await sleep(wait); wait = Math.min(2000, Math.round(wait * 1.6));
+  }
 }
-function showErr(msg) { $("err") && ($("err").textContent = msg); $("seal") && ($("seal").disabled = false); $("any") && ($("any").disabled = false); }
+function showErr(msg) { sending = null; clearTimeout(watchT); showErr0(msg); }
+function showErr0(msg) { $("err") && ($("err").textContent = msg); $("seal") && ($("seal").disabled = false); $("any") && ($("any").disabled = false); }
 async function poll() {
-  if (polling) return; polling = true;
+  if (polling) { pollAgain = true; return; } polling = true; // a change mid-request: ask once more straight after
   try {
     const r = await fetch(API, { cache: "no-store" });
     if (r.status === 401 || r.redirected) { location.href = "/spartansscout/login?next=" + encodeURIComponent("/hall-tender/bid.html"); return; }
     const j = await r.json();
     lastMsg = Date.now();
+    if (j.rt) listen(j.rt);
+    netbar(j.state && j.state.tender?.open && j.hallAge > 12000 ? `The auction hall has not reported for ${Math.round(j.hallAge / 1000)} s. If this lasts, hand your figure to the desk on a paper slip.` : "");
     if (!j.state) { built = null; theme("paper"); $("main").innerHTML = note(j.title || "No secret bid open", j.text || "This page wakes up by itself the moment the operator opens sealed bids for your team."); return; }
-    offset = j.state.now - Date.now(); S = j.state; render();
+    offset = j.state.now - Date.now(); S = j.state;
+    if (S.tender?.mine != null) { sending = null; clearTimeout(watchT); } // sealed: nothing left to wait for
+    render();
     // The hall refused the figure (over the purse, time up, safe limit...): show it once.
     if (j.error && j.error.id !== seenErr) { seenErr = j.error.id; showErr(String(j.error.message).replace(/^SAFE_LIMIT: /, "")); }
   } catch {
-    if (Date.now() - lastMsg > 8000) { built = null; theme("paper"); $("main").innerHTML = note("Reconnecting…", "Keep this page open. If the internet is down, hand your figure to the desk on a paper slip."); }
-  } finally { polling = false; }
+    if (Date.now() - lastMsg > 3000) netbar(navigator.onLine === false ? "No internet on this phone. Your figure can't be sent until it's back." : "Weak connection: reconnecting…");
+    if (Date.now() - lastMsg > 8000 && !built) { built = null; theme("paper"); $("main").innerHTML = note("Reconnecting…", "Keep this page open. If the internet is down, hand your figure to the desk on a paper slip."); }
+  } finally { polling = false; if (pollAgain) { pollAgain = false; poll(); } }
 }
+
+// The instant signal (19 Dec 2026): the portal broadcasts "the hall changed" over Supabase Realtime the moment the
+// hall pushes, and this page fetches its own view at once (about a quarter of a second end to end). The signal
+// carries only a number; the once-a-second poll stays as the safety net if the connection drops.
+let rtSock = null, rtBeat = null, rtRef = 0, rtCfg = null;
+function listen(cfg) {
+  if (!cfg?.url || !cfg?.key) return;
+  rtCfg = cfg;
+  if (rtSock && rtSock.readyState <= 1) return;
+  try {
+    rtSock = new WebSocket(cfg.url.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(cfg.key) + "&vsn=1.0.0");
+  } catch { return; }
+  rtSock.onopen = () => {
+    rtSock.send(JSON.stringify({ topic: "realtime:hall-live", event: "phx_join", payload: { config: { broadcast: { self: false }, presence: { key: "" }, private: false } }, ref: String(++rtRef) }));
+    clearInterval(rtBeat);
+    rtBeat = setInterval(() => { try { rtSock.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: String(++rtRef) })); } catch {} }, 25000);
+  };
+  rtSock.onmessage = (m) => {
+    try { const d = JSON.parse(m.data); if (d.event === "broadcast" && d.payload?.event === "tick") poll(); } catch {}
+  };
+  rtSock.onclose = () => { clearInterval(rtBeat); rtSock = null; setTimeout(() => listen(rtCfg), 2000); };
+  rtSock.onerror = () => { try { rtSock.close(); } catch {} };
+}
+// A thin bar across the top for connection trouble; it never covers the figure being typed.
+function netbar(msg) {
+  let b = $("netbar");
+  if (!b) { b = document.createElement("div"); b.id = "netbar"; b.setAttribute("role", "status"); b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:50;padding:8px 14px;background:#c9251d;color:#fff;font:600 14px/1.35 system-ui,sans-serif;text-align:center;display:none"; document.body.appendChild(b); }
+  b.textContent = msg; b.style.display = msg ? "block" : "none";
+}
+addEventListener("offline", () => netbar("No internet on this phone. Your figure can't be sent until it's back."));
 poll();
 setInterval(() => { if (!document.hidden) poll(); }, 1000);
 const wake = () => poll();

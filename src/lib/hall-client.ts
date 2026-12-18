@@ -21,15 +21,21 @@ let last: { at: number; data: HallView } | null = null;
 // asked to hear about it fetches the hall again at once. The polls stay as the safety net. One channel per page.
 const listeners = new Set<() => void>();
 let channel: unknown = null;
+let lastSeq = 0;
+function fire(seq?: number) {
+  if (typeof seq === "number") { if (seq <= lastSeq) return; lastSeq = seq; }
+  last = null; // the next getHall() asks the server, not the cache
+  listeners.forEach((f) => f());
+}
 export function onHallChange(cb: () => void): () => void {
   listeners.add(cb);
   if (!channel) {
     channel = createClient()
       .channel("hall-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "hall_live_tick" }, () => {
-        last = null; // the next getHall() asks the server, not the cache
-        listeners.forEach((f) => f());
-      })
+      // Two ways in (19 Dec 2026): the broadcast from /api/hall/push arrives first (about a tenth of a second); the
+      // tick row's change event is the steady backup. Each push is passed on once, whichever arrives first.
+      .on("broadcast", { event: "tick" }, (m: { payload?: { seq?: number } }) => fire(m.payload?.seq))
+      .on("postgres_changes", { event: "*", schema: "public", table: "hall_live_tick" }, (m: { new?: { seq?: number } }) => fire(m.new?.seq))
       .subscribe();
   }
   return () => { listeners.delete(cb); };

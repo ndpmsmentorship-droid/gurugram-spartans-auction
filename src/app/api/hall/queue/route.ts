@@ -22,7 +22,8 @@ export async function GET(req: Request) {
   const { data, error } = await sb.from("hall_tender_queue").select("id, hall_team, type, amount, anyway, sent_at")
     .eq("status", "pending").order("id", { ascending: true }).limit(50);
   if (error) return Response.json({ error: "read failed" }, { status: 500 });
-  return Response.json({ items: data ?? [] }, { headers: { "Cache-Control": "no-store" } });
+  // now: the portal's clock, so the hall can line its own up with it (the time each figure was sent is the portal's).
+  return Response.json({ items: data ?? [], now: Date.now() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 // The hall's answers: [{ id, ok, message }].

@@ -13,14 +13,19 @@ export default function TenderButton() {
   const [t, setT] = useState<Tender | null>(null);
 
   useEffect(() => {
-    let alive = true;
+    let alive = true, busy = false, again = false;
     const pull = async () => {
       if (typeof document !== "undefined" && document.hidden) return;
+      if (busy) { again = true; return; } // a change came in mid-request: ask once more straight after
+      busy = true;
       try {
         const r = await fetch("/spartansscout/api/hall/tender", { cache: "no-store" });
         const j = (await r.json()) as Tender;
         if (alive) setT(j);
-      } catch { /* keep the last answer */ }
+      } catch { /* keep the last answer */ } finally {
+        busy = false;
+        if (again && alive) { again = false; void pull(); }
+      }
     };
     void pull();
     const id = setInterval(pull, 2000);

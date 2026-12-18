@@ -20,7 +20,7 @@ Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–
 **Due today**
 - [ ] 12 noon: the eight DDCA declarations; decide each
 - [ ] 12 noon: franchise agreement replies; Mandeep Sangwan and Gaurav Sethi never got it
-- [ ] Updated auction list to owners after noon (draft to Nikhil, send on yes)
+- [x] CANCELLED 18 Dec (Nikhil): no mail about the player pool or auction list to any owner or team contact
 - [ ] Dry run on a TEST season: 20+ lots, sealed bid from real owner phones, top-up, undo, wrong team, internet pulled mid-lot
 - [ ] Every team signs in once at cricvideos.in/owners; list who hasn't
 - [ ] If the budget warning isn't ready: printed safe-limit sheet per team for the operator
@@ -142,7 +142,7 @@ Files: Downloads/SDLL/Auction night creatives (18 Dec 2026)/; edit source/build.
 - [ ] Refund Gaurav Sethi's Rs 1,000 (owner, exempt from the fee)?
 
 ## 🔴 TOMORROW, Fri 18 Dec 2026 — remind Nikhil (added 17 Dec; parked, don't start until Nikhil says go)
-- [ ] Updated official auction list to all owners (Nikhil, 17 Dec: "send tomorrow, wait"). Two changes after the 17 Dec mail: one Category B player added, and one Category B player out because they play for a Diplomats' team. 18 Dec: one more Category A player back in, and one retained player moved from A to B. Now 223 in the auction (62 A, 131 B, 30 Legends), pool 282. PDF rebuilt (playful-site scripts/auction-list-pdf.mjs); mail waits for Nikhil's yes. Rebuild after the 12 noon corrections and eligibility replies, show Nikhil the draft, send only on a yes. Keep owners-private/categories.json in step
+- [x] CANCELLED 18 Dec (Nikhil: do not send any mail about the players pool to owners or team contacts). List itself is current: 223 in the auction (62 A, 131 B, 30 Legends), pool 282; PDF from playful-site scripts/auction-list-pdf.mjs
 - [ ] Auction board photos: 46 auction players need a new photo (sunglasses, two people, face too small), 33 need only a better crop from their original uploads, 4 are Nikhil's call. 14 owners/retained need a new photo and 4 a new crop (can wait). Names and pictures: `~/Downloads/SDLL/Players/SLL-2 Photos to fix (17 Dec 2026).pdf` on Nikhil's Mac
   - No AI-generated faces. Plan: real crops, same face size, plain navy background, for Nikhil to review before the board changes
   - Ask the 46 on WhatsApp for a clear selfie; if no reply, use the best crop of the current photo

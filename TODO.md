@@ -29,14 +29,15 @@ Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–
 - [ ] Print: 2 agreements per team, 12 team sheets, player list by lot, sealed-bid slips, chits, 10 envelopes (A3–A7, B3–B7) + cue cards, rules summary page
 - [ ] Hall props: top-up suitcases, sealed-bid performers, table name cards for 14 teams
 
-**Pending creatives (list shared 18 Dec; Nikhil picks the order)**
-- [ ] 1. Auction top-up sunboard, ₹1 lakh: to print. Carried on stage with the top-up suitcase (event flow, "Add-On"). Need: size, wording
-- [ ] 2. Table card: event schedule, A5: to print. Source: event flow sheet (Downloads/SDLL/event timelline.jpeg, 17:30 welcome to 23:55 close). Check the auction blocks against the deck's lot order
-- [ ] 3. Auction stage cue cards, A5: to print. Source: the same flow sheet + deck timeline. Need: who holds them (emcee, auctioneer), one per segment?
-- [ ] 4. Trophy streaker: to print. Need: size, wording (trophy reveal 18:40)
-- [ ] 5. Invitation, press
-- [ ] 6. Press release note. Need: chief guest name, quotes (Kanishk, Nikhil), what can be said (no sponsors until announced)
-- [ ] 7. YouTube auction thumbnail, 1280x720
+**Pending creatives (18 Dec): first versions made, waiting for Nikhil's OK, then print**
+Files: Downloads/SDLL/Auction night creatives (18 Dec 2026)/; edit source/build.py and re-render (Chrome headless). Times from the owners' deck (6 PM start).
+- [ ] 1. Top-up sunboard, 36 x 24 in: ₹1,00,000 purse top-up. Confirm size with the printer
+- [ ] 2. Table card, A5: evening schedule
+- [ ] 3. Stage cue cards, A5: 18 cards (15 segments + sealed bid, sold after sealed bid, top-up)
+- [ ] 4. Trophy streaker, 6 x 1.5 ft: "Season 2 Trophy". Confirm size and wording
+- [ ] 5. Media invitation, 1080 x 1350: date, venue, 6 PM arrival, press conferences 7:15 and 7:35
+- [ ] 6. Press release: DRAFT; fill chief guest, two quotes, auction highlights after the event
+- [ ] 7. YouTube thumbnail, 1280 x 720
 
 **Sat 19 — last-minute checks**
 - [ ] 2 hours before: both internet connections, hall screen, pad, sound; one test lot on the TEST season only

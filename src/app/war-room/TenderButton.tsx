@@ -7,9 +7,12 @@ import { onHallChange } from "@/lib/hall-client";
 // Grey like every other link while nothing is open; the moment the operator opens sealed bids for this owner's
 // franchise it turns white and bold with a LIVE dot and opens the secret-bid page, which runs through the portal
 // itself (/api/hall/tender), so it works on any network: Wi-Fi or mobile data.
-type Tender = { owner?: boolean; state: { tender: { open: boolean; closed: boolean; inTender: boolean; mine: number | null } | null; lot: { name: string } | null } | null };
+type Tender = { owner?: boolean; admin?: boolean; state: { tender: { open: boolean; closed: boolean; inTender: boolean; mine: number | null } | null; lot: { name: string } | null } | null };
 
-export default function TenderButton() {
+// team: the team shown in the War Zone. An owner always bids for their own team (the portal checks); an admin
+// (19 Dec 2026) bids for the team they are looking at, so the organiser can run and test it without an owner's login.
+export default function TenderButton({ team }: { team?: string }) {
+  const q = team ? `?team=${encodeURIComponent(team)}` : "";
   const [t, setT] = useState<Tender | null>(null);
 
   useEffect(() => {
@@ -19,7 +22,7 @@ export default function TenderButton() {
       if (busy) { again = true; return; } // a change came in mid-request: ask once more straight after
       busy = true;
       try {
-        const r = await fetch("/spartansscout/api/hall/tender", { cache: "no-store" });
+        const r = await fetch(`/spartansscout/api/hall/tender${q}`, { cache: "no-store" });
         const j = (await r.json()) as Tender;
         if (alive) setT(j);
       } catch { /* keep the last answer */ } finally {
@@ -34,7 +37,7 @@ export default function TenderButton() {
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("focus", wake);
     return () => { alive = false; clearInterval(id); offHall(); document.removeEventListener("visibilitychange", wake); window.removeEventListener("focus", wake); };
-  }, []);
+  }, [q]);
 
   if (t?.owner === false) return null; // admins and everyone else: no button
   const td = t?.state?.tender;
@@ -58,12 +61,12 @@ export default function TenderButton() {
   }
   return (
     <a
-      href="/spartansscout/hall-tender/bid.html"
+      href={`/spartansscout/hall-tender/bid.html${q}`}
       target="_blank"
       rel="noopener"
       className={`${base} bg-white font-extrabold text-[#0b1630] shadow-[0_0_0_3px_rgba(255,255,255,.25),0_6px_18px_rgba(0,0,0,.35)] hover:bg-white/90`}
       aria-label={`Secret bid open now${player ? ` for ${player}` : ""}: place your sealed bid`}
-      title={`Secret bid open${player ? ` · ${player}` : ""}: tap to place your sealed bid`}
+      title={`Secret bid open${player ? ` · ${player}` : ""}: tap to place ${t?.admin ? "this team's" : "your"} sealed bid${t?.admin ? " (entered as admin)" : ""}`}
     >
       <SealIcon />
       <span className="hidden uppercase tracking-wide sm:inline">Secret bid</span>

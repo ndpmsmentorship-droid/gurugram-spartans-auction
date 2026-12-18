@@ -165,7 +165,9 @@ function crest(team, size = "100%") {
   return `<div class="crest-fallback" style="background:${team.color};width:${size};height:${size}"><b>${esc(team.short)}</b></div>`;
 }
 const CAT_NAME = { A: "Category A", B: "Category B", L: "Legend" };
-const API = "/spartansscout/api/hall/tender";
+// ?team=<id>: an admin entering the figure for the team picked in the War Zone (19 Dec 2026). Owners never need it.
+const TEAM_Q = (() => { const t = new URLSearchParams(location.search).get("team"); return t ? "?team=" + encodeURIComponent(t) : ""; })();
+const API = "/spartansscout/api/hall/tender" + TEAM_Q;
 const $ = (id) => document.getElementById(id);
 let S = null, offset = 0, alerted = null, rid = 0, typed = "", tapped = false, built = null, armed = 0, armT;
 const BASE = 75000, RC = 2 * Math.PI * 52;
@@ -175,7 +177,7 @@ const secs = () => Math.max(0, Math.ceil((S?.tender?.frozenLeft ?? ((S?.tender?.
 
 // The portal relays everything (19 Dec 2026): the hall pushes this team's view to the portal on every change,
 // and the figure goes to the portal, which hands it to the hall within about a second. Works on any network.
-let lastMsg = Date.now(), seenErr = null, polling = false, pollAgain = false;
+let lastMsg = Date.now(), seenErr = null, polling = false, pollAgain = false, ADMIN = false;
 const ws = { send(raw) { const m = JSON.parse(raw); if (m.kind === "act") post(m); } }; // the page's own calls stay as they were
 // Sending a figure (hardened 19 Dec 2026). On weak or dropping mobile data it keeps trying, every half second to two
 // seconds, for as long as sealed bids are open. That is safe: the same figure sent twice is counted once (the portal and
@@ -210,7 +212,7 @@ async function post(m) {
     }
     if (r && r.status === 401) {
       sending = null; showErr(j.error || "You were signed out, so your figure was NOT sent. Sign in again.");
-      $("err") && ($("err").innerHTML += ` <a href="/spartansscout/login?next=${encodeURIComponent("/hall-tender/bid.html")}" style="color:inherit;font-weight:700">Sign in</a>`);
+      $("err") && ($("err").innerHTML += ` <a href="/spartansscout/login?next=${encodeURIComponent("/hall-tender/bid.html" + TEAM_Q)}" style="color:inherit;font-weight:700">Sign in</a>`);
       return;
     }
     if (r && r.status >= 400 && r.status < 500) { sending = null; showErr(j.error || "Not accepted"); poll(); return; }
@@ -231,10 +233,11 @@ async function poll() {
   if (polling) { pollAgain = true; return; } polling = true; // a change mid-request: ask once more straight after
   try {
     const r = await fetch(API, { cache: "no-store" });
-    if (r.status === 401 || r.redirected) { location.href = "/spartansscout/login?next=" + encodeURIComponent("/hall-tender/bid.html"); return; }
+    if (r.status === 401 || r.redirected) { location.href = "/spartansscout/login?next=" + encodeURIComponent("/hall-tender/bid.html" + TEAM_Q); return; }
     const j = await r.json();
     lastMsg = Date.now();
     if (j.rt) listen(j.rt);
+    ADMIN = !!j.admin;
     netbar(j.state && j.state.tender?.open && j.hallAge > 12000 ? `The auction hall has not reported for ${Math.round(j.hallAge / 1000)} s. If this lasts, hand your figure to the desk on a paper slip.` : "");
     if (!j.state) { built = null; theme("paper"); $("main").innerHTML = note(j.title || "No secret bid open", j.text || "This page wakes up by itself the moment the operator opens sealed bids for your team."); return; }
     offset = j.state.now - Date.now(); S = j.state;
@@ -286,7 +289,7 @@ addEventListener("focus", wake); addEventListener("online", wake); addEventListe
 const note = (h, p) => `<div class="lbl m">Secret bid</div><div class="rule"></div><div class="h1">${h}</div><p class="p">${p}</p>`;
 const header = () => {
   const t = S.team;
-  $("hd").innerHTML = `<img class="cr" src="/spartansscout/hall-tender/crest.png" alt=""><div style="min-width:0"><b>SHANTI DEVI<em>★★★</em></b><small>Secret bid · ${esc(t.name)}</small></div><span class="tm">${crest(t)}</span>`;
+  $("hd").innerHTML = `<img class="cr" src="/spartansscout/hall-tender/crest.png" alt=""><div style="min-width:0"><b>SHANTI DEVI<em>★★★</em></b><small>Secret bid · ${esc(t.name)}${ADMIN ? " · entered by admin" : ""}</small></div><span class="tm">${crest(t)}</span>`;
 };
 // The owner sees who he is bidding for (18 Dec 2026): photo, the big screen's numbers, and the clock.
 const fmt = (v, d) => (v == null || v === "" ? "–" : Number(v).toFixed(d));

@@ -30,7 +30,11 @@ async function loadTeams(sb: Db) {
   return teamsCache.rows;
 }
 
-async function context() {
+// Who sends the figure, and for which team. An owner: always their own team. An admin (19 Dec 2026, Nikhil): the team
+// they are looking at in the War Zone (?team=<team id>), so the organiser can run and test the secret bid without an
+// owner's login. The hall marks every figure an admin enters as entered by the admin.
+async function context(req: Request) {
+  const teamParam = new URL(req.url).searchParams.get("team");
   const sb = createAdminClient() as unknown as Db;
   // The sign-in check, the team list and the hall's latest state are read side by side (19 Dec 2026): one wait, not three.
   const [profile, teams, hall] = await Promise.all([
@@ -39,23 +43,28 @@ async function context() {
     sb.from("hall_live").select("state, updated_at").eq("id", 1).maybeSingle(),
   ]);
   if (!profile) return { error: Response.json({ error: "You were signed out, so your figure was NOT sent. Sign in again.", signedOut: true }, { status: 401 }) };
-  if (profile.role !== "owner") return { error: Response.json({ owner: false, state: null, title: "Owners only", text: "Secret bids are sent from an owner's login." }) };
-  const mine = teams.find((t) => t.owner_profile_id === profile.id) ?? null;
-  if (!mine) return { error: Response.json({ state: null, title: "No team", text: "This login is not linked to a franchise." }) };
+  const admin = profile.role === "admin";
+  if (!admin && profile.role !== "owner") return { error: Response.json({ owner: false, state: null, title: "Owners only", text: "Secret bids are sent from an owner's login." }) };
+  const mine = admin ? teams.find((t) => t.id === teamParam) ?? null : teams.find((t) => t.owner_profile_id === profile.id) ?? null;
+  if (!mine) {
+    return { error: Response.json(admin
+      ? { admin, state: null, title: "Pick a team", text: "Open the secret bid from the War Zone with the team selected." }
+      : { state: null, title: "No team", text: "This login is not linked to a franchise." }) };
+  }
   const r = (hall as { data: unknown }).data as { state: Pushed; updated_at: string } | null;
   const live = r && r.state?.season === hallSeason() && Date.now() - Date.parse(r.updated_at) < FRESH_MS ? r : null;
   const hallTeam = live?.state.teams.find((t) => nameKey(t.name) === nameKey(mine.name)) ?? null;
-  return { sb, profile, mine, live, hallTeam };
+  return { sb, profile, mine, live, hallTeam, admin };
 }
 
-export async function GET() {
-  const c = await context();
+export async function GET(req: Request) {
+  const c = await context(req);
   if ("error" in c) return c.error;
-  const { sb, live, hallTeam } = c;
+  const { sb, live, hallTeam, admin } = c;
   const rt = realtimeConfig(); // the page listens for the hall's "changed" signal with this (public) address and key
-  if (!live || !hallTeam) return Response.json({ state: null, rt, title: "The auction hall is offline", text: "This page wakes up by itself once the hall is running." });
+  if (!live || !hallTeam) return Response.json({ state: null, rt, admin, title: "The auction hall is offline", text: "This page wakes up by itself once the hall is running." });
   const view = live.state.views?.[hallTeam.id];
-  if (!view?.tender?.inTender) return Response.json({ state: null, rt });
+  if (!view?.tender?.inTender) return Response.json({ state: null, rt, admin });
   // The hall's clock now: its time at the push plus how long the push has been sitting here.
   const now = (live.state.pushedAt ?? Date.parse(live.updated_at)) + (Date.now() - Date.parse(live.updated_at));
   const state = { ...view, now, lot: view.lot ? { ...view.lot, photo: null } : null };
@@ -65,11 +74,11 @@ export async function GET() {
   const last = (q ?? [])[0] as { id: number; status: string; message: string | null; created_at: string } | undefined;
   const error = last && last.status === "error" && Date.now() - Date.parse(last.created_at) < 60_000 ? { id: last.id, message: last.message ?? "Not accepted" } : null;
   const hallAge = Date.now() - Date.parse(live.updated_at); // how long since the hall last reported
-  return Response.json({ state, error, rt, hallAge, now: Date.now() }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ state, error, rt, hallAge, admin, now: Date.now() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(req: Request) {
-  const c = await context();
+  const c = await context(req);
   if ("error" in c) return c.error;
   const { sb, profile, mine, live, hallTeam } = c;
   const body = await req.json().catch(() => null) as { type?: string; amount?: number; anyway?: boolean } | null;

@@ -11,6 +11,7 @@ import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { spiPass } from "@/lib/spi-pass";
 import { selectAll } from "@/lib/supabase/select-all";
 import { loadRoleTags } from "@/lib/auction/role-tags";
+import { hallPhotos } from "@/lib/hall-photos";
 import { inRegistrationPool, registrationMatcher } from "@/lib/auction/reg-pool";
 import sll2Pool from "@/lib/auction/sll2-pool.json";
 import { SLL2_RULES } from "@/lib/auction/rules";
@@ -119,6 +120,11 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
         reg_id: reg, u35: h.u35, spi: h.spi ?? null, roleTags: [], ...hallTeam(reg),
       } as WRPlayer);
     }
+  }
+  // The big screen's photos (19 Dec 2026): owners see the same picture as the room, wherever the hall has one.
+  if (LEAGUE === "sdll") {
+    const pics = await hallPhotos(createAdminClient(), pooled.map((p) => p.reg_id));
+    for (const p of pooled) { const u = p.reg_id ? pics.get(p.reg_id) : undefined; if (u) p.photo_url = u; }
   }
   // Unsold players outside the hall's list carry no category until the SPI is published (tier.ts).
   const players = SPI_PUBLISHED ? pooled : pooled.map((p) => (p.team_id || SLL2[p.reg_id ?? ""] ? p : { ...p, auction_category: null }));

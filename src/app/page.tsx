@@ -307,7 +307,7 @@ export default async function Home() {
             <span className="block truncate font-display text-xl uppercase leading-tight">{live.name}</span>
           </span>
           {live.bid != null && (
-            <span className="font-display text-2xl">₹{live.bid.toLocaleString("en-IN")}</span>
+            <span className="font-display text-2xl">${live.bid.toLocaleString("en-IN")}</span>
           )}
           <span className="hidden text-sm underline-offset-4 group-hover:underline sm:inline">Watch live →</span>
         </Link>

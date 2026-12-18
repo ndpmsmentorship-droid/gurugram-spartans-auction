@@ -47,7 +47,7 @@ export function placeSquad(members: SquadMember[]) {
 }
 
 const tag = (m: SquadMember) =>
-  m.acquired === "owner" ? "Owner" : m.acquired === "retained" ? "Retained" : m.acquired === "rtm" ? "RTM" : m.price != null ? `Bought ${m.price.toLocaleString("en-IN")} pts` : "Bought";
+  m.acquired === "owner" ? "Owner" : m.acquired === "retained" ? "Retained" : m.acquired === "rtm" ? "RTM" : m.price != null ? `Bought $${m.price.toLocaleString("en-IN")}` : "Bought";
 
 // The Plan tab's "Rules check · SLL-2 rules" (PoolAnalytics), on the squad the franchise actually has, with the XII as
 // placed here (18 Dec 2026: "our squad should be in the same format as this"). The 35–39 limit needs the date of

@@ -1,4 +1,5 @@
 import "server-only";
+import { hallPhotos } from "@/lib/hall-photos";
 import { createHash } from "node:crypto";
 import { privateFile } from "@/lib/owners-private";
 import { loadRoleTags, type RoleTag } from "@/lib/auction/role-tags";
@@ -246,6 +247,9 @@ export async function loadOwnerPool({
       if (u.path && u.signedUrl) signed.set(u.path, u.signedUrl);
   }
 
+  // The big screen's own photo first (19 Dec 2026), so the pool shows the same picture as the room.
+  const hallPics = photos ? await hallPhotos(sb, rows.map((r) => r.id)) : new Map<string, string>();
+
   const num = (v: unknown) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
   const headline = (m?: Master): PoolEntry["stats"] => {
     if (!statsOn(m)) return null;
@@ -374,9 +378,9 @@ export async function loadOwnerPool({
       role: roleOf(r, m),
       employer: r.employer,
       designation: r.designation,
-      photo: r.photo_thumb_path
+      photo: hallPics.get(r.id) ?? (r.photo_thumb_path
         ? (signed.get(r.photo_thumb_path) ?? null)
-        : null,
+        : null),
       lastTeam: m?.last_team ?? null,
       hasData: statsOn(m),
       stats: headline(m),

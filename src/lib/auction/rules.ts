@@ -103,7 +103,7 @@ export const categoryCap = (c: string | null | undefined, r: Rules = DEFAULT_RUL
   r.cap[normCategory(c) ?? "B"];
 
 export const inr = (n: number | null | undefined) =>
-  Math.round(n || 0).toLocaleString("en-IN") + " pts";
+  "$" + Math.round(n || 0).toLocaleString("en-IN");
 
 /** Quick-raise ladder — coarser as the price climbs, the way a room bids. */
 export function raiseSteps(current: number | null, base: number, r: Rules = DEFAULT_RULES, category?: string | null) {

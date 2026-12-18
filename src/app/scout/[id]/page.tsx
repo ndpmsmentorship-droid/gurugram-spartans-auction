@@ -88,10 +88,10 @@ export default async function PlayerDetailPage({
     v == null ? "—" : Math.round(v * 10) / 10;
   const fmt = (v: number | null | undefined) =>
     v == null ? "—" : Math.round(v).toLocaleString("en-IN");
-  const inr = (n: number) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
+  const inr = (n: number) => "$" + Math.round(n || 0).toLocaleString("en-IN");
 
   // Auction facts for the portrait card. Base price follows the SDLL category
-  // rule (A+ ₹30,000 / A ₹20,000 / B ₹10,000 / Special ₹5,000).
+  // rule (A+ 30,000 pts / A 20,000 pts / B 10,000 pts / Special 5,000 pts).
   const basePrice =
     normCategory(player.auction_category) == null
       ? "—"

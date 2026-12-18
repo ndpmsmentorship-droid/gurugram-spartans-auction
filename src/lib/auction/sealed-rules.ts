@@ -1,5 +1,5 @@
 // Rule 12.3, the secret tender (Nikhil, 15 Dec 2026): open bidding stops at the category cap; every team still in
-// gives ONE sealed final figure, from the cap up to ₹1,50,000 in any category. Highest wins and pays that figure;
+// gives ONE sealed final figure, from the cap up to 1,50,000 pts in any category. Highest wins and pays that figure;
 // the same highest figure = a lucky draw in front of all the teams. Shared by the server and the three screens.
 import { SLL2_SQUAD } from "@/lib/auction/rules";
 import { normCategory } from "@/lib/scout/tier";
@@ -41,7 +41,7 @@ export const revealEnds = (n: number) => REVEAL.countdown + n * REVEAL.each + RE
 
 /** Why this figure can't be accepted, or null. */
 export function figureError(amount: number, min: number, max: number, left: number): string | null {
-  const r = (n: number) => "₹" + n.toLocaleString("en-IN");
+  const r = (n: number) => "$" + n.toLocaleString("en-IN");
   if (!Number.isInteger(amount)) return "Enter a whole number of rupees.";
   if (amount < min) return `The figure can't be below the cap, ${r(min)}.`;
   if (amount > max) return `The figure can't be above ${r(max)}.`;

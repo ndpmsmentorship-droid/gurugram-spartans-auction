@@ -397,7 +397,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
                         <b>{i < XII ? i + 1 : "B"}</b>
                         <span className={s.who}>
                           <span className={s.lab}>{sl.label}</span>
-                          {p ? (<>{p.name}<small>{own ? (boughtPrice(p) != null ? `Bought ${boughtPrice(p)!.toLocaleString("en-IN")} pts · ` : "Owner · ") : ""}{p.roleN}{p.ageBand ? ` · ${p.ageBand}` : ""} · avg {fmt(p.d.bat_avg, 1)} · SR {fmt(p.d.bat_sr, 0)}{p.d.wickets ? ` · ${p.d.wickets} wkts` : ""}</small></>) : <span className={s.fill}>+ Tap to fill</span>}
+                          {p ? (<>{p.name}<small>{own ? (boughtPrice(p) != null ? `Bought $${boughtPrice(p)!.toLocaleString("en-IN")} · ` : "Owner · ") : ""}{p.roleN}{p.ageBand ? ` · ${p.ageBand}` : ""} · avg {fmt(p.d.bat_avg, 1)} · SR {fmt(p.d.bat_sr, 0)}{p.d.wickets ? ` · ${p.d.wickets} wkts` : ""}</small></>) : <span className={s.fill}>+ Tap to fill</span>}
                         </span>
                         {p && !own ? <button type="button" aria-label={`Remove ${p.name}`} onClick={(e) => { e.stopPropagation(); addToSquad(p.id); }}>×</button> : <span />}
                       </li>

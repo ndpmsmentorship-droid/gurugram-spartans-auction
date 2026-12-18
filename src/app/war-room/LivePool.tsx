@@ -62,7 +62,7 @@ function Stage({ p }: { p: PoolEntry }) {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.72rem] font-semibold" style={{ background: `color-mix(in srgb, ${st.colour} 11%, transparent)`, color: st.colour }}>
         <Dot c={st.colour} />
-        Sold · {p.sold.team} · {p.sold.price.toLocaleString("en-IN")} pts
+        Sold · {p.sold.team} · ${p.sold.price.toLocaleString("en-IN")}
       </span>
     );
   }

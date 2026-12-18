@@ -719,7 +719,7 @@ export default function WarRoom(props: {
 
       {/* tiles */}
       {/* money first (two big tiles), then squad + the four category slots in one compact row */}
-      <section className="mt-4 grid gap-2 lg:grid-cols-[2fr_5fr]">
+      <section className="mt-4 grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="grid gap-2">
           <PurseCard left={purseLeft} total={myTeam.purse_total} maxBid={sllMaxBid} places={sllPlaces} legendsNeeded={sllLegendsNeed} topUp={topUpsLeft} />
         </div>
@@ -804,6 +804,7 @@ export default function WarRoom(props: {
                   <div className="min-w-0 self-center sm:self-start">
                     <h2 className="break-words text-[1.7rem] leading-[0.95] sm:text-[2.6rem]">{onBlock.full_name}</h2>
                     <Chips p={onBlock} />
+                    {!!onBlock.roleTags?.length && <div className="mt-2 flex flex-wrap gap-1.5"><RoleTags tags={onBlock.roleTags} size="md" /></div>}
                   </div>
                   <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
                     {onBlock.spi && (
@@ -1226,13 +1227,13 @@ function PurseCard({ left, total, maxBid, places, legendsNeeded, topUp }: { left
     <div className="grid grid-cols-2 overflow-hidden rounded-[12px] border border-[#0b1630] bg-[#0b1630] text-white">
       <div className="px-3.5 py-3 sm:px-4">
         <p className="label-mono !text-white/60">Current purse</p>
-        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums sm:text-[2.3rem]">{n(left)} <span className="text-base text-white/60">pts</span></p>
-        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">of {n(total)} pts{topUp ? ` · +${n(topUp)} pts top-up open` : ""}</p>
+        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums sm:text-[2.3rem]"><span className="text-[0.6em] text-white/60">$</span>{n(left)}</p>
+        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">of ${n(total)}{topUp ? ` · +$${n(topUp)} top-up open` : ""}</p>
       </div>
       <div className="border-l border-white/15 px-3.5 py-3 sm:px-4">
         <p className="label-mono !text-white/60">Max bid</p>
-        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums text-[#ff7a70] sm:text-[2.3rem]">{n(maxBid)} <span className="text-base text-white/60">pts</span></p>
-        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">{places ? `keeps ${places - 1} place${places - 1 === 1 ? "" : "s"}${legendsNeeded ? ` (${legendsNeeded} Legend${legendsNeeded === 1 ? "" : "s"})` : ""} at base · open bids to 75,000, sealed to 1,50,000` : "squad full"}</p>
+        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums text-[#ff7a70] sm:text-[2.3rem]"><span className="text-[0.6em] text-white/60">$</span>{n(maxBid)}</p>
+        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">{places ? `keeps ${places - 1} place${places - 1 === 1 ? "" : "s"}${legendsNeeded ? ` (${legendsNeeded} Legend${legendsNeeded === 1 ? "" : "s"})` : ""} at base · open bids to $75,000, sealed to $1,50,000` : "squad full"}</p>
       </div>
     </div>
   );

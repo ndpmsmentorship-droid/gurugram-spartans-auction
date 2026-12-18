@@ -3,6 +3,44 @@
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
 Last updated: 2026-12-15
 
+## 🔴 AUCTION EVE — Fri 18 Dec 2026 to-do + Sat 19 last-minute checks (written 18 Dec morning)
+Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–25, max bid 4L, raise 500, bases 30K/20K/10K/5K); a test lot is still LIVE (base 30K, bid 33K); 69 test events incl. 4 test sales; every purse still 5,00,000 (owners and retained not deducted, none loaded in teams); Demo XI team on the board; both diplomats' teams on the board with 5L purses.
+
+**Decisions only Nikhil can make (today)**
+- [ ] Go-ahead for the other machine to fix the live board (prompt sent 17 Dec), by early afternoon so the dry run can follow
+- [ ] Do the two diplomats' teams bid tomorrow? If not, take them off the bidding screens
+- [ ] Unsold players for the diplomats' teams: price and deadline
+- [ ] Team short of 18 after the penalty: how it completes its squad; penalty if it was warned and bid anyway
+- [ ] Order inside a lot: random (rule 12.5) or best rank first (board today)
+- [ ] Dates of birth for Deepak Begraj, Dheeraj Nasa, Kanishk Sheel (decides the Under 35 lot)
+- [ ] Goa Monks' open fifth place
+- [ ] Delhi Giants off weekend 1: tell owners before the draw (ACCI or Goa Monks loses its free first weekend)
+- [ ] Invite mail and video say 5:30 PM, deck says 6 PM: send a one-line correction?
+
+**Due today**
+- [ ] 12 noon: the eight DDCA declarations; decide each
+- [ ] 12 noon: franchise agreement replies; Mandeep Sangwan and Gaurav Sethi never got it
+- [ ] Updated auction list to owners after noon (draft to Nikhil, send on yes)
+- [ ] Dry run on a TEST season: 20+ lots, sealed bid from real owner phones, top-up, undo, wrong team, internet pulled mid-lot
+- [ ] Every team signs in once at cricvideos.in/owners; list who hasn't
+- [ ] If the budget warning isn't ready: printed safe-limit sheet per team for the operator
+- [ ] Photos: 46 players need a better photo; clips copied to the hall laptop
+- [ ] Back up the database and the final list on a pen drive
+- [ ] Print: 2 agreements per team, 12 team sheets, player list by lot, sealed-bid slips, chits, 10 envelopes (A3–A7, B3–B7) + cue cards, rules summary page
+- [ ] Hall props: top-up suitcases, sealed-bid performers, table name cards for 14 teams
+
+**Sat 19 — last-minute checks**
+- [ ] 2 hours before: both internet connections, hall screen, pad, sound; one test lot on the TEST season only
+- [ ] Zero check on the live board: right rules (15K/35K/20K, raises 5K/10K/5K, stop 75K, sealed to 1.5L, squad 18), purses less owners and retained, owners + retained in their teams, 0 sales, no live test lot, no Demo XI
+- [ ] Every team's phone signed in; sealed-bid page opens
+- [ ] Owners' deck downloaded on the hall laptop (offline copy)
+- [ ] Draw: operator enters each position as the envelope opens; publish the schedule (Delhi Giants rest weekend 1)
+- [ ] Top-up: note the amount spent when a team asks (must be under 3,50,000, owners and retained counted)
+- [ ] No empty tables until the last lot finishes
+- [ ] Second person writes every sale on paper; compare with the screen at each break; back up after every lot
+- [ ] Before the last lot ends: check every team's count against 18 and 2 Legends
+- [ ] Close: owners sign team sheets and both agreement copies
+
 ## 🔴 NIKHIL'S MASTER LIST — status 15 Dec 2026 (he sets the priority; don't start an open item until he says)
 
 **Done**

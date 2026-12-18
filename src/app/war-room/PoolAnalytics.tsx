@@ -14,7 +14,7 @@ import s from "./PoolAnalytics.module.css";
 
 type Kind = "open" | "top" | "mid" | "wk" | "fin" | "ar" | "pace" | "spin" | "bowl" | "any";
 type Group = "top" | "middle" | "lower" | "bowl" | "bench";
-const SLOTS: { kind: Kind; label: string; group: Group }[] = [
+export const SLOTS: { kind: Kind; label: string; group: Group }[] = [
   { kind: "open", label: "Opener", group: "top" },
   { kind: "open", label: "Opener", group: "top" },
   { kind: "top", label: "No. 3", group: "top" },
@@ -29,8 +29,8 @@ const SLOTS: { kind: Kind; label: string; group: Group }[] = [
   { kind: "bowl", label: "No. 12 · bowler", group: "bowl" },
   ...[1, 2, 3, 4, 5, 6].map((n) => ({ kind: "any" as Kind, label: `Bench ${n}`, group: "bench" as Group })),
 ];
-const XII = 12;
-const GROUPS: [Group, string, string][] = [
+export const XII = 12;
+export const GROUPS: [Group, string, string][] = [
   ["top", "Top-order batters", "#2563eb"],
   ["middle", "Middle-order batters", "#b7791f"],
   ["lower", "Lower-order hitters", "#7c3aed"],
@@ -235,7 +235,11 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
 
   const rows = useMemo(() => (pool ?? []).filter((p) => p.status !== "rejected").map(derive), [pool]);
   const byId = useMemo(() => new Map(rows.map((p) => [p.id, p])), [rows]);
-  const owners = useMemo(() => rows.filter((p) => norm(p.owner ?? p.retained) === norm(team)), [rows, team]);
+  // Players this team has bought in the auction hall (laptop): they sit in the squad like owners, placed by role.
+  // From usePool's live hall overlay (p.sold, matched on the registration; 18 Dec 2026 — was a second poll matched by name).
+  const mineSold = (p: Row) => !!p.sold && norm(p.sold.team) === norm(team);
+  const boughtPrice = (p: Row) => (mineSold(p) ? p.sold!.price : undefined);
+  const owners = useMemo(() => rows.filter((p) => norm(p.owner ?? p.retained) === norm(team) || mineSold(p)), [rows, team]); // eslint-disable-line react-hooks/exhaustive-deps
   const isOwner = (id: string | null) => !!id && owners.some((o) => o.id === id);
 
   // Owners always sit in the squad (Nikhil, 3 Dec 2026): a batting owner opens (top order first), a bowling owner
@@ -297,6 +301,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
     const needle = q.trim().toLowerCase();
     return rows
       .filter((p) => !((p.owner ?? p.retained) && norm(p.owner ?? p.retained) !== norm(team))) // other franchises' owners and retained players aren't available
+      .filter((p) => !p.sold || norm(p.sold.team) === norm(team)) // nor players another franchise has bought tonight
       .filter((p) => stage === "All" || STAGE[p.status] === stage)
       .filter((p) => role === "All" || p.roleN === role)
       .filter((p) => band === "Any age" || p.ageBand === band)
@@ -326,7 +331,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
 
   const xbtn = (p: Row, color?: string) => {
     const on = placed.includes(p.id), own = on && isOwner(p.id);
-    const lbl = own ? "Owner" : on ? "✓ In squad" : sel != null ? `+ ${SLOTS[sel].label.split(" ·")[0]}` : "+ Add";
+    const lbl = own ? (boughtPrice(p) != null ? "Bought" : "Owner") : on ? "✓ In squad" : sel != null ? `+ ${SLOTS[sel].label.split(" ·")[0]}` : "+ Add";
     return (
       <button type="button" className={`${s.add} ${on ? s.on : ""} ${own ? s.own : ""}`} style={color && !on ? { background: color } : undefined} disabled={own}
         aria-label={on ? `Remove ${p.name} from the squad` : `Add ${p.name} to the squad`} onClick={(e) => { e.stopPropagation(); addToSquad(p.id); }}>
@@ -392,7 +397,7 @@ export default function PoolAnalytics({ profileId, team }: { profileId: string; 
                         <b>{i < XII ? i + 1 : "B"}</b>
                         <span className={s.who}>
                           <span className={s.lab}>{sl.label}</span>
-                          {p ? (<>{p.name}<small>{own ? "Owner · " : ""}{p.roleN}{p.ageBand ? ` · ${p.ageBand}` : ""} · avg {fmt(p.d.bat_avg, 1)} · SR {fmt(p.d.bat_sr, 0)}{p.d.wickets ? ` · ${p.d.wickets} wkts` : ""}</small></>) : <span className={s.fill}>+ Tap to fill</span>}
+                          {p ? (<>{p.name}<small>{own ? (boughtPrice(p) != null ? `Bought ${boughtPrice(p)!.toLocaleString("en-IN")} pts · ` : "Owner · ") : ""}{p.roleN}{p.ageBand ? ` · ${p.ageBand}` : ""} · avg {fmt(p.d.bat_avg, 1)} · SR {fmt(p.d.bat_sr, 0)}{p.d.wickets ? ` · ${p.d.wickets} wkts` : ""}</small></>) : <span className={s.fill}>+ Tap to fill</span>}
                         </span>
                         {p && !own ? <button type="button" aria-label={`Remove ${p.name}`} onClick={(e) => { e.stopPropagation(); addToSquad(p.id); }}>×</button> : <span />}
                       </li>

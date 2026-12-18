@@ -7,16 +7,18 @@ import type { PoolEntry, PoolStatus } from "@/lib/auction/owner-pool";
 import { MarkRow, MarkerKey, CricHeroesLink } from "./Markers";
 import AgeChart, { emptyAgeCounts } from "@/components/AgeChart";
 import { POOL_LOCKED, POOL_LOCKED_ON, recsClosed } from "@/lib/auction/recommend-rules";
+import { getHall, onHallChange, type HallView } from "@/lib/hall-client";
 
 // Season 2 registrations as they come in, with the league's call on each:
 // new, one check done, in the pool, or rejected. Refreshes every 30 s.
 // The league's own four stages (same as its admin), so owners see exactly where each player stands.
-type Tab = PoolStatus | "all" | "recommend" | "auction" | "teams";
+type Tab = PoolStatus | "all" | "recommend" | "auction" | "teams" | "sold";
 const withTeam = (p: PoolEntry) => !!(p.owner || p.retained);
 // One colour per stage, used on the filter bar and on every card (Nikhil, 25 Nov 2026: a calmer, clearer look).
 const STAGE: Record<Tab, { label: string; colour: string; hint: string }> = {
   all: { label: "All", colour: "#0b1630", hint: POOL_LOCKED ? "Everyone in the auction, plus owners and retained players." : "Every Season 2 registration, newest first." },
   auction: { label: "In the auction", colour: "#2e7d50", hint: "Players you can bid for on Saturday, 19 December." },
+  sold: { label: "Sold", colour: "#c9251d", hint: "Bought in the auction. Updates live from the hall, every few seconds." },
   teams: { label: "With teams", colour: "#b7791f", hint: "Franchise owners and retained players. They are already with their teams and do not go to auction." },
   pool: { label: "In the pool", colour: "#2e7d50", hint: "Fee verified and corporate profiling passed — in the auction pool." },
   fee_pending: { label: "Fee pending", colour: "#b7791f", hint: "Profiling passed; the league is verifying the fee." },
@@ -27,7 +29,7 @@ const STAGE: Record<Tab, { label: string; colour: string; hint: string }> = {
   rejected: { label: "Rejected", colour: "#94a3b8", hint: "Not accepted by the league." },
 };
 // The pool is final (17 Dec 2026): the registration stages are gone, only who is in the auction and who is with a team.
-const TABS: Tab[] = POOL_LOCKED ? ["auction", "teams", "all"] : ["all", "pool", "fee_pending", "profiling_pending", "new", "recommend", "unpaid"];
+const TABS: Tab[] = POOL_LOCKED ? ["auction", "sold", "teams", "all"] : ["all", "pool", "fee_pending", "profiling_pending", "new", "recommend", "unpaid"];
 
 const Dot = ({ c, dashed }: { c: string; dashed?: boolean }) => (
   <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={dashed ? { border: `1.5px dashed ${c}` } : { background: c }} />
@@ -55,6 +57,15 @@ function LibraryTag({ name }: { name: string }) {
 }
 
 function Stage({ p }: { p: PoolEntry }) {
+  if (POOL_LOCKED && p.sold) {
+    const st = STAGE.sold;
+    return (
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.72rem] font-semibold" style={{ background: `color-mix(in srgb, ${st.colour} 11%, transparent)`, color: st.colour }}>
+        <Dot c={st.colour} />
+        Sold · {p.sold.team} · {p.sold.price.toLocaleString("en-IN")} pts
+      </span>
+    );
+  }
   if (POOL_LOCKED) {
     const st = STAGE[withTeam(p) ? "teams" : "auction"];
     return (
@@ -164,7 +175,34 @@ export function usePool() {
       document.removeEventListener("visibilitychange", onShow);
     };
   }, [tick]);
-  return { pool, at, team, setPool, refresh: () => setTick((t) => t + 1) };
+  // Auction night (18 Dec 2026): who has been sold, from the hall, every 5 s while the tab is visible. Matched on the
+  // registration id (an entry's id is its registration), so a namesake is never marked. A reversed sale drops off.
+  const [hall, setHall] = useState<HallView>(null);
+  useEffect(() => {
+    let alive = true;
+    const pull = async () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      const h = await getHall().catch(() => null);
+      if (alive) setHall(h);
+    };
+    void pull();
+    const id = setInterval(pull, 5000);
+    const offHall = onHallChange(() => void pull()); // the hall changed: fetch now
+    return () => {
+      alive = false;
+      clearInterval(id);
+      offHall();
+    };
+  }, []);
+  const withSold = useMemo(() => {
+    if (!pool) return pool;
+    const by = new Map((hall?.sold ?? []).filter((s) => s.reg).map((s) => [s.reg as string, { team: s.team ?? "", price: s.sold_price }]));
+    return pool.map((p) => {
+      const sold = by.get(p.id) ?? null;
+      return (p.sold ?? null) === sold || (p.sold && sold && p.sold.team === sold.team && p.sold.price === sold.price) ? p : { ...p, sold };
+    });
+  }, [pool, hall]);
+  return { pool: withSold, at, team, setPool, refresh: () => setTick((t) => t + 1) };
 }
 
 // An owner's Recommend button for a player whose profiling asked for a franchise owner's recommendation
@@ -216,10 +254,10 @@ export default function LivePool() {
   const [tab, setTab] = useState<Tab>(POOL_LOCKED ? "auction" : "all");
   const [q, setQ] = useState("");
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: pool?.length ?? 0, recommend: 0, unpaid: 0, new: 0, fee_pending: 0, profiling_pending: 0, pool: 0, rejected: 0, auction: 0, teams: 0 };
+    const c: Record<string, number> = { all: pool?.length ?? 0, recommend: 0, unpaid: 0, new: 0, fee_pending: 0, profiling_pending: 0, pool: 0, rejected: 0, auction: 0, teams: 0, sold: 0 };
     for (const p of pool ?? []) {
       c[p.status] += 1;
-      c[withTeam(p) ? "teams" : "auction"] += 1;
+      c[withTeam(p) ? "teams" : p.sold ? "sold" : "auction"] += 1;
       if (p.recommend) c.recommend += 1;
     }
     return c;
@@ -240,7 +278,7 @@ export default function LivePool() {
   const noRole = (p: PoolEntry) => (p.status === "unpaid" ? 2 : 0) + (/^role not given/i.test(p.role) ? 1 : 0);
   const matching = (pool ?? [])
     .filter(
-      (p) => (tab === "all" || (tab === "auction" ? !withTeam(p) : tab === "teams" ? withTeam(p) : tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
+      (p) => (tab === "all" || (tab === "auction" ? !withTeam(p) && !p.sold : tab === "sold" ? !!p.sold : tab === "teams" ? withTeam(p) : tab === "recommend" ? p.recommend : p.status === tab)) && (!q.trim() || `${p.name} ${p.employer ?? ""} ${p.role} ${p.tags.join(" ")} ${p.roleTags.map((t) => t.label).join(" ")} ${clipsUrl(p.name) ? "ball library" : ""}`.toLowerCase().includes(q.trim().toLowerCase())),
     )
     .sort((a, b) => Number(noRole(a)) - Number(noRole(b)));
   // Players per page: 10, 20 or 50 (Nikhil, 25 Nov 2026). A new tab, search or page size starts at page 1.

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { getHall, onHallChange, withHallSales } from "@/lib/hall-client";
 import { normCategory } from "@/lib/scout/tier";
 import { DEFAULT_RULES, SLL2_SQUAD, inr } from "@/lib/auction/rules";
 import { LEAGUE } from "@/lib/league";
@@ -32,14 +33,22 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
     const sb = createClient();
     let alive = true;
     const pull = async () => {
-      const [sold, t] = await Promise.all([
+      const [sold, t, hall] = await Promise.all([
         sb.from("scout_players").select("id, team_id, sold_price").not("team_id", "is", null),
         sb.from("teams").select("purse_total, purse_max").eq("id", props.team.id).maybeSingle(),
+        getHall(),   // sales made in the auction hall on the organiser's laptop (src/lib/hall.ts)
       ]);
       if (!alive) return;
       setSynced(Date.now());
       if (sold.data) {
-        const m = new Map((sold.data as unknown as { id: string; team_id: string; sold_price: number | null }[]).map((r) => [r.id, r]));
+        // SLL-2: teams come from the hall (page.tsx puts retained players and owners on their teams; the database
+        // still holds Season 1 / test sales), so start from those and lay the hall's sales over them (18 Dec 2026).
+        type Row = { id: string; team_id: string; sold_price: number | null };
+        const base = LEAGUE === "sdll"
+          ? (props.players.filter((p) => p.team_id).map((p) => ({ id: p.id, team_id: p.team_id, sold_price: p.sold_price ?? null })) as Row[])
+          : (sold.data as unknown as Row[]);
+        const rows = withHallSales(base, props.players, hall);
+        const m = new Map(rows.map((r) => [r.id, r]));
         setPlayers((ps) =>
           ps.map((p) => {
             const s = m.get(p.id);
@@ -51,10 +60,12 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
       const row = t.data as unknown as { purse_total: number; purse_max: number | null } | null;
       if (row) setTeam((x) => (x.purse_total === Number(row.purse_total) && x.purse_max === row.purse_max ? x : { ...x, purse_total: Number(row.purse_total), purse_max: row.purse_max }));
     };
-    const id = setInterval(pull, 10000);
+    const id = setInterval(pull, 5000); // 5 s on auction night (18 Dec 2026; was 10 s)
+    const offHall = onHallChange(() => void pull()); // the hall changed: fetch now
     return () => {
       alive = false;
       clearInterval(id);
+      offHall();
     };
   }, [props.team.id]);
 

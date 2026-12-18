@@ -11,7 +11,9 @@ import OwnerPortal, { type PortalTab } from "./OwnerPortal";
 import { spiPass } from "@/lib/spi-pass";
 import { selectAll } from "@/lib/supabase/select-all";
 import { loadRoleTags } from "@/lib/auction/role-tags";
-import { inRegistrationPool } from "@/lib/auction/reg-pool";
+import { inRegistrationPool, registrationMatcher } from "@/lib/auction/reg-pool";
+import sll2Pool from "@/lib/auction/sll2-pool.json";
+import { SLL2_RULES } from "@/lib/auction/rules";
 import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
@@ -23,6 +25,23 @@ export const dynamic = "force-dynamic";
 // category slots, squad gaps, the player on the block and who can still afford
 // him. Everything after this first load is computed in the browser, and sales
 // arrive over realtime — no reloads mid-auction.
+// The SLL-2 locked pool, as the hall runs it (src/lib/auction/sll2-pool.json, from hall/data/pool.json, 18 Dec 2026):
+// registration id -> category, under-35 flag and whether he is still to be auctioned. The War Room's pool, suggestions
+// and "if we lose him" list use only the 221 still to be auctioned; owners and retained players are with their teams.
+// Categories come from here too: the imported scout_players categories are stale.
+type Sll2 = {
+  name: string; cat: string; u35: boolean; auction: boolean; role?: string | null; keeper?: boolean; team?: string; how?: string;
+  spi?: { score: number; rank: number | null; bat: number | null; bowl: number | null; fld: number | null };
+  stats?: { m: number | null; runs: number | null; avg: number | null; sr: number | null; wk: number | null; econ: number | null };
+};
+const SLL2 = (sll2Pool as { players: Record<string, Sll2> }).players;
+const AUCTION_REGS = new Set(Object.entries(SLL2).filter(([, v]) => v.auction).map(([k]) => k));
+// Players with a team before the auction (retained / owners, 59): on their teams, never in the pool. The hall is the
+// record for who is where (18 Dec 2026): the database's own team links were Season 1 / test sales.
+const TEAM_REGS = new Set(Object.entries(SLL2).filter(([, v]) => !v.auction && v.team).map(([k]) => k));
+const SLL2_REGS = new Set([...AUCTION_REGS, ...TEAM_REGS]);
+const teamKey = (n: string | null | undefined) => (n ?? "").toLowerCase().replace(/[^a-z]/g, "");
+
 export default async function WarRoomPage({ searchParams }: { searchParams: Promise<{ team?: string; tab?: string }> }) {
   const profile = await getCurrentProfile();
   if (!profile) redirect("/login?next=/owners");
@@ -54,9 +73,55 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   // plus anyone already sold. The USCL demo keeps its own imported pool.
   const all = ((pool ?? []) as (WRPlayer & { source_id: string | null; cricheroes_link: string | null })[]).filter((p) => !p.is_rejected);
   const roleTags = await loadRoleTags(sb);
-  const pooled = ((LEAGUE === "sdll" ? await inRegistrationPool(sb, all) : all) as typeof all).map((p) => ({ ...p, roleTags: roleTags({ link: p.cricheroes_link }) })) as WRPlayer[];
-  // Unsold players carry no category until the SPI is published (tier.ts).
-  const players = SPI_PUBLISHED ? pooled : pooled.map((p) => (p.team_id ? p : { ...p, auction_category: null }));
+  const regOf = new Map<string, string | null>();
+  const matchReg = LEAGUE === "sdll" ? await registrationMatcher(sb) : null;
+  // SLL-2: only rows tied to a registration in the hall's list; a database team link without one is ignored.
+  const matched = matchReg
+    ? (await inRegistrationPool(sb, all, SLL2_REGS, (p, reg) => regOf.set(p.id, reg), matchReg)).filter((p) => SLL2_REGS.has(regOf.get(p.id) ?? ""))
+    : all;
+  // One row per registration (the same player can sit in more than one import): the sold row first, then more matches.
+  const seenReg = new Set<string>();
+  const deduped = [...matched]
+    .sort((a, b) => (b.team_id ? 1 : 0) - (a.team_id ? 1 : 0) || (b.bat_matches ?? 0) - (a.bat_matches ?? 0))
+    .filter((p) => {
+      const reg = regOf.get(p.id);
+      if (!reg) return true;
+      if (seenReg.has(reg)) return false;
+      seenReg.add(reg);
+      return true;
+    });
+  // Who is on which team comes from the hall, not the database: auction players start unsold (the hall's sales are
+  // laid over them live, src/lib/hall-client.ts), retained players and owners sit with their hall team.
+  const teamIdByKey = new Map(list.map((t) => [teamKey(t.name), t.id]));
+  const hallTeam = (reg: string) => {
+    const h = SLL2[reg];
+    const id = h && !h.auction && h.team ? teamIdByKey.get(teamKey(h.team)) ?? null : null;
+    // The hall puts owners and retained players in their squads at their category base price.
+    const price = id ? SLL2_RULES.base[h.cat as keyof typeof SLL2_RULES.base] ?? null : null;
+    return { team_id: id, sold_price: price, acquired: id ? h.how ?? "retained" : null, rtm_against: null };
+  };
+  const pooled = deduped.map((p) => {
+    const reg = regOf.get(p.id) ?? "";
+    const h = LEAGUE === "sdll" ? SLL2[reg] : undefined;
+    return { ...p, reg_id: reg || null, ...(h ? { auction_category: h.cat, u35: h.u35, spi: h.spi ?? null, ...hallTeam(reg) } : {}), roleTags: roleTags({ link: p.cricheroes_link }) };
+  }) as WRPlayer[];
+  // Players in the hall's list with no stats row in the portal (25 on 18 Dec 2026): added from the hall's own record,
+  // so the pool, the suggestions and "if we lose him" cover all 221.
+  if (LEAGUE === "sdll") {
+    const have = new Set(pooled.map((p) => p.reg_id));
+    for (const reg of SLL2_REGS) {
+      if (have.has(reg)) continue;
+      const h = SLL2[reg], st = h.stats;
+      pooled.push({
+        id: `reg:${reg}`, full_name: h.name, photo_url: null, age: null, primary_role: h.role ?? null, batting_style: null, bowling_style: null,
+        is_keeper: !!h.keeper, auction_category: h.cat, bat_matches: st?.m ?? null, runs: st?.runs ?? null, bat_avg: st?.avg ?? null, bat_sr: st?.sr ?? null,
+        wickets: st?.wk ?? null, economy: st?.econ ?? null, bowl_sr: null, bat_index: null, bowl_index: null, overall_index: null, is_rejected: false,
+        reg_id: reg, u35: h.u35, spi: h.spi ?? null, roleTags: [], ...hallTeam(reg),
+      } as WRPlayer);
+    }
+  }
+  // Unsold players outside the hall's list carry no category until the SPI is published (tier.ts).
+  const players = SPI_PUBLISHED ? pooled : pooled.map((p) => (p.team_id || SLL2[p.reg_id ?? ""] ? p : { ...p, auction_category: null }));
   // The planner uses the whole player database for now (Nikhil, 12 Nov 2026), one row per person:
   // the same player can sit in more than one import (SCCL + USCL), so keep one per CricHeroes
   // profile (else per name) — the sold row first, then the one with more matches.
@@ -66,7 +131,14 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     const k = chOf(p.cricheroes_link) ?? `n:${p.full_name.toLowerCase().replace(/\s+/g, " ").trim()}`;
     if (!byPerson.has(k)) byPerson.set(k, p);
   }
-  const planPlayers = [...byPerson.values()].map((p) => (SPI_PUBLISHED || p.team_id ? p : { ...p, auction_category: null })) as WRPlayer[];
+  // reg_id: so the hall's live sales land on the right row (src/lib/hall-client.ts), 18 Dec 2026.
+  // SLL-2: teams from the hall here too (retained players and owners on their teams; no database test sales).
+  const planPlayers = [...byPerson.values()].map((p) => {
+    const reg = matchReg?.(p) ?? null;
+    const teamFix = LEAGUE === "sdll" ? (reg && SLL2_REGS.has(reg) ? hallTeam(reg) : { team_id: null, sold_price: null, acquired: null, rtm_against: null }) : {};
+    const q = { ...p, ...teamFix };
+    return { ...(SPI_PUBLISHED || q.team_id ? q : { ...q, auction_category: null }), reg_id: reg };
+  }) as WRPlayer[];
   // Owners' Circle contacts: franchise owners and admins only, never the shared demo login (Demo XI).
   // Work in progress (Nikhil, 4 Dec 2026): admins only for now; owners get a coming-soon card and no contact data.
   // Opened to franchise owners on 10 Dec 2026 (Nikhil: "make recommendations public to owners in owners circle").
@@ -89,7 +161,10 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
         canRecord: profile.role === "admin",
         teams: list.map(({ id, name, purse_total, purse_max, logo_url }) => ({ id, name, purse_total, purse_max, logo_url })),
         players,
-        initialLot: { player_id: lot.status === "live" ? lot.player_id : null, current_bid: lot.current_bid, base_price: lot.base_price, leading_team_id: lot.leading_team_id },
+        // SLL-2: the player on the block comes from the hall (first poll, a few seconds); the database lot is a test leftover.
+        initialLot: LEAGUE === "sdll"
+          ? { player_id: null, current_bid: null, base_price: null, leading_team_id: null }
+          : { player_id: lot.status === "live" ? lot.player_id : null, current_bid: lot.current_bid, base_price: lot.base_price, leading_team_id: lot.leading_team_id },
       }}
       plan={{
         seasonId: seasonId ?? "",

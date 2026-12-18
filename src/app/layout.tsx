@@ -169,10 +169,7 @@ export default async function RootLayout({
         <NavProgress />
         {/* Auto-sync disabled post-auction — squad is curated manually now.
             Re-enable <AuctionSync /> if the live mirror is needed again. */}
-        <header
-          className="band sticky top-0 z-30"
-          style={{ borderBottom: "2px solid var(--red)" }}
-        >
+        <header className="band sticky top-0 z-30">
           <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-7 has-[#owner-tabs-slot]:h-auto has-[#owner-tabs-slot]:min-h-16 has-[#owner-tabs-slot]:flex-wrap has-[#owner-tabs-slot]:gap-y-0 lg:has-[#owner-tabs-slot]:flex-nowrap">
             <Link href={OWNER ? "/owners" : "/"} className="inline-flex shrink-0 items-center gap-2.5">
               <Image

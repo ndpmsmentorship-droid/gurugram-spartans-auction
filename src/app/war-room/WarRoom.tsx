@@ -8,10 +8,12 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { assignPlayer, unassignPlayer, rtmPlayer, setPurse } from "@/app/admin/auction/actions";
 import { putUpLot, withdrawLot } from "@/app/admin/auction/live-actions";
 import { createClient } from "@/lib/supabase/client";
+import { getHall, onHallChange, withHallSales, type HallTeamTotals } from "@/lib/hall-client";
 import { PlayerPhoto } from "@/app/register/PlayerCard";
 import TeamCrest from "@/app/TeamCrest";
 import { catLabel, normCategory, SPI_PENDING, type AuctionCategory } from "@/lib/scout/tier";
-import { DEFAULT_RULES, inr, USCL_RETAIN, USCL_OWNER, USCL_AGE_BAND, USCL_PURSE, inAgeBand, bidStep } from "@/lib/auction/rules";
+import { SEALED_MAX } from "@/lib/auction/sealed-rules";
+import { SLL2_RULES, SLL2_U35_MAX, SLL2_OPEN_CAP, SLL2_SQUAD, DEFAULT_RULES, inr, USCL_RETAIN, USCL_OWNER, USCL_AGE_BAND, USCL_PURSE, inAgeBand, bidStep } from "@/lib/auction/rules";
 import type { League } from "@/lib/league";
 import RoleTags from "@/app/RoleTags";
 import type { RoleTag } from "@/lib/auction/role-tags";
@@ -22,6 +24,7 @@ import { LEAGUE } from "@/lib/league";
 import sdllCrest from "@/app/brand/crest.png";
 import UsclMatch from "./UsclMatch";
 import DecisionCard from "./DecisionCard";
+import SquadLayout from "./SquadLayout";
 import { rateAll, liveVerdict } from "@/lib/auction/planner";
 import { usePlanCalls } from "@/lib/auction/plan-calls";
 import { clipsUrl } from "@/lib/scout/clips";
@@ -54,6 +57,9 @@ export type WRPlayer = {
   rtm_against: string | null;
   is_rejected: boolean | null;
   roleTags?: RoleTag[];
+  reg_id?: string | null; // the Season 2 registration (hall sales are matched on it)
+  spi?: { score: number; rank: number | null; bat: number | null; bowl: number | null; fld: number | null } | null; // SLL-2 SPI (hall pool)
+  u35?: boolean; // SLL-2: under 35 on the cut-off (hall pool), max 2 a squad
 };
 type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null };
 
@@ -130,7 +136,11 @@ export function enrich(p: WRPlayer): Enriched {
 
 // ---- squad needs -----------------------------------------------------------
 type Need = { key: string; q: string; label: string; target: number; test: (p: Enriched) => boolean; rank: (a: Enriched, b: Enriched) => number };
-const byIdx = (k: "bat_index" | "bowl_index" | "overall_index") => (a: Enriched, b: Enriched) => (b[k] ?? -1) - (a[k] ?? -1);
+// SLL-2 ranks on the hall SPI (every player in the locked pool has one; 18 Dec 2026): overall = SPI score, batting /
+// bowling = its batting / bowling parts. Other leagues keep the portal index.
+const idxOf = (p: Enriched, k: "bat_index" | "bowl_index" | "overall_index") =>
+  p.spi ? (k === "overall_index" ? p.spi.score / 10 : k === "bat_index" ? p.spi.bat : p.spi.bowl) ?? -1 : p[k] ?? -1;
+const byIdx = (k: "bat_index" | "bowl_index" | "overall_index") => (a: Enriched, b: Enriched) => idxOf(b, k) - idxOf(a, k);
 const byPhase = (ph: "death" | "pp") => (a: Enriched, b: Enriched) =>
   (a.phase?.[ph]?.econ ?? 99) - (b.phase?.[ph]?.econ ?? 99) || (b.bowl_index ?? -1) - (a.bowl_index ?? -1);
 const NEEDS: Need[] = [
@@ -208,7 +218,8 @@ export function parsePoolQuery(raw: string): { filters: QF[]; name: string; affo
 // SLL-2 has no category above A (Nikhil, 9 Dec 2026); only the USCL demo keeps A+.
 const SEARCH_EXAMPLES = ["left arm spinners", "death bowlers econ 7", "keeper under 32", "lefty bat sr 150", "affordable B pacers", LEAGUE === "uscl" ? "A+ all rounders" : "A all rounders"];
 
-const R = DEFAULT_RULES;
+// SLL-2 rules for the War Room (18 Dec 2026: the live page still showed Season 1 numbers — 16–25, A 8, B 13).
+const R = LEAGUE === "sdll" ? SLL2_RULES : DEFAULT_RULES;
 
 export default function WarRoom(props: {
   league: League;
@@ -231,6 +242,8 @@ export default function WarRoom(props: {
   const [lot, setLot] = useState<Lot>(props.initialLot);
   const [myTeamId, setMyTeamId] = useState(props.myTeamId);
   const [synced, setSynced] = useState<number | null>(null);
+  // SLL-2: each franchise as the hall counts it (retained players, owners and top-up included); null when the hall is off.
+  const [hallTeams, setHallTeams] = useState<Map<string, HallTeamTotals> | null>(null);
 
   // Live: realtime for speed, a 5 s poll as the safety net for venue wifi.
   useEffect(() => {
@@ -238,13 +251,25 @@ export default function WarRoom(props: {
     let alive = true;
     const pull = async () => {
       const ids = teamIds;
-      const [sold, lotRow, purses] = await Promise.all([
+      const [sold, lotRow, purses, hall] = await Promise.all([
         sb.from("scout_players").select("id, team_id, sold_price, acquired, rtm_against").not("team_id", "is", null),
         sb.from("auction_lot").select("player_id, status, current_bid, base_price, leading_team_id").eq("season_id", props.seasonId).maybeSingle(),
         sb.from("teams").select("id, purse_total, purse_max").in("id", ids),
+        getHall(),   // sales made in the auction hall on the organiser's laptop (src/lib/hall.ts)
       ]);
       if (!alive) return;
-      if (purses.data) {
+      // SLL-2 trusts the hall for sales, the lot and team totals (18 Dec 2026): the database still holds Season 1 /
+      // test sales and a test lot. With the hall off, only retained players and owners show on teams.
+      const sdll = props.league === "sdll";
+      if (sdll) {
+        const ht = hall?.teams?.length ? new Map(hall.teams.map((t) => [t.team_id, t])) : null;
+        setHallTeams(ht);
+        if (ht) setTeams((ts) => ts.map((t) => { const h = ht.get(t.id); return h?.purse != null && h.purse !== t.purse_total ? { ...t, purse_total: h.purse } : t; }));
+        const hl = hall?.lot;
+        const lotId = hl?.reg ? props.players.find((p) => p.reg_id === hl.reg)?.id ?? null : null;
+        setLot({ player_id: lotId, current_bid: hl?.bid ?? null, base_price: null, leading_team_id: hl?.leader_team_id ?? null });
+      }
+      if (purses.data && !(sdll && hall?.teams?.length)) {
         const pm = new Map((purses.data as unknown as { id: string; purse_total: number; purse_max: number | null }[]).map((r) => [r.id, r]));
         setTeams((ts) => ts.map((t) => {
           const r = pm.get(t.id);
@@ -252,7 +277,12 @@ export default function WarRoom(props: {
         }));
       }
       if (sold.data) {
-        const m = new Map((sold.data as unknown as { id: string; team_id: string; sold_price: number; acquired: string; rtm_against: string | null }[]).map((r) => [r.id, r]));
+        type SoldRow = { id: string; team_id: string; sold_price: number; acquired: string; rtm_against: string | null };
+        const base = sdll
+          ? (props.players.filter((p) => p.team_id).map((p) => ({ id: p.id, team_id: p.team_id, sold_price: p.sold_price, acquired: p.acquired, rtm_against: null })) as unknown as SoldRow[])
+          : (sold.data as unknown as SoldRow[]);
+        const rows = withHallSales(base, props.players, hall, { acquired: "auction", rtm_against: null });
+        const m = new Map(rows.map((r) => [r.id, r]));
         setPlayers((ps) =>
           ps.map((p) => {
             const s = m.get(p.id);
@@ -262,10 +292,11 @@ export default function WarRoom(props: {
         );
       }
       const l = lotRow.data as (Lot & { status: string }) | null;
-      if (l) setLot({ player_id: l.status === "live" ? l.player_id : null, current_bid: l.current_bid, base_price: l.base_price, leading_team_id: l.leading_team_id });
+      if (l && !sdll) setLot({ player_id: l.status === "live" ? l.player_id : null, current_bid: l.current_bid, base_price: l.base_price, leading_team_id: l.leading_team_id });
       setSynced(Date.now());
     };
     const id = setInterval(pull, 5000);
+    const offHall = onHallChange(() => void pull()); // the hall changed: fetch now, not at the next poll
     const ch = sb
       .channel("war-room")
       .on("postgres_changes", { event: "*", schema: "public", table: "auction_lot" }, () => pull())
@@ -275,6 +306,7 @@ export default function WarRoom(props: {
     return () => {
       alive = false;
       clearInterval(id);
+      offHall();
       sb.removeChannel(ch);
     };
   }, [props.seasonId, teamIds]);
@@ -285,18 +317,26 @@ export default function WarRoom(props: {
 
   // Every team's purse and category counts — powers "who can still bid".
   const teamState = useMemo(() => {
-    const m = new Map<string, { spent: number; size: number; band: number; cats: Record<AuctionCategory, number> }>();
-    for (const t of teams) m.set(t.id, { spent: 0, size: 0, band: 0, cats: { "A+": 0, A: 0, B: 0, Special: 0 } });
+    const m = new Map<string, { spent: number; size: number; band: number; u35: number; cats: Record<AuctionCategory, number> }>();
+    for (const t of teams) m.set(t.id, { spent: 0, size: 0, band: 0, u35: 0, cats: { "A+": 0, A: 0, B: 0, Special: 0 } });
     for (const p of all) {
       const s = p.team_id ? m.get(p.team_id) : null;
       if (!s) continue;
       s.spent += p.sold_price ?? 0;
       s.size += 1;
       if (inAgeBand(p.age)) s.band += 1;
+      if (p.u35) s.u35 += 1;
       s.cats[p.cat] += 1;
     }
+    // The hall's own count wins when it is running: it holds every retained player and owner, and every sale.
+    if (hallTeams) for (const [id, h] of hallTeams) {
+      const s = m.get(id);
+      if (!s) continue;
+      s.spent = h.spent; s.size = h.count; s.u35 = h.u35;
+      s.cats = { "A+": 0, A: h.A, B: h.B, Special: h.L };
+    }
     return m;
-  }, [all, teams]);
+  }, [all, teams, hallTeams]);
 
   const myTeam = teams.find((t) => t.id === myTeamId)!;
   const mine = all.filter((p) => p.team_id === myTeamId);
@@ -307,16 +347,39 @@ export default function WarRoom(props: {
   // Can this squad still buy a player of this category (and age)? USCL rulebook:
   // only squad size (max 20) and the 31–34 age band (max 3) limit buying — the
   // category mixes apply to the match-day XII.
-  function catRoom(state: { cats: Record<AuctionCategory, number>; size: number; band?: number }, cat: AuctionCategory, age?: number | null): boolean {
+  function catRoom(state: { cats: Record<AuctionCategory, number>; size: number; band?: number; u35?: number }, cat: AuctionCategory, age?: number | null, u35?: boolean): boolean {
     if (state.size >= R.squadMax) return false;
     if (props.league === "uscl") return !(inAgeBand(age) && (state.band ?? 0) >= USCL_AGE_BAND.buyMax);
+    if (props.league === "sdll") {
+      // SLL-2 (hall cannotBuy): max 6 A, exactly 2 Legends (keep places for them), max 2 under 35.
+      if (cat === "A" && state.cats.A >= R.cap.A) return false;
+      if (cat === "Special" && state.cats.Special >= R.cap.Special) return false;
+      if (Math.max(0, R.cap.Special - state.cats.Special - (cat === "Special" ? 1 : 0)) > R.squadMax - state.size - 1) return false;
+      if (u35 && (state.u35 ?? 0) >= SLL2_U35_MAX) return false;
+      return true;
+    }
     return state.cats[cat] < R.cap[cat];
   }
   // Highest we can pay for one player and still fill the minimum squad at B base.
-  const maxSafe = Math.max(0, purseLeft - Math.max(0, stillNeed - 1) * R.base.B);
-  const affordable = (p: Enriched) => R.base[p.cat] <= maxSafe && catRoom(me, p.cat, p.age);
-  // Top-ups not yet taken (rulebook: ₹50K + ₹25K, recorded by the admin).
+  // SLL-2 (hall maxBidFor): money left less the cheapest way to fill every other open place — 15,000 pts a Legend
+  // still needed, 20,000 pts any other — never above the 1,50,000 pts sealed-bid ceiling.
+  const maxFor = (s: { size: number; cats: Record<AuctionCategory, number> }, left: number, cat: AuctionCategory) => {
+    const after = Math.max(0, R.squadMax - s.size - 1);
+    const leg = Math.min(after, Math.max(0, R.cap.Special - s.cats.Special - (cat === "Special" ? 1 : 0)));
+    return Math.max(0, Math.min(R.maxBid, left - leg * R.base.Special - (after - leg) * R.base.B));
+  };
+  const maxSafe = props.league === "sdll" ? maxFor(me, purseLeft, "B") : Math.max(0, purseLeft - Math.max(0, stillNeed - 1) * R.base.B);
+  const maxForCat = (cat: AuctionCategory) => (props.league === "sdll" ? maxFor(me, purseLeft, cat) : maxSafe);
+  const affordable = (p: Enriched) => R.base[p.cat] <= maxForCat(p.cat) && catRoom(me, p.cat, p.age, p.u35);
+  // Top-ups not yet taken (rulebook: 50K pts + 25K pts, recorded by the admin).
   const topUpsLeft = Math.max(0, (myTeam.purse_max ?? myTeam.purse_total) - myTeam.purse_total);
+  // SLL-2 max bid, the hall rule (hall/lib/rules.mjs maxBidFor): money left less the cheapest way to fill every
+  // other open place of the 18 (15,000 pts a Legend still needed, 20,000 pts any other), never above the
+  // 1,50,000 pts sealed-bid ceiling.
+  const sllPlaces = Math.max(0, SLL2_SQUAD.size - me.size);
+  const sllLegendsNeed = Math.max(0, SLL2_SQUAD.mix.Legend - me.cats.Special);
+  const sllReserve = Math.min(sllLegendsNeed, Math.max(0, sllPlaces - 1)) * SLL2_SQUAD.base.Legend + Math.max(0, sllPlaces - 1 - sllLegendsNeed) * SLL2_SQUAD.base.B;
+  const sllMaxBid = sllPlaces ? Math.max(0, Math.min(SEALED_MAX, purseLeft - sllReserve)) : 0;
 
   const needs = NEEDS.map((n) => {
     const have = mine.filter(n.test).length;
@@ -427,10 +490,10 @@ export default function WarRoom(props: {
       }
     });
   }
-  // Purse top-up (rulebook: optional ₹50,000 and ₹25,000 during the auction).
+  // Purse top-up (rulebook: optional 50,000 pts and 25,000 pts during the auction).
   // No default team: a stray tap must not top up anyone (it once landed on Spartans).
   const [topTeam, setTopTeam] = useState("");
-  // Which of the two top-ups (₹50K, ₹25K) a team has taken, from its purse over the start.
+  // Which of the two top-ups (50K pts, 25K pts) a team has taken, from its purse over the start.
   const topUpsTaken = (t: WRTeam) => {
     const extra = Math.max(0, t.purse_total - USCL_PURSE.start);
     return { 50000: extra === 50000 || extra === 75000, 25000: extra === 25000 || extra === 75000 } as Record<number, boolean>;
@@ -506,12 +569,12 @@ export default function WarRoom(props: {
   const padLive = !!onBlock && padId === onBlock.id;
   const bidIsBase = padLive ? padPrice <= R.base[onBlock!.cat] : !(lotIsThis && lot.current_bid != null);
   const bid = !onBlock ? 0 : padLive ? padPrice || R.base[onBlock.cat] : lotIsThis ? lot.current_bid ?? lot.base_price ?? R.base[onBlock.cat] : R.base[onBlock.cat];
-  const nextBid = padLive || bidIsBase ? bid : bid + bidStep(onBlock?.cat);
+  const nextBid = padLive || bidIsBase ? bid : Math.min(bid + bidStep(onBlock?.cat, R), props.league === "sdll" && bid < SLL2_OPEN_CAP ? SLL2_OPEN_CAP : Infinity);
   const rivals = onBlock
     ? teams
         .filter((t) => t.id !== myTeamId)
         .map((t) => ({ t, s: teamState.get(t.id)! }))
-        .filter(({ t, s }) => t.purse_total - s.spent >= nextBid && catRoom(s, onBlock.cat, onBlock.age))
+        .filter(({ t, s }) => t.purse_total - s.spent >= nextBid && catRoom(s, onBlock.cat, onBlock.age, onBlock.u35))
         .sort((a, b) => b.t.purse_total - b.s.spent - (a.t.purse_total - a.s.spent))
     : [];
   const alternatives = onBlock
@@ -530,13 +593,15 @@ export default function WarRoom(props: {
        `${p.bat_matches ?? 0}m ${p.runs ?? 0}r avg ${n(p.bat_avg)} sr ${n(p.bat_sr)}`,
        `${p.wickets ?? 0}w econ ${n(p.economy)}`,
        [p.deathSpec && "death", p.ppSpec && "powerplay", p.is_keeper && "keeper"].filter(Boolean).join("/") || "",
-       affordable(p) ? `base ${inr(R.base[p.cat])}` : "can't buy (slot full or over max safe bid)",
+       affordable(p) ? `base ${inr(R.base[p.cat])}` : "can't buy (no place left for his category, or over our max bid)",
        wish.has(p.id) ? "★ wishlist" : ""].filter(Boolean).join(" | ");
     const cats = (Object.keys(R.cap) as AuctionCategory[]).map((c) => `${catLabel(c)} ${me.cats[c]}/${R.cap[c]} (base ${inr(R.base[c])})`).join(", ");
     const pool = available.slice().sort(byIdx("overall_index")).slice(0, 150);
     return [
-      `Team: ${myTeam.name}. Purse left ${inr(purseLeft)} of ${inr(myTeam.purse_total)}; top-up still available ${inr(topUpsLeft)}. Max safe bid ${inr(maxSafe)} (keeps ${Math.max(0, stillNeed - 1)} slots at ${inr(R.base.B)}).`,
-      `Squad ${me.size} (min ${R.squadMin}, max ${R.squadMax}). Category slots: ${cats}.`,
+      `Team: ${myTeam.name}. Purse left ${inr(purseLeft)} of ${inr(myTeam.purse_total)}; top-up still available ${inr(topUpsLeft)}. Max bid now ${inr(sllMaxBid)} (SLL-2 rules: squad of 18 with exactly 2 Legends; keeps ${Math.max(0, sllPlaces - 1)} places at base, 15,000 pts a Legend and 20,000 pts any other; open bidding stops at 75,000 pts, sealed bids up to 1,50,000 pts).`,
+      props.league === "sdll"
+        ? `Squad ${me.size} of exactly ${R.squadMax}: Category A ${me.cats.A}/${R.cap.A} max, Legends ${me.cats.Special}/${R.cap.Special} exactly, under 35 ${me.u35}/${SLL2_U35_MAX} max, the rest Category B. Base A ${inr(R.base.A)}, B ${inr(R.base.B)}, Legend ${inr(R.base.Special)}; open bidding stops at ${inr(SLL2_OPEN_CAP)}, then one sealed bid up to ${inr(R.maxBid)}.`
+        : `Squad ${me.size} (min ${R.squadMin}, max ${R.squadMax}). Category slots: ${cats}.`,
       `Our squad:\n${mine.map((p) => `- ${p.full_name} | ${cl(p)} | ${p.primary_role ?? "-"} | ${inr(p.sold_price ?? 0)}`).join("\n") || "- none yet"}`,
       `Squad gaps:\n${needs.map((x) => `- ${x.label}: have ${x.have} of ${x.target}${x.picks.length ? `; best affordable: ${x.picks.map((p) => p.full_name).join(", ")}` : ""}`).join("\n")}`,
       onBlock
@@ -569,14 +634,14 @@ export default function WarRoom(props: {
   const verdict = useMemo(() => {
     const p = onBlock ? ratedById.get(onBlock.id) : null;
     if (!p || p.team_id) return null;
-    const rivalCaps = rivals.map(({ t, s }) => Math.max(0, t.purse_total - s.spent - Math.max(0, R.squadMin - s.size - 1) * R.base.B));
+    const rivalCaps = rivals.map(({ t, s }) => props.league === "sdll" ? maxFor(s, t.purse_total - s.spent, onBlock!.cat) : Math.max(0, t.purse_total - s.spent - Math.max(0, R.squadMin - s.size - 1) * R.base.B));
     return {
       p,
       v: liveVerdict(
         p,
         nextBid,
         { rated, mine: rated.filter((r) => r.team_id === myTeamId), purseLeft, rules: planRules, going, rejected },
-        { maxSafe, slotOpen: catRoom(me, onBlock!.cat, onBlock!.age), gaps: fills, rivalCaps },
+        { maxSafe: maxForCat(onBlock!.cat), slotOpen: catRoom(me, onBlock!.cat, onBlock!.age, onBlock!.u35), gaps: fills, rivalCaps },
       ),
     };
   }, [onBlock?.id, nextBid, rated, myTeamId, purseLeft, maxSafe, going.size, rejected.size]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -620,7 +685,7 @@ export default function WarRoom(props: {
   const catRow: [AuctionCategory, string][] =
     props.league === "uscl"
       ? [["A+", "plays ≤2"], ["A", `plays ≤${aPlus >= 2 ? 3 : aPlus === 1 ? 5 : 6}`], ["B", `need ${aPlus >= 2 ? 7 : 6}+`], ["Special", "plays 1"]]
-      : [["A", `max ${R.cap.A}`], ["B", `max ${R.cap.B}`], ["Special", `max ${R.cap.Special}`]];
+      : [["A", `max ${R.cap.A}`], ["B", "rest of 18"], ["Special", `exactly ${R.cap.Special}`]];
 
   return (
     <div className="mx-auto w-full max-w-[1280px]">
@@ -650,201 +715,39 @@ export default function WarRoom(props: {
         </div>
       </div>
 
-      {props.canRecord && (
-        <section className="mt-4 rounded-[16px] border-2 border-red/40 bg-surface p-3 shadow-[var(--elev-sm)] sm:p-4">
-          <div className="flex items-center justify-between gap-2">
-            <p className="eyebrow">Auction pad</p>
-            {saving && <span className="text-xs text-muted">saving…</span>}
-          </div>
-          {!padId ? (
-            <div className="relative mt-2">
-              <input
-                className="input !py-3 text-base"
-                placeholder="Who's up? Type 2–3 letters of the name"
-                value={padQ}
-                onChange={(e) => setPadQ(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && padMatches[0]) callUp(padMatches[0]); }}
-                autoComplete="off"
-                enterKeyHint="go"
-              />
-              {padMatches.length > 0 && (
-                <ul className="absolute z-30 mt-1 w-full overflow-hidden rounded-[12px] border border-line bg-surface shadow-lg">
-                  {padMatches.map((p) => (
-                    <li key={p.id}>
-                      <button type="button" onClick={() => callUp(p)} className="flex w-full items-center justify-between gap-2 px-3 py-3 text-left hover:bg-wash">
-                        <span className="font-medium">{p.full_name}{p.starDeath ? " ★D" : ""}{p.starPP ? " ★P" : ""}</span>
-                        <span className="tabular-nums shrink-0 text-xs text-muted">{cl(p)} · {p.primary_role ?? ""}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : (
-            <div className="mt-2 space-y-2">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="truncate text-lg font-semibold">{byId.get(padId)?.full_name}</p>
-                <button type="button" className="shrink-0 text-sm text-muted underline" onClick={() => { setPadId(null); boardClear(); }}>Unsold / clear</button>
-              </div>
-              {props.league === "uscl" && (
-                <div className="flex gap-1.5">
-                  {(["auction", "owner", "retained"] as const).map((k) => (
-                    <button
-                      key={k}
-                      type="button"
-                      className="pill h-11 flex-1 justify-center !px-2 !py-0 text-[0.8rem]"
-                      data-active={padKind === k}
-                      onClick={() => {
-                        setPadKind(k);
-                        const c = byId.get(padId)!.cat;
-                        setPadPrice(k === "retained" ? USCL_RETAIN[c] : k === "owner" ? USCL_OWNER[c] : R.base[c]);
-                      }}
-                    >
-                      {k === "auction" ? "Auction sale" : k === "owner" ? "Owner pick" : "Retained"}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-1.5">
-                <button type="button" className="pill h-11 min-w-0 justify-center !px-3 !py-0 text-[0.8rem]" data-active={padTeam === myTeamId} onClick={() => setPadTeam(myTeamId)}>
-                  <span className="truncate">Us · {teamName(myTeamId)}</span>
-                </button>
-                <div className="relative min-w-0">
-                  <select
-                    className="pill h-11 w-full min-w-0 appearance-none !py-0 !pl-4 !pr-9 text-[0.8rem] [&>option]:bg-white [&>option]:text-black"
-                    data-active={padTeam !== myTeamId}
-                    value={padTeam === myTeamId ? "" : padTeam}
-                    onChange={(e) => setPadTeam(e.target.value || myTeamId)}
-                    aria-label="Other team"
-                  >
-                    <option value="">Other team…</option>
-                    {teams.filter((t) => t.id !== myTeamId).map((t) => (
-                      <option key={t.id} value={t.id}>{t.name}</option>
-                    ))}
-                  </select>
-                  <span className={`pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs ${padTeam !== myTeamId ? "text-white" : "text-muted"}`}>▾</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-[minmax(7rem,1.4fr)_repeat(4,minmax(0,1fr))] gap-1.5">
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  className="input h-11 !py-0 text-center font-semibold tabular-nums"
-                  value={padPrice || ""}
-                  onChange={(e) => setPadPrice(Number(e.target.value) || 0)}
-                  aria-label="Price"
-                />
-                {(() => { const s = bidStep(byId.get(padId)?.cat); return [-s, s, 2 * s, 5 * s]; })().map((d) => (
-                  <button key={d} type="button" className="pill h-11 justify-center !px-1 !py-0 text-[0.8rem] tabular-nums" onClick={() => setPadPrice((v) => Math.max(0, v + d))}>
-                    {d > 0 ? "+" : "−"}{Math.abs(d) / 1000}K
-                  </button>
-                ))}
-              </div>
-              <button type="button" disabled={saving || !padPrice} onClick={sell} className="btn-accent h-12 w-full justify-center !py-0 text-base disabled:opacity-60">
-                {padKind === "auction" ? "Sold to" : padKind === "owner" ? "Owner pick for" : "Retained by"} {teamName(padTeam)} · {inr(padPrice)}
-              </button>
-            </div>
-          )}
-          {padMsg && <p className={`mt-2 text-sm ${padMsg.bad ? "text-red" : "text-up"}`}>{padMsg.text}</p>}
-          {props.league === "uscl" && <UsclMatch />}
-          {!padId && props.league === "uscl" && (() => {
-            const t = teams.find((x) => x.id === topTeam) ?? null;
-            const taken = t ? topUpsTaken(t) : null;
-            return (
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3 text-sm">
-                <span className="text-muted">Top-up:</span>
-                <select className="input !w-auto !py-1.5 text-sm" value={topTeam} onChange={(e) => setTopTeam(e.target.value)} aria-label="Top-up team">
-                  <option value="">Pick a team…</option>
-                  {teams.map((x) => (
-                    <option key={x.id} value={x.id}>{x.id === myTeamId ? `Us · ${x.name}` : x.name}</option>
-                  ))}
-                </select>
-                {t && taken &&
-                  USCL_PURSE.topUps.map((a) =>
-                    taken[a] ? (
-                      <button key={a} type="button" disabled={saving} className="pill !px-3 !py-1.5 !text-muted" title="Undo this top-up" onClick={() => topUp(t.id, -a)}>
-                        −{inr(a)}
-                      </button>
-                    ) : (
-                      <button key={a} type="button" disabled={saving} className="pill !px-3 !py-1.5" onClick={() => topUp(t.id, a)}>
-                        +{inr(a)}
-                      </button>
-                    ),
-                  )}
-                {t && (
-                  <span className="text-xs text-muted">
-                    purse {inr(t.purse_total)}
-                    {taken && (taken[50000] || taken[25000]) ? ` · taken: ${USCL_PURSE.topUps.filter((a) => taken[a]).map((a) => inr(a)).join(" + ")}` : " · no top-ups yet"}
-                  </span>
-                )}
-              </div>
-            );
-          })()}
-          {lastSale && !padId && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-sm">
-              <button type="button" disabled={saving} onClick={undoLast} className="pill !px-3 !py-1.5">↶ Undo last</button>
-              {props.league === "uscl" &&
-                lastSale.kind === "auction" &&
-                !rtmCall &&
-                rtmThreats(rtm, lastSale.teamId).map((fid) => (
-                  <button key={fid} type="button" disabled={saving} onClick={() => setRtmCall({ fid, price: lastSale.price })} className="pill !px-3 !py-1.5" title="This franchise calls its Right to Match">
-                    RTM called: {teamName(fid)}
-                  </button>
-                ))}
-              {rtmCall && (
-                <div className="mt-1 w-full rounded-[10px] border p-2.5" style={{ borderColor: "var(--gold-line)", background: "var(--gold-fill)" }}>
-                  <p className="text-[0.8rem] text-muted">
-                    <strong className="text-ink">{teamName(rtmCall.fid)}</strong> called RTM. {teamName(lastSale.teamId)} may raise its bid once — set the revised bid:
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    <span className="num text-lg font-semibold tabular-nums">{inr(rtmCall.price)}</span>
-                    {(() => { const st = bidStep(byId.get(lastSale.id)?.cat); return [-st, st, 2 * st, 5 * st]; })().map((d) => (
-                      <button key={d} type="button" disabled={saving || rtmCall.price + d < lastSale.price} className="pill !px-2.5 !py-1" onClick={() => setRtmCall({ ...rtmCall, price: rtmCall.price + d })}>
-                        {d > 0 ? "+" : "−"}{inr(Math.abs(d))}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    <button type="button" disabled={saving} onClick={rtmMatched} className="btn-accent !px-3 !py-1.5 text-sm">Matched → {teamName(rtmCall.fid)}</button>
-                    <button type="button" disabled={saving} onClick={rtmDeclined} className="pill !px-3 !py-1.5">Declined → stays {teamName(lastSale.teamId)}</button>
-                    <button type="button" disabled={saving} onClick={() => setRtmCall(null)} className="pill !px-3 !py-1.5">Cancel</button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-      )}
+      {/* Auction pad removed from the War Room (18 Dec 2026): the hall records sales on its own pad. */}
 
       {/* tiles */}
       {/* money first (two big tiles), then squad + the four category slots in one compact row */}
       <section className="mt-4 grid gap-2 lg:grid-cols-[2fr_5fr]">
-        <div className="grid grid-cols-2 gap-2">
-          <Tile k="Purse left" v={inr(purseLeft)} sub={`of ${inr(myTeam.purse_total)}${topUpsLeft ? ` · +${inr(topUpsLeft)} top-ups available` : ""}`} strong />
-          <Tile k="Max safe bid" v={inr(maxSafe)} sub={`keeps ${Math.max(0, stillNeed - 1)} slots at ${inr(R.base.B)}${topUpsLeft ? ` · ${inr(maxSafe + topUpsLeft)} with top-ups` : ""}`} strong />
+        <div className="grid gap-2">
+          <PurseCard left={purseLeft} total={myTeam.purse_total} maxBid={sllMaxBid} places={sllPlaces} legendsNeeded={sllLegendsNeed} topUp={topUpsLeft} />
         </div>
         <div className={`grid gap-2 ${props.league === "uscl" ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-5"}`}>
-          <Tile k="Squad" v={`${me.size}`} sub={`${R.squadMin}–${R.squadMax}`} compact />
+          <Tile k="Squad" v={`${me.size}`} sub={R.squadMin === R.squadMax ? `of ${R.squadMax}` : `${R.squadMin}–${R.squadMax}`} compact />
+          {props.league === "sdll" && <Tile k="Under 35" v={`${me.u35}`} sub={`max ${SLL2_U35_MAX}`} warn={me.u35 >= SLL2_U35_MAX} compact />}
           {props.league === "uscl" && (
             <Tile k="Age 31–34" v={`${me.band}`} sub={`max ${USCL_AGE_BAND.buyMax}`} warn={me.band >= USCL_AGE_BAND.buyMax} compact />
           )}
           {catRow.map(([c, rule]) => (
-            <Tile key={c} k={catLabel(c)} v={`${me.cats[c]}`} sub={rule} warn={props.league === "uscl" ? c === "B" && me.cats.B < (me.cats["A+"] >= 2 ? 7 : 6) && R.squadMax - me.size <= (me.cats["A+"] >= 2 ? 7 : 6) - me.cats.B : !catRoom(me, c) && c !== "B"} compact />
+            <Tile key={c} k={catLabel(c)} v={`${me.cats[c]}`} sub={rule} warn={props.league === "uscl" ? c === "B" && me.cats.B < (me.cats["A+"] >= 2 ? 7 : 6) && R.squadMax - me.size <= (me.cats["A+"] >= 2 ? 7 : 6) - me.cats.B : props.league === "sdll" ? c === "A" && me.cats.A >= R.cap.A : !catRoom(me, c) && c !== "B"} compact />
           ))}
         </div>
       </section>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-        {/* on the block */}
-        <section className="order-1 flex flex-col rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
-          <p className="mb-3 border-b border-line pb-2.5 text-center text-[0.75rem] leading-snug text-muted">
-            <span className="block font-semibold text-[#FF7A00] sm:inline">✦ Player intelligence by CricVideos AI</span>
-            <span className="block text-faint sm:inline"><span className="hidden sm:inline"> — </span>Stats, phases &amp; clips in one view.</span>
+      {/* On the block: one horizontal band so everything is in view at once (18 Dec 2026 mockup): the player
+          (twice as wide), the bid and verdict, his numbers, and who to turn to if we lose him — equal boxes. */}
+      <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line pb-2.5">
+          <p className="eyebrow !text-red">● On the block</p>
+          <p className="text-[0.72rem] leading-snug text-muted">
+            <span className="font-semibold text-[#FF7A00]">✦ Player intelligence by CricVideos AI</span> · estimates from top-league and Ball Library records, private to your team
           </p>
-          <p className="eyebrow">On the block</p>
+        </div>
+        <div className="mt-3 grid items-stretch gap-2.5 sm:gap-3 md:grid-cols-2 xl:grid-cols-[2.2fr_1.25fr_1.45fr_1fr]">
           {!onBlock ? (
             // empty block: our crest (USCL's if the team has none) fills the card instead of a blank space
-            <div className="flex flex-1 flex-col items-center gap-3 pb-4 pt-3 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-[12px] border border-line bg-wash px-4 pb-4 pt-3 text-center md:col-span-2">
               {props.league === "uscl" && (
                 <div className="mb-1 flex w-full items-center justify-center gap-5 border-b border-line pb-3">
                   <Image src={usclCrest} alt="USCL — Urban Sports Champions League" className="h-16 w-auto" sizes="60px" />
@@ -863,7 +766,7 @@ export default function WarRoom(props: {
               <p className="font-display text-2xl leading-tight">{myTeam.name}</p>
               <p className="max-w-xs text-sm text-muted">Waiting for the next player — he appears here the moment he&apos;s put up.</p>
               <p className="text-xs tabular-nums text-muted">
-                Squad {me.size}/{R.squadMin}–{R.squadMax} · Purse left <b className="text-ink">{inr(purseLeft)}</b> · Max safe bid <b className="text-ink">{inr(maxSafe)}</b>
+                Squad {me.size}/{R.squadMax} · Purse left <b className="text-ink">{inr(purseLeft)}</b> · Max bid <b className="text-ink">{inr(maxSafe)}</b>
               </p>
               {/* the rest of the card: a quiet read of where the squad stands */}
               <div className="mt-8 w-full max-w-md border-t border-line pt-6 text-left text-[0.8rem] leading-relaxed text-muted">
@@ -880,7 +783,7 @@ export default function WarRoom(props: {
                     ))}
                 </ul>
                 <p className="mt-3 text-center">
-                  {stillNeed > 0 ? <>Need <b className="text-ink">{stillNeed} more</b> to reach {R.squadMin}</> : <>Minimum squad reached</>} · room for up to {Math.max(0, R.squadMax - me.size)}
+                  {stillNeed > 0 ? <>Need <b className="text-ink">{stillNeed} more</b> to reach {R.squadMin}</> : <>Squad complete</>}{R.squadMax > R.squadMin && <> · room for up to {Math.max(0, R.squadMax - me.size)}</>}
                   {props.league === "uscl" && <> · age 31–34: {me.band}/{USCL_AGE_BAND.buyMax}</>}
                 </p>
                 {needs.some((n) => n.have < n.target) && (
@@ -891,161 +794,231 @@ export default function WarRoom(props: {
               </div>
             </div>
           ) : (
-            <div className="mt-3">
-              <div className="flex flex-wrap gap-x-4 gap-y-3">
-                <PlayerPhoto src={onBlock.photo_url} name={onBlock.full_name} className="h-24 w-20 shrink-0 rounded-[10px] sm:h-28 sm:w-24" sizes="96px" />
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-2xl leading-tight sm:text-3xl">{onBlock.full_name}</h2>
-                  <Chips p={onBlock} />
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <button type="button" onClick={() => toggleWish(onBlock.id)} className={`pill !px-3 !py-1.5 text-[0.8rem] ${wish.has(onBlock.id) ? "!border-[var(--gold-line)] !text-gold" : ""}`}>
-                      {wish.has(onBlock.id) ? "★ On your wishlist" : "☆ Add to wishlist"}
-                    </button>
-                    {onBlock.clips && (
-                      <a href={onBlock.clips} target="_blank" rel="noopener noreferrer" className="pill !border-red !px-3 !py-1.5 text-[0.8rem] !text-red">
-                        ▶ Open in Ball Library ↗
-                      </a>
+            <>
+              {/* the player */}
+              {/* phones: photo beside the name, then SPI, gaps and buttons across the full width;
+                  wider: the photo runs down the left and everything else sits beside it */}
+              <div className="min-w-0 rounded-[12px] border border-line bg-wash p-3.5 sm:p-4 md:col-span-2 xl:col-span-1 flex flex-col">
+                <div className="mb-3 grid grid-cols-[84px_minmax(0,1fr)] gap-x-3 gap-y-3 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-x-4">
+                  <PlayerPhoto src={onBlock.photo_url} name={onBlock.full_name} className="h-[105px] w-[84px] rounded-[10px] sm:row-span-2 sm:h-[150px] sm:w-[120px]" sizes="120px" />
+                  <div className="min-w-0 self-center sm:self-start">
+                    <h2 className="break-words text-[1.7rem] leading-[0.95] sm:text-[2.6rem]">{onBlock.full_name}</h2>
+                    <Chips p={onBlock} />
+                  </div>
+                  <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+                    {onBlock.spi && (
+                      <div className="flex items-center gap-4 rounded-[10px] border border-line bg-surface px-3 py-2.5">
+                        <div className="shrink-0 text-center">
+                          <p className="label-mono">SPI</p>
+                          <p className="font-display text-3xl font-bold leading-none tabular-nums">{onBlock.spi.score}</p>
+                          {onBlock.spi.rank != null && <p className="mt-0.5 text-[0.66rem] text-muted">rank {onBlock.spi.rank}</p>}
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                          {([["Batting", onBlock.spi.bat], ["Bowling", onBlock.spi.bowl], ["Fielding", onBlock.spi.fld]] as const).map(([k, v]) => (
+                            <div key={k} className="grid grid-cols-[4rem_minmax(0,1fr)_2.25rem] items-center gap-2 text-[0.75rem]">
+                              <span className="text-muted">{k}</span>
+                              <span className="h-1.5 overflow-hidden rounded-full bg-wash"><span className="block h-full rounded-full bg-ink" style={{ width: `${Math.max(0, Math.min(100, v ?? 0))}%` }} /></span>
+                              <b className="text-right font-semibold tabular-nums">{v ?? "—"}</b>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     )}
+                    {fills.length > 0 && (
+                      <p className="mt-2 text-[0.8rem]"><span className="text-muted">Fills our gaps:</span> <b className="font-semibold text-up">{fills.join(" · ")}</b></p>
+                    )}
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                      <button type="button" onClick={() => toggleWish(onBlock.id)} className={`pill !px-3 !py-1.5 text-[0.8rem] ${wish.has(onBlock.id) ? "!border-[var(--gold-line)] !text-gold" : ""}`}>
+                        {wish.has(onBlock.id) ? "★ On your wishlist" : "☆ Add to wishlist"}
+                      </button>
+                      {onBlock.clips && (
+                        <a href={onBlock.clips} target="_blank" rel="noopener noreferrer" className="pill !border-red !px-3 !py-1.5 text-[0.8rem] !text-red">
+                          ▶ Ball Library ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-                {/* phones: its own full-width row under the name; wider: right column */}
-                <div className="flex w-full items-end justify-between gap-3 rounded-[10px] bg-wash px-3.5 py-2.5 sm:block sm:w-auto sm:shrink-0 sm:bg-transparent sm:p-0 sm:text-right">
-                  <div>
-                    <p className="label-mono">{bidIsBase ? "Base" : "Current bid"}</p>
-                    <p className="mt-1 font-display text-3xl leading-none text-red sm:text-4xl">{inr(bid)}</p>
-                  </div>
-                  <p className={`text-right text-sm font-medium leading-snug sm:mt-1.5 ${nextBid <= maxSafe ? "text-up" : "text-red"}`}>
-                    {nextBid <= maxSafe ? `We can go to ${inr(maxSafe)}` : "Beyond our safe limit"}
-                  </p>
+                {/* his numbers, folded into the player box: six career numbers, then the three phase economies */}
+                <div className="mt-auto border-t border-line pt-3">
+                  <StatGrid p={onBlock} tiles />
                 </div>
               </div>
 
-              <StatGrid p={onBlock} />
-              {verdict && <DecisionCard p={verdict.p} v={verdict.v} />}
-
-              {fills.length > 0 && (
-                <p className="mt-3 rounded-[10px] bg-[color-mix(in_srgb,var(--up)_10%,transparent)] px-3 py-2 text-sm text-up">
-                  Fills our gap: <strong>{fills.join(" · ")}</strong>
-                </p>
-              )}
-              {!catRoom(me, onBlock.cat, onBlock.age) && (
-                <p className="mt-3 rounded-[10px] bg-[color-mix(in_srgb,var(--red)_8%,transparent)] px-3 py-2 text-sm text-red-deep">
-                  {props.league === "uscl"
-                    ? me.size >= R.squadMax
-                      ? `Our squad is full (${R.squadMax}).`
-                      : `Age ${onBlock.age}: we already have ${USCL_AGE_BAND.buyMax} players aged 31–34 — the rulebook allows no more.`
-                    : `We have no ${cl(onBlock)} slot left for him.`}
-                </p>
-              )}
-
-              {props.league === "uscl" && threats.length > 0 && (
-                <div className="mt-3 rounded-[10px] border border-line px-3 py-2 text-sm">
-                  <p>
-                    <strong>RTM risk:</strong> if we win him, {threats.filter((x) => x.left >= bid).length} franchise{threats.filter((x) => x.left >= bid).length === 1 ? "" : "s"} can still take him by RTM.{" "}
-                    We get one revised bid — a franchise can&apos;t match beyond its purse.
-                  </p>
-                  <p className="tabular-nums mt-1 text-[0.78rem] text-muted">
-                    {threats.map((x) => `${x.t.name} ${inr(x.left)}`).join(" · ")}
+              {/* the bid and the verdict */}
+              <div className="min-w-0 rounded-[12px] border border-line bg-wash p-3.5 sm:p-4 flex flex-col gap-2">
+                <div>
+                  <p className="label-mono">{bidIsBase ? "Base" : "Current bid"}</p>
+                  <p className="mt-1 font-display text-4xl leading-none text-red tabular-nums">{inr(bid)}</p>
+                  <p className={`mt-1.5 text-sm font-medium leading-snug ${nextBid <= maxForCat(onBlock.cat) ? "text-up" : "text-red"}`}>
+                    {nextBid <= maxForCat(onBlock.cat) ? `We can go to ${inr(maxForCat(onBlock.cat))}${props.league === "sdll" && maxForCat(onBlock.cat) > SLL2_OPEN_CAP ? " (sealed bid past 75,000)" : ""}` : "Beyond our safe limit"}
                   </p>
                 </div>
-              )}
-
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <p className="label-mono">Can still bid ({rivals.length})</p>
-                  <ul className="mt-2 space-y-1 text-sm">
-                    {rivals.slice(0, 6).map(({ t, s }) => (
-                      <li key={t.id} className="flex justify-between gap-2">
-                        <span className="truncate">{t.name}</span>
-                        <span className="tabular-nums text-muted">{inr(t.purse_total - s.spent)}</span>
-                      </li>
-                    ))}
-                    {rivals.length === 0 && <li className="text-muted">No other team can afford the next bid.</li>}
-                  </ul>
-                </div>
-                <div>
-                  <p className="label-mono">If we lose him</p>
-                  <ul className="mt-2 space-y-1.5 text-sm">
-                    {alternatives.map((p) => (
-                      <li key={p.id} className="flex items-center justify-between gap-2">
-                        <span className="truncate">{p.full_name}</span>
-                        <span className="tabular-nums shrink-0 text-muted">{cl(p)} · {num(p.overall_index)}</span>
-                      </li>
-                    ))}
-                    {alternatives.length === 0 && <li className="text-muted">No similar player left that we can afford.</li>}
-                  </ul>
-                </div>
+                {!catRoom(me, onBlock.cat, onBlock.age, onBlock.u35) && (
+                  <p className="rounded-[10px] bg-[color-mix(in_srgb,var(--red)_8%,transparent)] px-3 py-2 text-sm text-red-deep">
+                    {props.league === "uscl"
+                      ? me.size >= R.squadMax
+                        ? `Our squad is full (${R.squadMax}).`
+                        : `Age ${onBlock.age}: we already have ${USCL_AGE_BAND.buyMax} players aged 31–34 — the rulebook allows no more.`
+                      : props.league === "sdll"
+                        ? me.size >= R.squadMax
+                          ? `Our squad is full (${R.squadMax}).`
+                          : onBlock.u35 && me.u35 >= SLL2_U35_MAX
+                            ? `He is under 35 and we already have ${SLL2_U35_MAX} under 35.`
+                            : onBlock.cat === "A" && me.cats.A >= R.cap.A
+                              ? `We already have ${R.cap.A} from Category A.`
+                              : onBlock.cat === "Special"
+                                ? `We already have our ${R.cap.Special} Legends.`
+                                : `The places left are needed for our ${R.cap.Special} Legends.`
+                        : `We have no ${cl(onBlock)} slot left for him.`}
+                  </p>
+                )}
+                {verdict && <div className="mt-auto [&>*]:mt-0"><DecisionCard p={verdict.p} v={verdict.v} /></div>}
               </div>
-            </div>
+
+            </>
           )}
-        </section>
+              {/* what we need next: sits in the band where the numbers used to be (18 Dec 2026) */}
+              {/* on a laptop the list scrolls inside the box, so the band keeps the height of the player and bid boxes */}
+              <div className={`relative min-w-0 overflow-hidden rounded-[12px] border border-line bg-wash ${onBlock ? "xl:min-h-[22rem]" : "md:col-span-2"}`}>
+                <div className={`p-3.5 sm:p-4 ${onBlock ? "xl:absolute xl:inset-0 xl:overflow-y-auto xl:overscroll-contain" : ""}`}>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="label-mono">What we need next</p>
+                <p className="text-[0.66rem] text-faint">tap a row for options</p>
+              </div>
+    
+              <ul className="mt-1 divide-y divide-line">
+                {needs.map((n) => {
+                  const done = n.have >= n.target;
+                  return (
+                    <li key={n.key} className="py-2">
+                      <button type="button" onClick={() => askPool(n.q)} className="group -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-[10px] px-2 py-1 text-left transition hover:bg-wash">
+                        <span className="min-w-0">
+                          <span className="font-medium group-hover:text-red-deep">{n.label}</span>
+                          <span className="ml-2 text-[0.75rem] tabular-nums text-muted">
+                            {n.left} left{n.left ? ` · ${n.canBuy} we can afford` : ""}
+                          </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          <span className="flex gap-0.5" aria-label={`${n.have} of ${n.target}`}>
+                            {Array.from({ length: n.target }, (_, i) => (
+                              <span key={i} className="h-2 w-2 rounded-full" style={{ background: i < n.have ? (done ? "var(--up)" : "var(--red)") : "var(--line2)" }} />
+                            ))}
+                          </span>
+                          <span className={`tabular-nums text-sm ${done ? "text-up" : "text-red"}`}>{n.have}/{n.target}{done ? " ✓" : ""}</span>
+                          <span className="text-muted group-hover:text-red-deep">›</span>
+                        </span>
+                      </button>
+                      {n.picks.length > 0 && (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {n.picks.map((p) => (
+                            <button key={p.id} type="button" onClick={() => setViewId(p.id)} className="rounded-full border border-line bg-surface px-2.5 py-1 text-[0.78rem] transition hover:border-red" title="Open profile">
+                              {wish.has(p.id) && <span className="text-gold">★ </span>}
+                              <span className="text-ink">{p.full_name}</span> <span className="tabular-nums text-muted">{cl(p)}{phaseHint(p, n.key)}</span>
+                              {p.doubt.length > 0 && <span className="ml-1 text-[#b7791f]" title={`Self-reported, looks doubtful: ${p.doubt.join(", ")}`}>⚠</span>}
+                            </button>
+                          ))}
+                          {n.canBuy > n.picks.length && (
+                            <button type="button" onClick={() => askPool(`affordable ${n.q}`)} className="rounded-full px-2.5 py-1 text-[0.78rem] text-red-deep hover:underline">
+                              +{n.canBuy - n.picks.length} more →
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-2 text-[0.66rem] leading-snug text-faint">
+                ★ phase stars: top 10 by economy in {PHASES.matches} top-league matches. Suggestions are players still available that fit our category slots and our max safe bid.
+              </p>
+                </div>
+              </div>
+          {onBlock && (
+            <>
+              {/* if we lose him */}
+              <div className="min-w-0 rounded-[12px] border border-line bg-wash p-3.5 sm:p-4">
+                <p className="label-mono">If we lose him</p>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {alternatives.map((p) => (
+                    <li key={p.id}>
+                      <button type="button" onClick={() => setViewId(p.id)} className="flex w-full items-center justify-between gap-2 rounded-[8px] bg-surface px-2.5 py-2 text-left hover:ring-1 hover:ring-line" title="Open profile">
+                        <span className="min-w-0"><span className="block truncate font-medium">{p.full_name}</span><span className="block truncate text-[0.72rem] text-muted">{cl(p)} · {p.primary_role ?? ""}</span></span>
+                        <span className="font-display shrink-0 text-lg tabular-nums">{p.spi ? p.spi.score : num(p.overall_index)}</span>
+                      </button>
+                    </li>
+                  ))}
+                  {alternatives.length === 0 && <li className="text-muted">No similar player left that we can afford.</li>}
+                </ul>
+              </div>
+            </>
+          )}
+        </div>
+        {onBlock && props.league === "uscl" && threats.length > 0 && (
+              <div className="mt-3 rounded-[10px] border border-line px-3 py-2 text-sm">
+                <p>
+                  <strong>RTM risk:</strong> if we win him, {threats.filter((x) => x.left >= bid).length} franchise{threats.filter((x) => x.left >= bid).length === 1 ? "" : "s"} can still take him by RTM.{" "}
+                  We get one revised bid — a franchise can&apos;t match beyond its purse.
+                </p>
+                <p className="tabular-nums mt-1 text-[0.78rem] text-muted">
+                  {threats.map((x) => `${x.t.name} ${inr(x.left)}`).join(" · ")}
+                </p>
+              </div>
+        )}
+      </section>
 
         {/* Ball Library for the player on the block: right under the block card on
             phones, its own full-width row on laptops (the library goes two-column there) */}
         {onBlock && props.league === "uscl" && (
-          <div className="order-2 lg:order-3 lg:col-span-2 [&>div]:mt-0">
+          <div className="mt-5 [&>div]:mt-0">
             <LibraryPanel key={onBlock.id} name={onBlock.full_name} />
           </div>
         )}
 
-        {/* needs */}
-        <section className="order-3 lg:order-2 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
-          <p className="mb-3 border-b border-line pb-2.5 text-center text-[0.75rem] leading-snug text-muted">
-            <span className="block font-semibold text-[#FF7A00] sm:inline">✦ Suggestions powered by CricVideos AI</span>
-            <span className="block text-faint sm:inline"><span className="hidden sm:inline"> — </span>Every ball read, every gap spotted.</span>
-          </p>
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="eyebrow">What we need next</p>
-            <p className="text-[0.7rem] text-faint">tap a row for every option</p>
-          </div>
+      {/* our squad */}
+      <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
+        <div className="flex items-baseline justify-between">
+          <p className="eyebrow">Our squad · {mine.length}{props.league === "sdll" ? ` / ${R.squadMax}` : ""}</p>
+          <p className="tabular-nums text-sm text-muted">spent {inr(me.spent)}</p>
+        </div>
+        <p className="mt-1 text-xs text-muted">Laid out like your Plan: the XII and the bench, with the SLL-2 rules check. Tap a player for his full profile.</p>
+        <SquadLayout
+          members={mine.map((p) => ({ id: p.id, name: p.full_name, role: p.primary_role, keeper: !!p.is_keeper, price: p.sold_price, acquired: p.acquired, note: cl(p), cat: p.cat, u35: p.u35 }))}
+          onOpen={setViewId}
+          rules={props.league === "sdll"}
+        />
+      </section>
 
-          <ul className="mt-2 divide-y divide-line">
-            {needs.map((n) => {
-              const done = n.have >= n.target;
-              return (
-                <li key={n.key} className="py-2">
-                  <button type="button" onClick={() => askPool(n.q)} className="group -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-[10px] px-2 py-1 text-left transition hover:bg-wash">
-                    <span className="min-w-0">
-                      <span className="font-medium group-hover:text-red-deep">{n.label}</span>
-                      <span className="ml-2 text-[0.75rem] tabular-nums text-muted">
-                        {n.left} left{n.left ? ` · ${n.canBuy} we can afford` : ""}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2">
-                      <span className="flex gap-0.5" aria-label={`${n.have} of ${n.target}`}>
-                        {Array.from({ length: n.target }, (_, i) => (
-                          <span key={i} className="h-2 w-2 rounded-full" style={{ background: i < n.have ? (done ? "var(--up)" : "var(--red)") : "var(--line2)" }} />
-                        ))}
-                      </span>
-                      <span className={`tabular-nums text-sm ${done ? "text-up" : "text-red"}`}>{n.have}/{n.target}{done ? " ✓" : ""}</span>
-                      <span className="text-muted group-hover:text-red-deep">›</span>
-                    </span>
+      {/* wishlist */}
+      <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="eyebrow">Our wishlist · {wish.size}</p>
+          <p className="text-xs text-muted">Only you see this list</p>
+        </div>
+        {wish.size === 0 ? (
+          <p className="mt-2 text-sm text-muted">Tap ☆ next to any player (pool, profile or on the block) to shortlist him here.</p>
+        ) : (
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {all
+              .filter((p) => wish.has(p.id))
+              .sort((a, b) => (a.team_id ? 1 : 0) - (b.team_id ? 1 : 0) || idxOf(b, "overall_index") - idxOf(a, "overall_index"))
+              .map((p) => (
+                <li key={p.id} className={`flex items-center gap-2 rounded-[10px] border border-line p-2 ${p.team_id ? "opacity-55" : ""} ${p.id === onBlock?.id ? "border-red bg-[color-mix(in_srgb,var(--red)_7%,transparent)]" : ""}`}>
+                  {star(p.id)}
+                  <button type="button" onClick={() => setViewId(p.id)} className="min-w-0 flex-1 text-left">
+                    <p className="truncate font-medium">{p.full_name}</p>
+                    <p className="truncate text-[0.72rem] text-muted">
+                      {p.team_id
+                        ? `Gone · ${p.team_id === myTeamId ? "ours" : teamName(p.team_id)} ${inr(p.sold_price)}`
+                        : [cl(p), p.tag, p.id === onBlock?.id ? "ON THE BLOCK" : affordable(p) ? null : "over our limit"].filter(Boolean).join(" · ")}
+                    </p>
                   </button>
-                  {n.picks.length > 0 && (
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {n.picks.map((p) => (
-                        <button key={p.id} type="button" onClick={() => setViewId(p.id)} className="rounded-full border border-line bg-surface px-2.5 py-1 text-[0.78rem] transition hover:border-red" title="Open profile">
-                          {wish.has(p.id) && <span className="text-gold">★ </span>}
-                          <span className="text-ink">{p.full_name}</span> <span className="tabular-nums text-muted">{cl(p)}{phaseHint(p, n.key)}</span>
-                          {p.doubt.length > 0 && <span className="ml-1 text-[#b7791f]" title={`Self-reported, looks doubtful: ${p.doubt.join(", ")}`}>⚠</span>}
-                        </button>
-                      ))}
-                      {n.canBuy > n.picks.length && (
-                        <button type="button" onClick={() => askPool(`affordable ${n.q}`)} className="rounded-full px-2.5 py-1 text-[0.78rem] text-red-deep hover:underline">
-                          +{n.canBuy - n.picks.length} more →
-                        </button>
-                      )}
-                    </div>
-                  )}
+                  <span className="shrink-0 font-display text-lg">{p.spi ? p.spi.score : num(p.overall_index)}</span>
                 </li>
-              );
-            })}
+              ))}
           </ul>
-          <p className="mt-3 text-[0.7rem] text-faint">
-            ★ phase stars: top 10 by economy in {PHASES.matches} top-league matches. Suggestions are players still available that fit our category slots and our max safe bid.
-          </p>
-        </section>
-      </div>
+        )}
+      </section>
 
       {props.league === "uscl" && (
         <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
@@ -1069,62 +1042,6 @@ export default function WarRoom(props: {
           )}
         </section>
       )}
-
-      {/* wishlist */}
-      <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="eyebrow">Our wishlist · {wish.size}</p>
-          <p className="text-xs text-muted">Only you see this list</p>
-        </div>
-        {wish.size === 0 ? (
-          <p className="mt-2 text-sm text-muted">Tap ☆ next to any player (pool, profile or on the block) to shortlist him here.</p>
-        ) : (
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {all
-              .filter((p) => wish.has(p.id))
-              .sort((a, b) => (a.team_id ? 1 : 0) - (b.team_id ? 1 : 0) || (b.overall_index ?? 0) - (a.overall_index ?? 0))
-              .map((p) => (
-                <li key={p.id} className={`flex items-center gap-2 rounded-[10px] border border-line p-2 ${p.team_id ? "opacity-55" : ""} ${p.id === onBlock?.id ? "border-red bg-[color-mix(in_srgb,var(--red)_7%,transparent)]" : ""}`}>
-                  {star(p.id)}
-                  <button type="button" onClick={() => setViewId(p.id)} className="min-w-0 flex-1 text-left">
-                    <p className="truncate font-medium">{p.full_name}</p>
-                    <p className="truncate text-[0.72rem] text-muted">
-                      {p.team_id
-                        ? `Gone · ${p.team_id === myTeamId ? "ours" : teamName(p.team_id)} ${inr(p.sold_price)}`
-                        : [cl(p), p.tag, p.id === onBlock?.id ? "ON THE BLOCK" : affordable(p) ? null : "over our limit"].filter(Boolean).join(" · ")}
-                    </p>
-                  </button>
-                  <span className="shrink-0 font-display text-lg">{num(p.overall_index)}</span>
-                </li>
-              ))}
-          </ul>
-        )}
-      </section>
-
-      {/* our squad */}
-      <section className="mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
-        <div className="flex items-baseline justify-between">
-          <p className="eyebrow">Our squad · {mine.length}</p>
-          <p className="tabular-nums text-sm text-muted">spent {inr(me.spent)}</p>
-        </div>
-        <p className="mt-1 text-xs text-muted">Tap a player for his full profile.</p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {mine
-            .sort((a, b) => (b.sold_price ?? 0) - (a.sold_price ?? 0))
-            .map((p) => (
-              <li key={p.id}>
-                <button type="button" onClick={() => setViewId(p.id)} className="flex w-full items-center gap-3 rounded-[10px] border border-line p-2 text-left transition hover:border-red/40 hover:bg-wash">
-                <PlayerPhoto src={p.photo_url} name={p.full_name} className="h-10 w-10 shrink-0 rounded-full" sizes="40px" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{p.full_name}</p>
-                  <p className="truncate text-[0.72rem] text-muted">{[cl(p), p.tag, p.acquired === "owner" ? "Owner" : p.acquired === "retained" ? "Retained" : p.acquired === "rtm" ? "RTM" : null].filter(Boolean).join(" · ")}</p>
-                </div>
-                <span className="tabular-nums text-sm">{inr(p.sold_price)}</span>
-                </button>
-              </li>
-            ))}
-        </ul>
-      </section>
 
       {/* pool */}
       <section id="pool" className="scroll-mt-4 mt-5 rounded-[16px] border border-line bg-surface p-4 shadow-[var(--elev-sm)]">
@@ -1200,8 +1117,8 @@ export default function WarRoom(props: {
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="font-display text-xl leading-none">{num(p.overall_index)}</p>
-                  <p className="label-mono mt-1">Index</p>
+                  <p className="font-display text-xl leading-none">{p.spi ? p.spi.score : num(p.overall_index)}</p>
+                  <p className="label-mono mt-1">{props.league === "sdll" ? "SPI" : "Index"}</p>
                 </div>
               </button>
             </li>
@@ -1211,7 +1128,7 @@ export default function WarRoom(props: {
           <table className="w-full min-w-[760px] text-sm">
             <thead>
               <tr className="text-left">
-                {["Player", "Cat", "Bowling", "Mat", "Runs", "Avg", "SR", "Wkts", "Econ", "PP econ", "Death econ", "Index", ""].map((h) => (
+                {["Player", "Cat", "Bowling", "Mat", "Runs", "Avg", "SR", "Wkts", "Econ", props.league === "sdll" ? "SPI" : "Index", ""].map((h) => (
                   <th key={h} className="label-mono border-b border-line px-2 py-2">{h}</th>
                 ))}
               </tr>
@@ -1235,9 +1152,7 @@ export default function WarRoom(props: {
                   <td className="tabular-nums px-2">{num(p.bat_sr)}</td>
                   <td className="tabular-nums px-2">{num(p.wickets)}</td>
                   <td className="tabular-nums px-2">{num(p.economy)}</td>
-                  <td className="tabular-nums px-2">{p.phase?.pp.balls ? `${p.phase.pp.econ} (${p.phase.pp.balls}b)` : "—"}</td>
-                  <td className="tabular-nums px-2">{p.phase?.death.balls ? `${p.phase.death.econ} (${p.phase.death.balls}b)` : "—"}</td>
-                  <td className="tabular-nums px-2 font-medium">{num(p.overall_index)}</td>
+                  <td className="tabular-nums px-2 font-medium">{p.spi ? p.spi.score : num(p.overall_index)}</td>
                   <td className="px-2">{p.clips && <a href={p.clips} target="_blank" rel="noopener noreferrer" className="text-red" title="Watch clips">▶</a>}</td>
                 </tr>
               ))}
@@ -1304,6 +1219,25 @@ const num = (v: number | null | undefined) => (v == null ? "—" : String(Math.r
 const phaseHint = (p: Enriched, key: string) =>
   key === "death" && p.phase?.death.econ != null ? ` · ${p.phase.death.econ}` : key === "pp" && p.phase?.pp.econ != null ? ` · ${p.phase.pp.econ}` : "";
 
+// Our purse and the most we can bid now, in one card (18 Dec 2026).
+function PurseCard({ left, total, maxBid, places, legendsNeeded, topUp }: { left: number; total: number; maxBid: number; places: number; legendsNeeded: number; topUp: number }) {
+  const n = (v: number) => Math.round(v).toLocaleString("en-IN");
+  return (
+    <div className="grid grid-cols-2 overflow-hidden rounded-[12px] border border-[#0b1630] bg-[#0b1630] text-white">
+      <div className="px-3.5 py-3 sm:px-4">
+        <p className="label-mono !text-white/60">Current purse</p>
+        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums sm:text-[2.3rem]">{n(left)} <span className="text-base text-white/60">pts</span></p>
+        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">of {n(total)} pts{topUp ? ` · +${n(topUp)} pts top-up open` : ""}</p>
+      </div>
+      <div className="border-l border-white/15 px-3.5 py-3 sm:px-4">
+        <p className="label-mono !text-white/60">Max bid</p>
+        <p className="mt-2 font-display text-[1.9rem] leading-none tabular-nums text-[#ff7a70] sm:text-[2.3rem]">{n(maxBid)} <span className="text-base text-white/60">pts</span></p>
+        <p className="mt-2 text-[0.72rem] leading-snug text-white/65">{places ? `keeps ${places - 1} place${places - 1 === 1 ? "" : "s"}${legendsNeeded ? ` (${legendsNeeded} Legend${legendsNeeded === 1 ? "" : "s"})` : ""} at base · open bids to 75,000, sealed to 1,50,000` : "squad full"}</p>
+      </div>
+    </div>
+  );
+}
+
 export function Tile({ k, v, sub, strong, warn, compact }: { k: string; v: string; sub?: string; strong?: boolean; warn?: boolean; compact?: boolean }) {
   const frame = warn ? "border-red/50 bg-[color-mix(in_srgb,var(--red)_6%,transparent)]" : "border-line bg-surface";
   if (compact)
@@ -1353,7 +1287,7 @@ const toneCls: Record<Tone, string> = { good: "text-up", ok: "text-[#b7791f]", p
 const hi = (v: number | null | undefined, good: number, ok: number): Tone | null => (v == null ? null : v >= good ? "good" : v >= ok ? "ok" : "poor");
 const lo = (v: number | null | undefined, good: number, ok: number): Tone | null => (v == null ? null : v <= good ? "good" : v <= ok ? "ok" : "poor");
 
-function StatGrid({ p }: { p: Enriched }) {
+function StatGrid({ p, tiles }: { p: Enriched; tiles?: boolean }) {
   const ph = p.phase;
   const cells: { k: string; v: string; tone?: Tone | null; key?: boolean }[] = [
     { k: "Mat", v: num(p.bat_matches) },
@@ -1372,6 +1306,25 @@ function StatGrid({ p }: { p: Enriched }) {
         .filter(([, s]) => s.balls > 0)
         .map(([k, s, g, o]) => ({ k, v: String(s.econ ?? "—"), sub: `${s.wkts}w · ${s.balls}b`, tone: lo(s.econ, g, o) }))
     : [];
+  // On the block (18 Dec 2026): nine equal tiles, 3 × 3 — the six career numbers, then the three phase economies.
+  if (tiles) {
+    const ph3 = (["PP", "Mid", "Death"] as const).map((k, i) => {
+      const x = ph ? [ph.pp, ph.mid, ph.death][i] : null;
+      const has = !!x && x.balls > 0;
+      return { k: `${k} econ`, v: has ? String(x!.econ ?? "—") : "—", sub: has ? `${x!.wkts}w · ${x!.balls}b` : "no data", tone: has ? lo(x!.econ, [7.5, 7, 9][i], [9, 8.5, 11][i]) : null };
+    });
+    return (
+      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+        {[...cells.map((c) => ({ ...c, sub: "" })), ...ph3].map((c, i) => (
+          <div key={c.k} className={`flex flex-col justify-center rounded-[8px] border border-line bg-surface px-1.5 py-1.5 text-center ${i >= 6 ? "sm:col-span-2" : ""}`}>
+            <p className="label-mono !text-[0.6rem]">{c.k}</p>
+            <p className={`font-display text-xl font-bold leading-tight tabular-nums ${c.tone ? toneCls[c.tone] : "text-ink"}`}>{c.v}</p>
+            {c.sub && <p className="text-[0.62rem] tabular-nums text-muted">{c.sub}</p>}
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="mt-4 space-y-2">
       <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">

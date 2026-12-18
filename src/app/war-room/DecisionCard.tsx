@@ -11,20 +11,19 @@ export default function DecisionCard({ p, v }: { p: Rated; v: Verdict }) {
   const delta = v.xiiWith - v.xiiWithout;
   return (
     <div className="mt-3 rounded-[12px] border border-line p-3">
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <div>
-          <p className="num text-lg font-semibold leading-tight">
-            {v.xiiWithout} → <span className={delta > 0 ? "text-up" : delta < 0 ? "text-red" : ""}>{v.xiiWith}</span>
-          </p>
-          <p className="text-[0.688rem] text-muted">Our XII, runs a match</p>
+      {/* one row per number: reads cleanly however narrow the box is (phone or the laptop band) */}
+      <div className="grid gap-1">
+        <div className="flex items-baseline justify-between gap-3 rounded-[8px] bg-surface px-2.5 py-1.5">
+          <span className="text-[0.72rem] text-muted">Our XII, runs a match</span>
+          <span className="num whitespace-nowrap text-[0.95rem] font-semibold">{v.xiiWithout} → <span className={delta > 0 ? "text-up" : delta < 0 ? "text-red" : ""}>{v.xiiWith}</span></span>
         </div>
-        <div>
-          <p className="num text-lg font-semibold leading-tight">{v.worth ? inr(v.ceiling) : "—"}</p>
-          <p className="text-[0.688rem] text-muted">Our ceiling</p>
+        <div className="flex items-baseline justify-between gap-3 rounded-[8px] bg-surface px-2.5 py-1.5">
+          <span className="text-[0.72rem] text-muted">Our ceiling</span>
+          <span className="num whitespace-nowrap text-[0.95rem] font-semibold">{v.worth ? inr(v.ceiling) : "—"}</span>
         </div>
-        <div>
-          <p className="num text-lg font-semibold leading-tight">{v.chance} in 10</p>
-          <p className="text-[0.688rem] text-muted">He ends up ours</p>
+        <div className="flex items-baseline justify-between gap-3 rounded-[8px] bg-surface px-2.5 py-1.5">
+          <span className="text-[0.72rem] text-muted">He ends up ours</span>
+          <span className="num whitespace-nowrap text-[0.95rem] font-semibold">{v.chance} in 10</span>
         </div>
       </div>
 

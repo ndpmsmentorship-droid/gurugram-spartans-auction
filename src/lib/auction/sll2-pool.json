@@ -1,0 +1,6836 @@
+{
+ "note": "SLL-2 locked pool from the hall (hall/data/pool.json, 18 Dec 2026): registration id -> hall player id (hid, the pid in hall sales), category (Special = Legend), under-35 flag, still to be auctioned, SPI (score, rank, batting / bowling / fielding). Regenerate if the hall pool changes. Players already on a team before the auction carry team (hall team name) and how (retained / owner). role, keeper, stats: the hall pool record, used for players with no portal stats row.",
+ "players": {
+  "ff97245a-5a15-4fc9-9899-2a7a10af5375": {
+   "hid": "c5a1a1839aed",
+   "name": "Rohit Rathi",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 762,
+    "rank": 1,
+    "bat": 73.9,
+    "bowl": 77.7,
+    "fld": 62.9
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 461,
+    "runs": 15564,
+    "avg": 49.3,
+    "sr": 174.3,
+    "wk": 613,
+    "econ": 6.2
+   }
+  },
+  "0cf4fd0c-53c1-4040-a82c-450210f2e1b0": {
+   "hid": "5faad3e51c78",
+   "name": "Piyush Arora",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 742,
+    "rank": 2,
+    "bat": 68.2,
+    "bowl": 77.5,
+    "fld": 48.6
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 1498,
+    "runs": 44316,
+    "avg": 46.3,
+    "sr": 163.6,
+    "wk": 1894,
+    "econ": 6.09
+   }
+  },
+  "45d7b8bf-f022-40d9-89ca-a2ba5721190a": {
+   "hid": "a26b92f41a46",
+   "name": "Rahul khanna",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 736,
+    "rank": 3,
+    "bat": 86.3,
+    "bowl": 29.8,
+    "fld": 58.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 492,
+    "runs": 20482,
+    "avg": 49.8,
+    "sr": 209,
+    "wk": 34,
+    "econ": 9.09
+   }
+  },
+  "dfdfd659-9b24-4d83-9123-975b3c12495a": {
+   "hid": "e39c4c6513a0",
+   "name": "Inder Yadav",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 732,
+    "rank": 4,
+    "bat": 77.8,
+    "bowl": 51.7,
+    "fld": 90.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 834,
+    "runs": 25861,
+    "avg": 46.9,
+    "sr": 191.9,
+    "wk": 632,
+    "econ": 7.61
+   }
+  },
+  "7c18910d-2a76-4a1f-beb9-b2ea6614f0d1": {
+   "hid": "5aad5b0ace96",
+   "name": "Nitin Yadav",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 732,
+    "rank": 5,
+    "bat": 80.6,
+    "bowl": 48.3,
+    "fld": 62.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 702,
+    "runs": 23543,
+    "avg": 45.3,
+    "sr": 204,
+    "wk": 415,
+    "econ": 8.11
+   }
+  },
+  "0832dd0a-3ba2-42a1-964b-4f1241d97fc8": {
+   "hid": "9b3da133feb2",
+   "name": "Vinay Chauhan",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 722,
+    "rank": 6,
+    "bat": 25.8,
+    "bowl": 87.3,
+    "fld": 30.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 331,
+    "runs": 560,
+    "avg": 7.9,
+    "sr": 98.9,
+    "wk": 565,
+    "econ": 6.03
+   }
+  },
+  "27adc37a-05d2-4a3f-8687-6cb619ece03d": {
+   "hid": "8f7cc39c80fb",
+   "name": "Harinder Shergill",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 709,
+    "rank": 7,
+    "bat": 77.6,
+    "bowl": 51.9,
+    "fld": 46.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 488,
+    "runs": 17642,
+    "avg": 42.6,
+    "sr": 189.7,
+    "wk": 308,
+    "econ": 8.11
+   }
+  },
+  "762add6d-ed8f-4f12-9ab0-117f53eed898": {
+   "hid": "f9e6af1d3b3c",
+   "name": "Vikram Tomar",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 700,
+    "rank": 8,
+    "bat": 73.1,
+    "bowl": 58.5,
+    "fld": 69.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 820,
+    "runs": 28354,
+    "avg": 50.2,
+    "sr": 174.3,
+    "wk": 830,
+    "econ": 7.35
+   }
+  },
+  "01133b4b-3719-4865-87dc-3de7d06cf3cc": {
+   "hid": "c38b24b9b771",
+   "name": "Abhishek sejwal",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 699,
+    "rank": 9,
+    "bat": 61.6,
+    "bowl": 72.7,
+    "fld": 61
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 372,
+    "runs": 5203,
+    "avg": 32.1,
+    "sr": 169.9,
+    "wk": 479,
+    "econ": 6.62
+   }
+  },
+  "76c69b9d-f4e1-4d98-bc28-3d9c3fcd6e08": {
+   "hid": "27f5df126664",
+   "name": "Ashish Dudi",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 698,
+    "rank": 10,
+    "bat": 38.4,
+    "bowl": 79.4,
+    "fld": 52.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 278,
+    "runs": 1509,
+    "avg": 19.4,
+    "sr": 120.1,
+    "wk": 418,
+    "econ": 6.41
+   }
+  },
+  "d67fd667-5e5c-4655-b0b6-b3ec9838a980": {
+   "hid": "ebcac4792300",
+   "name": "Anurag Narula",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 692,
+    "rank": 11,
+    "bat": 27.9,
+    "bowl": 82.5,
+    "fld": 34.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 423,
+    "runs": 233,
+    "avg": 25.9,
+    "sr": 69.4,
+    "wk": 576,
+    "econ": 5.77
+   }
+  },
+  "cd3c5859-9460-440b-a2d0-e94dac8d332e": {
+   "hid": "5457e0f63a8b",
+   "name": "Dheeraj Kumar",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 690,
+    "rank": 12,
+    "bat": 71.3,
+    "bowl": 38.4,
+    "fld": 39
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 590,
+    "runs": 22078,
+    "avg": 50.4,
+    "sr": 159.5,
+    "wk": 58,
+    "econ": 8.05
+   }
+  },
+  "29f8b75a-2839-455d-87f3-4d6182829841": {
+   "hid": "9de74e2340a6",
+   "name": "Vinesh Thakur",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 690,
+    "rank": 13,
+    "bat": 50,
+    "bowl": 74.7,
+    "fld": 59.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 526,
+    "runs": 5637,
+    "avg": 24.4,
+    "sr": 145,
+    "wk": 725,
+    "econ": 6.59
+   }
+  },
+  "dbee7027-79ec-476f-ab5a-f3cd4d695a6e": {
+   "hid": "4d99462f4d6e",
+   "name": "Jai Dhadwal",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 686,
+    "rank": 14,
+    "bat": 51.4,
+    "bowl": 74.3,
+    "fld": 52.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 411,
+    "runs": 6003,
+    "avg": 21.6,
+    "sr": 152.6,
+    "wk": 573,
+    "econ": 6.99
+   }
+  },
+  "48144cc6-8170-4a18-977c-349353be5b11": {
+   "hid": "57d28d7a0817",
+   "name": "Dheeraj Nasa",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 685,
+    "rank": 15,
+    "bat": 79.6,
+    "bowl": 33.7,
+    "fld": 41
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 590,
+    "runs": 19498,
+    "avg": 44,
+    "sr": 201.1,
+    "wk": 153,
+    "econ": 8.67
+   }
+  },
+  "a1788a51-4589-47b4-93f9-a10dd2765988": {
+   "hid": "293ab21e3640",
+   "name": "Lokesh Dahiya",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 685,
+    "rank": 16,
+    "bat": 71.2,
+    "bowl": 55.8,
+    "fld": 78.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 384,
+    "runs": 7889,
+    "avg": 35.9,
+    "sr": 192.5,
+    "wk": 354,
+    "econ": 7.57
+   }
+  },
+  "7f86f437-0835-4148-9bbf-6c95100f56c3": {
+   "hid": "f6e637d8e4d2",
+   "name": "Prateek Malhotra",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 684,
+    "rank": 17,
+    "bat": 72.3,
+    "bowl": 51.5,
+    "fld": 76.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 607,
+    "runs": 21371,
+    "avg": 70.1,
+    "sr": 154.2,
+    "wk": 432,
+    "econ": 7.43
+   }
+  },
+  "213e6325-8dc4-4e3c-9cc9-5692fc4cbc05": {
+   "hid": "ad94bd3d61ae",
+   "name": "Sunir Bhalla",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 681,
+    "rank": 18,
+    "bat": 44.4,
+    "bowl": 75.4,
+    "fld": 52.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 338,
+    "runs": 2555,
+    "avg": 16,
+    "sr": 141.3,
+    "wk": 485,
+    "econ": 6.87
+   }
+  },
+  "e6aba769-e8d1-490d-a60c-4cab00b778ad": {
+   "hid": "8957980868d4",
+   "name": "Sunil Godara",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 675,
+    "rank": 19,
+    "bat": 74.8,
+    "bowl": 46,
+    "fld": 43.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 842,
+    "runs": 27140,
+    "avg": 44.2,
+    "sr": 182.4,
+    "wk": 483,
+    "econ": 8
+   }
+  },
+  "aff86245-f694-47c4-b41a-b74b9576bd84": {
+   "hid": "615684366e07",
+   "name": "Viraj Gupta",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 675,
+    "rank": 20,
+    "bat": 68,
+    "bowl": 57.4,
+    "fld": 100
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 246,
+    "runs": 7682,
+    "avg": 46,
+    "sr": 166.4,
+    "wk": 232,
+    "econ": 7.14
+   }
+  },
+  "7cd54c83-48b9-409a-bb69-ec91d55edb3b": {
+   "hid": "79bd6a3d6361",
+   "name": "Neeraj Puri",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 668,
+    "rank": 21,
+    "bat": 28.5,
+    "bowl": 76.9,
+    "fld": 68.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 380,
+    "runs": 1814,
+    "avg": 18.3,
+    "sr": 92.4,
+    "wk": 601,
+    "econ": 7.18
+   }
+  },
+  "0176ae81-8fd5-4636-8940-f40cdedb4105": {
+   "hid": "00503fab4dc1",
+   "name": "Suraj K C",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 663,
+    "rank": 22,
+    "bat": 59.4,
+    "bowl": 25.7,
+    "fld": 45.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 408,
+    "runs": 8209,
+    "avg": 34.6,
+    "sr": 155.2,
+    "wk": 5,
+    "econ": 7.43
+   }
+  },
+  "6c216622-3f93-427b-b598-8f934873af0e": {
+   "hid": "a6ce151bf776",
+   "name": "Ratul Sharma",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 662,
+    "rank": 23,
+    "bat": 64.5,
+    "bowl": 67.5,
+    "fld": 53.5
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 415,
+    "runs": 13092,
+    "avg": 44.8,
+    "sr": 154.1,
+    "wk": 447,
+    "econ": 6.92
+   }
+  },
+  "e3b700af-8b7c-41cc-99db-71e08718ba36": {
+   "hid": "40eb35fd5cb0",
+   "name": "Manan Ahuja",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 660,
+    "rank": 24,
+    "bat": 69.2,
+    "bowl": 57,
+    "fld": 54.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 118,
+    "runs": 3898,
+    "avg": 37.1,
+    "sr": 180.4,
+    "wk": 119,
+    "econ": 7.98
+   }
+  },
+  "281d1e53-4aeb-4b13-9d4d-c30549470456": {
+   "hid": "e970a5ecbff9",
+   "name": "Rajat Sawhney",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 655,
+    "rank": 25,
+    "bat": 68.3,
+    "bowl": 54.8,
+    "fld": 66.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 415,
+    "runs": 12056,
+    "avg": 32.7,
+    "sr": 182.4,
+    "wk": 408,
+    "econ": 7.9
+   }
+  },
+  "5a499c36-a155-4ac2-860d-2f7c6b35d304": {
+   "hid": "3ab513ecee5c",
+   "name": "Dhananjay Rai",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 654,
+    "rank": 26,
+    "bat": 34.2,
+    "bowl": 75.6,
+    "fld": 36.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 529,
+    "runs": 1417,
+    "avg": 12.1,
+    "sr": 117.1,
+    "wk": 811,
+    "econ": 7.03
+   }
+  },
+  "45c373e9-fed7-4e3b-8595-8a7162608781": {
+   "hid": "8c5fbbdf13b7",
+   "name": "Rajbir",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 653,
+    "rank": 27,
+    "bat": 71.7,
+    "bowl": 42.7,
+    "fld": 58.1
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 519,
+    "runs": 16902,
+    "avg": 37.9,
+    "sr": 180.8,
+    "wk": 183,
+    "econ": 8
+   }
+  },
+  "a4c73390-347c-4cc9-b48a-eca10a0e1a61": {
+   "hid": "6c1b8f4be8f0",
+   "name": "Atul Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 650,
+    "rank": 28,
+    "bat": 27.8,
+    "bowl": 77.6,
+    "fld": 24
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 169,
+    "runs": 383,
+    "avg": 11.3,
+    "sr": 97.5,
+    "wk": 235,
+    "econ": 6.52
+   }
+  },
+  "89d647ef-c6b3-48f1-a9fc-59d122be2946": {
+   "hid": "aeb8eb6ff024",
+   "name": "Kartik singhal",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 649,
+    "rank": 29,
+    "bat": 67.2,
+    "bowl": 58,
+    "fld": 58.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 226,
+    "runs": 4856,
+    "avg": 33.7,
+    "sr": 186.8,
+    "wk": 190,
+    "econ": 7.14
+   }
+  },
+  "a8eea02d-1a8d-4d1c-98f8-5f5cc126f3fa": {
+   "hid": "1cc03bc0258b",
+   "name": "Vivek Gaur",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 648,
+    "rank": 30,
+    "bat": 36.9,
+    "bowl": 74.1,
+    "fld": 37.4
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 410,
+    "runs": 3118,
+    "avg": 18.9,
+    "sr": 120.2,
+    "wk": 596,
+    "econ": 6.99
+   }
+  },
+  "f812d358-9d39-46ce-810f-715d2e271e35": {
+   "hid": "3b0438434faa",
+   "name": "Gaurav Kumar",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 642,
+    "rank": 31,
+    "bat": 74.1,
+    "bowl": 30.2,
+    "fld": 51.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 471,
+    "runs": 12013,
+    "avg": 38,
+    "sr": 197.3,
+    "wk": 134,
+    "econ": 9.46
+   }
+  },
+  "62196ac5-9918-4eb2-afc0-1b4efd2dffcb": {
+   "hid": "fb4733f7b3ff",
+   "name": "Gurdeep singh",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 636,
+    "rank": 32,
+    "bat": 33.9,
+    "bowl": 72.9,
+    "fld": 42.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 446,
+    "runs": 1810,
+    "avg": 12.8,
+    "sr": 111.6,
+    "wk": 634,
+    "econ": 7.09
+   }
+  },
+  "4b4877ef-5a53-4ce1-9c40-49e0aa91ae6a": {
+   "hid": "01558c68e1f1",
+   "name": "aakash balyan",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 636,
+    "rank": 33,
+    "bat": 65.3,
+    "bowl": 37.2,
+    "fld": 78.1
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 334,
+    "runs": 10706,
+    "avg": 42.2,
+    "sr": 162.2,
+    "wk": 68,
+    "econ": 8.39
+   }
+  },
+  "78fd9b80-576b-4ded-8826-2b557520e3ea": {
+   "hid": "cea5b824b9f1",
+   "name": "Dinesh kumar Dhanerwal",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 635,
+    "rank": 34,
+    "bat": 57.8,
+    "bowl": 64.6,
+    "fld": 68.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 986,
+    "runs": 22293,
+    "avg": 34.8,
+    "sr": 154.7,
+    "wk": 1095,
+    "econ": 7.25
+   }
+  },
+  "a8d484fc-bdc8-4fdb-9034-83e00e0b1fff": {
+   "hid": "b68e11baa973",
+   "name": "Dishant Dey",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 635,
+    "rank": 35,
+    "bat": 28.3,
+    "bowl": 74.9,
+    "fld": 33.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 381,
+    "runs": 1091,
+    "avg": 11.6,
+    "sr": 101.3,
+    "wk": 558,
+    "econ": 6.83
+   }
+  },
+  "2d70da93-4f09-4ccd-8e5b-9b8f6bfbb17e": {
+   "hid": "d0adf651312f",
+   "name": "Ishal Sharma",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 634,
+    "rank": 36,
+    "bat": 69.1,
+    "bowl": 43.7,
+    "fld": 56.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 516,
+    "runs": 18487,
+    "avg": 44.3,
+    "sr": 165.3,
+    "wk": 141,
+    "econ": 8.08
+   }
+  },
+  "7b843323-a492-48b4-a825-f2e6a57fce06": {
+   "hid": "d0c29eed0399",
+   "name": "Amit Sehrawat",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 633,
+    "rank": 37,
+    "bat": 48.4,
+    "bowl": 68,
+    "fld": 52.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 232,
+    "runs": 2509,
+    "avg": 19.8,
+    "sr": 146.4,
+    "wk": 265,
+    "econ": 6.65
+   }
+  },
+  "b6044548-2a46-40ac-a3cb-4f558cc94cc4": {
+   "hid": "a59d2c705465",
+   "name": "Karan Kalra",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 631,
+    "rank": 38,
+    "bat": 66.9,
+    "bowl": 40.6,
+    "fld": 61.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 631,
+    "runs": 19335,
+    "avg": 38.7,
+    "sr": 170.1,
+    "wk": 11,
+    "econ": 9.3
+   }
+  },
+  "07766149-d4ba-46ef-b003-ff665d354313": {
+   "hid": "823d6fcb4c1d",
+   "name": "Prashant Kumar Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 626,
+    "rank": 39,
+    "bat": 20.2,
+    "bowl": 75.7,
+    "fld": 35.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 425,
+    "runs": 462,
+    "avg": 8,
+    "sr": 82.7,
+    "wk": 659,
+    "econ": 7.16
+   }
+  },
+  "825de2bc-1b59-451f-a1ee-714a1c2ab6af": {
+   "hid": "64c5e6b9bb8c",
+   "name": "Pushpendra Kumar",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 623,
+    "rank": 40,
+    "bat": 26.7,
+    "bowl": 73.8,
+    "fld": 32.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 159,
+    "runs": 466,
+    "avg": 10.6,
+    "sr": 97.1,
+    "wk": 220,
+    "econ": 6.74
+   }
+  },
+  "a2e2c686-94ea-499e-be0b-d6bd709ed71c": {
+   "hid": "c6d2f7844212",
+   "name": "Naitik Gupta",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 622,
+    "rank": 41,
+    "bat": 66.1,
+    "bowl": 46.9,
+    "fld": 64.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 575,
+    "runs": 11509,
+    "avg": 30.4,
+    "sr": 184.1,
+    "wk": 365,
+    "econ": 7.91
+   }
+  },
+  "f632fba3-9d12-4ebf-90a7-8c51bfce7a3d": {
+   "hid": "cb28b715f6d2",
+   "name": "Nitin Bali",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 621,
+    "rank": 42,
+    "bat": 26.2,
+    "bowl": 73.9,
+    "fld": 27.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 1248,
+    "runs": 535,
+    "avg": 8.4,
+    "sr": 97.1,
+    "wk": 1621,
+    "econ": 6.5
+   }
+  },
+  "03a1d5c5-7cb6-45b7-a0df-ea52e83690d9": {
+   "hid": "f20f4768fd8d",
+   "name": "Tushar Mehta",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 621,
+    "rank": 43,
+    "bat": 71.5,
+    "bowl": 19.5,
+    "fld": 92.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 306,
+    "runs": 12299,
+    "avg": 51.3,
+    "sr": 163.7,
+    "wk": 13,
+    "econ": 8.98
+   }
+  },
+  "162c7bda-0b6f-4c91-a46b-3d087129fb26": {
+   "hid": "80d96890ca48",
+   "name": "Pankaj goher",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 618,
+    "rank": 44,
+    "bat": 66.4,
+    "bowl": 49.1,
+    "fld": 43.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 109,
+    "runs": 1050,
+    "avg": 29.2,
+    "sr": 183.6,
+    "wk": 114,
+    "econ": 8.41
+   }
+  },
+  "c2710dfb-bbb6-47cd-a17f-8844b6ce3777": {
+   "hid": "78b4ca0b3e24",
+   "name": "Amit Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 616,
+    "rank": 45,
+    "bat": 27.6,
+    "bowl": 72,
+    "fld": 40.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 277,
+    "runs": 1730,
+    "avg": 13.4,
+    "sr": 94,
+    "wk": 328,
+    "econ": 6.37
+   }
+  },
+  "57c8f81b-ca19-43d5-a0fc-ffe3df5e846e": {
+   "hid": "cfd6a0e2a011",
+   "name": "Dr. Shobhit Sharma",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 616,
+    "rank": 46,
+    "bat": 55.8,
+    "bowl": 62.8,
+    "fld": 66.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 277,
+    "runs": 6348,
+    "avg": 34,
+    "sr": 145,
+    "wk": 267,
+    "econ": 6.95
+   }
+  },
+  "8125f765-a20e-4690-b195-182358b39e80": {
+   "hid": "04cf33a74ff1",
+   "name": "Deepak Sharma",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 612,
+    "rank": 47,
+    "bat": 66.1,
+    "bowl": 40.3,
+    "fld": 70.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 291,
+    "runs": 8007,
+    "avg": 33.5,
+    "sr": 175.3,
+    "wk": 11,
+    "econ": 8.42
+   }
+  },
+  "918a7d26-2f82-4096-aacb-a2f464039d4d": {
+   "hid": "a77155408fc5",
+   "name": "Aman Rathi",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 612,
+    "rank": 48,
+    "bat": 37.2,
+    "bowl": 68,
+    "fld": 55.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 229,
+    "runs": 3062,
+    "avg": 23,
+    "sr": 107.8,
+    "wk": 282,
+    "econ": 7.12
+   }
+  },
+  "693f745e-e211-4642-bd1a-e73d51da0c88": {
+   "hid": "f7fc45231ac0",
+   "name": "Sachin Tyagi",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 611,
+    "rank": 49,
+    "bat": 43.2,
+    "bowl": 63.8,
+    "fld": 91.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 477,
+    "runs": 8087,
+    "avg": 25.8,
+    "sr": 124,
+    "wk": 592,
+    "econ": 7.55
+   }
+  },
+  "27e63f4c-3ebc-4487-948f-70133c5030bf": {
+   "hid": "427c446ae92a",
+   "name": "Vishal Vinod",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 611,
+    "rank": 50,
+    "bat": 48.7,
+    "bowl": 64.3,
+    "fld": 61.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 431,
+    "runs": 6240,
+    "avg": 26.3,
+    "sr": 140.7,
+    "wk": 509,
+    "econ": 7.08
+   }
+  },
+  "acc1c2b1-393f-4e2a-8e7a-b1c7d46bd765": {
+   "hid": "a29600c08f15",
+   "name": "Nirav Sachdeva",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 608,
+    "rank": 51,
+    "bat": 56.4,
+    "bowl": 61.9,
+    "fld": 62
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 591,
+    "runs": 10795,
+    "avg": 24.2,
+    "sr": 160.4,
+    "wk": 625,
+    "econ": 7.18
+   }
+  },
+  "f98646f8-7d45-42b0-bcbf-ec568fe75e95": {
+   "hid": "4e2148be5aa7",
+   "name": "Mohd Taqi",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 608,
+    "rank": 52,
+    "bat": 63.6,
+    "bowl": 48.6,
+    "fld": 66.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 106,
+    "runs": 2754,
+    "avg": 38.3,
+    "sr": 158.7,
+    "wk": 97,
+    "econ": 7.78
+   }
+  },
+  "757b0e04-701e-4b95-807b-327894740bc7": {
+   "hid": "eb773c4b8ee5",
+   "name": "Amit Chaudhary",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 606,
+    "rank": 53,
+    "bat": 47.3,
+    "bowl": 65.5,
+    "fld": 41.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 315,
+    "runs": 4410,
+    "avg": 21.3,
+    "sr": 142,
+    "wk": 361,
+    "econ": 7.31
+   }
+  },
+  "25315d01-a412-453f-a510-1f4ea49745eb": {
+   "hid": "e81a2c84ee25",
+   "name": "Kuldeep",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 604,
+    "rank": 54,
+    "bat": 31,
+    "bowl": 68.8,
+    "fld": 52.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 900,
+    "runs": 4333,
+    "avg": 13.8,
+    "sr": 108.1,
+    "wk": 1208,
+    "econ": 7.3
+   }
+  },
+  "a89e9c82-8a52-45b6-9cb1-3652519d9f88": {
+   "hid": "cfc9608bc9a7",
+   "name": "Vikrant Kataria",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 602,
+    "rank": 55,
+    "bat": 64.1,
+    "bowl": 47.7,
+    "fld": 50.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 993,
+    "runs": 27944,
+    "avg": 35.3,
+    "sr": 166.4,
+    "wk": 598,
+    "econ": 8.2
+   }
+  },
+  "49e6d540-a28f-45dc-a3ec-b5f5e4c60c10": {
+   "hid": "98aded9c6a12",
+   "name": "Surender Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 602,
+    "rank": 56,
+    "bat": 25.4,
+    "bowl": 71.4,
+    "fld": 30.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 183,
+    "runs": 592,
+    "avg": 10.4,
+    "sr": 95.8,
+    "wk": 247,
+    "econ": 7.02
+   }
+  },
+  "9d5b1bca-adef-4bc9-897a-72338746c47a": {
+   "hid": "e4c614c5f1c2",
+   "name": "Lohit Sharma",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 597,
+    "rank": 57,
+    "bat": 60.5,
+    "bowl": 51.1,
+    "fld": 83.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 404,
+    "runs": 11358,
+    "avg": 40.1,
+    "sr": 147.5,
+    "wk": 321,
+    "econ": 8.24
+   }
+  },
+  "89af63f4-d81b-4d49-9c5c-6d2061991a61": {
+   "hid": "cf1d5ff32228",
+   "name": "Anmol Khatri",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 597,
+    "rank": 58,
+    "bat": 64.6,
+    "bowl": 43.3,
+    "fld": 51.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 94,
+    "runs": 2370,
+    "avg": 40.9,
+    "sr": 162,
+    "wk": 63,
+    "econ": 8.15
+   }
+  },
+  "2b996ab4-0aac-43b9-81bb-db8a8a02d99c": {
+   "hid": "390258257c2f",
+   "name": "Gaurav Verma",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 595,
+    "rank": 59,
+    "bat": 67.6,
+    "bowl": 28.3,
+    "fld": 62.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 103,
+    "runs": 2047,
+    "avg": 28,
+    "sr": 190.4,
+    "wk": 57,
+    "econ": 10.54
+   }
+  },
+  "da278037-d7cb-4143-925d-39023f0e6a8c": {
+   "hid": "3d46812b4c46",
+   "name": "Nitish Gulati",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 592,
+    "rank": 60,
+    "bat": 40.1,
+    "bowl": 66.2,
+    "fld": 32.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 473,
+    "runs": 4980,
+    "avg": 20.6,
+    "sr": 123.5,
+    "wk": 582,
+    "econ": 7.1
+   }
+  },
+  "4f259c3b-ebbe-4dd0-9775-9d2c4f99787f": {
+   "hid": "13145a1c0165",
+   "name": "Mukesh Sain",
+   "cat": "A",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 589,
+    "rank": 61,
+    "bat": 58.9,
+    "bowl": 55.6,
+    "fld": 71.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 461,
+    "runs": 12520,
+    "avg": 37.7,
+    "sr": 150.2,
+    "wk": 373,
+    "econ": 7.33
+   }
+  },
+  "dee410dc-3859-46a5-a143-1dde62320cd3": {
+   "hid": "d8a661393e20",
+   "name": "Sidhant Bansal",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 587,
+    "rank": 62,
+    "bat": 66.5,
+    "bowl": 27.7,
+    "fld": 66.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 797,
+    "runs": 27323,
+    "avg": 46.7,
+    "sr": 157.7,
+    "wk": 42,
+    "econ": 8.88
+   }
+  },
+  "dc7579b0-0916-40ee-83d4-893816cb31f5": {
+   "hid": "ee88826dd179",
+   "name": "Yudhveer Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 586,
+    "rank": 63,
+    "bat": 44.4,
+    "bowl": 63.4,
+    "fld": 43
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 580,
+    "runs": 8538,
+    "avg": 21.5,
+    "sr": 133,
+    "wk": 581,
+    "econ": 6.96
+   }
+  },
+  "6ab951e0-4d06-498a-8853-4bb72d7cc562": {
+   "hid": "5813d8f1d69b",
+   "name": "Jatin Arora",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 583,
+    "rank": 64,
+    "bat": 59.6,
+    "bowl": 50.8,
+    "fld": 69.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 182,
+    "runs": 5424,
+    "avg": 44.1,
+    "sr": 141.1,
+    "wk": 107,
+    "econ": 7.25
+   }
+  },
+  "7a7f7e59-3c26-438a-bc65-5d0b1e85377f": {
+   "hid": "8ce7d6eda7e2",
+   "name": "Rahul Bharti",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 580,
+    "rank": 65,
+    "bat": 61.2,
+    "bowl": 47.8,
+    "fld": 50.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 763,
+    "runs": 21480,
+    "avg": 39.1,
+    "sr": 149.7,
+    "wk": 538,
+    "econ": 7.54
+   }
+  },
+  "c444580e-b27b-43a2-8837-77fbfeab3038": {
+   "hid": "155d97dbed73",
+   "name": "Atinderpal Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 580,
+    "rank": 66,
+    "bat": 63.1,
+    "bowl": 44.5,
+    "fld": 34.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 223,
+    "runs": 3317,
+    "avg": 26.3,
+    "sr": 186.1,
+    "wk": 135,
+    "econ": 8.1
+   }
+  },
+  "220e15ad-0f8f-4e7a-b74f-178aabb7df04": {
+   "hid": "bb1eaf1a3d28",
+   "name": "Abhilash Nair",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 576,
+    "rank": 67,
+    "bat": 52.5,
+    "bowl": 58.9,
+    "fld": 58.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 1523,
+    "runs": 24157,
+    "avg": 28.9,
+    "sr": 144.5,
+    "wk": 1284,
+    "econ": 7.11
+   }
+  },
+  "976f604d-a130-4db4-965f-e20e76c108a1": {
+   "hid": "a5b722d6d67c",
+   "name": "Narendra Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 575,
+    "rank": 68,
+    "bat": 53.7,
+    "bowl": 37.6,
+    "fld": 40.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 519,
+    "runs": 7887,
+    "avg": 29.3,
+    "sr": 146.5,
+    "wk": 35,
+    "econ": 8.61
+   }
+  },
+  "9f9cba32-88eb-4f39-8cd9-0abb1f19aa91": {
+   "hid": "10fd414ad33b",
+   "name": "Harbir Basi (Sherry)",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 573,
+    "rank": 69,
+    "bat": 66.1,
+    "bowl": 19.7,
+    "fld": 76.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 236,
+    "runs": 7038,
+    "avg": 33.8,
+    "sr": 172.7,
+    "wk": 38,
+    "econ": 8.75
+   }
+  },
+  "41ec8dda-b4a7-4b20-b1c3-18f6f61edba3": {
+   "hid": "71f376292572",
+   "name": "Rohit Verma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 573,
+    "rank": 70,
+    "bat": 36.6,
+    "bowl": 63.6,
+    "fld": 45.4
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 219,
+    "runs": 1805,
+    "avg": 18.8,
+    "sr": 107.3,
+    "wk": 235,
+    "econ": 7.82
+   }
+  },
+  "d2c01664-3942-4b7a-8ff2-2deb50727bf7": {
+   "hid": "2196349b2e14",
+   "name": "Akash sharma",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 572,
+    "rank": 71,
+    "bat": 57.7,
+    "bowl": 49.3,
+    "fld": 80.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 478,
+    "runs": 14963,
+    "avg": 40.4,
+    "sr": 139.1,
+    "wk": 232,
+    "econ": 7.54
+   }
+  },
+  "e952879b-1d7d-4f6d-8332-c7c632e230a8": {
+   "hid": "a4650586661d",
+   "name": "Himanshu Suneja",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 571,
+    "rank": 72,
+    "bat": 63.9,
+    "bowl": 24.3,
+    "fld": 85.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 315,
+    "runs": 8695,
+    "avg": 35.9,
+    "sr": 167.2,
+    "wk": 13,
+    "econ": 10.58
+   }
+  },
+  "badab5b6-9059-48e7-b01d-c7f87b118b28": {
+   "hid": "773690ff5f00",
+   "name": "Nitish Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 571,
+    "rank": 73,
+    "bat": 62.9,
+    "bowl": 33.2,
+    "fld": 65.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 234,
+    "runs": 6812,
+    "avg": 42.6,
+    "sr": 157,
+    "wk": 149,
+    "econ": 8.74
+   }
+  },
+  "dad41e23-42ac-47ef-b620-475a4eb5233e": {
+   "hid": "552545d13c0a",
+   "name": "Sandy Bhardwaj",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 565,
+    "rank": 74,
+    "bat": 61.8,
+    "bowl": 40.9,
+    "fld": 39
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 514,
+    "runs": 16925,
+    "avg": 42.2,
+    "sr": 148.4,
+    "wk": 205,
+    "econ": 8.07
+   }
+  },
+  "620caccd-bd33-49d7-9223-0e165c7cbd91": {
+   "hid": "cd19a98807aa",
+   "name": "Kishu Bahl",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 565,
+    "rank": 75,
+    "bat": 60.7,
+    "bowl": 41.7,
+    "fld": 53.2
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 158,
+    "runs": 4242,
+    "avg": 33.7,
+    "sr": 160.7,
+    "wk": 40,
+    "econ": 8.18
+   }
+  },
+  "1e38b161-3c28-4d0c-a3e6-94e4ae4c7e13": {
+   "hid": "1959b7d31324",
+   "name": "Chetan Anand",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 561,
+    "rank": 76,
+    "bat": 60.5,
+    "bowl": 43.6,
+    "fld": 40.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 472,
+    "runs": 8176,
+    "avg": 24.3,
+    "sr": 172.9,
+    "wk": 294,
+    "econ": 8.53
+   }
+  },
+  "c712d711-8e1c-4568-ae0e-e93f97682566": {
+   "hid": "a5e64c7de042",
+   "name": "Prateek Bhalla",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 560,
+    "rank": 77,
+    "bat": 66.6,
+    "bowl": 18,
+    "fld": 49.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 365,
+    "runs": 10288,
+    "avg": 32,
+    "sr": 179.6,
+    "wk": 37,
+    "econ": 8.86
+   }
+  },
+  "9629b74a-16a9-4a08-93fa-2951f909ed1f": {
+   "hid": "a9af9053907b",
+   "name": "MAYANK JAIN",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 560,
+    "rank": 78,
+    "bat": 47.8,
+    "bowl": 56.7,
+    "fld": 65.8
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 358,
+    "runs": 5510,
+    "avg": 21.8,
+    "sr": 141.8,
+    "wk": 198,
+    "econ": 8.19
+   }
+  },
+  "e7cc4b85-3ec3-4ad8-8683-00a3b84d719c": {
+   "hid": "0bd28ba1b448",
+   "name": "Badrish Naithani",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 558,
+    "rank": 80,
+    "bat": 69.4,
+    "bowl": 6.2,
+    "fld": 49.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 337,
+    "runs": 10338,
+    "avg": 40.9,
+    "sr": 179.3,
+    "wk": 2,
+    "econ": 12.39
+   }
+  },
+  "5f8dd5e4-737c-40fd-9fcd-1cc4de8b8301": {
+   "hid": "efd97981ff29",
+   "name": "Satya Prakash Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 556,
+    "rank": 81,
+    "bat": 61.6,
+    "bowl": 24.5,
+    "fld": 59.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 725,
+    "runs": 15547,
+    "avg": 26.8,
+    "sr": 171.1,
+    "wk": 97,
+    "econ": 9.59
+   }
+  },
+  "8c16d773-c9c4-4913-a16e-f9f4618777ae": {
+   "hid": "2d5c0e6b7a02",
+   "name": "Emeypreet Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 555,
+    "rank": 82,
+    "bat": 55.7,
+    "bowl": 40.2,
+    "fld": 40.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 536,
+    "runs": 11087,
+    "avg": 36.8,
+    "sr": 145.3,
+    "wk": 10,
+    "econ": 7.49
+   }
+  },
+  "ae2d6429-c390-4662-876a-a2dafb63fecf": {
+   "hid": "2818cacdbd6a",
+   "name": "Nishant Nishiker",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 555,
+    "rank": 83,
+    "bat": 17.5,
+    "bowl": 67.4,
+    "fld": 28
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 499,
+    "runs": 343,
+    "avg": 8.6,
+    "sr": 74.4,
+    "wk": 578,
+    "econ": 6.93
+   }
+  },
+  "da4e5af2-84b1-4a7a-ba14-9cdc0f8c02ff": {
+   "hid": "efc72a28bf25",
+   "name": "Joy Dadhwal",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 555,
+    "rank": 84,
+    "bat": 54.5,
+    "bowl": 51.8,
+    "fld": 85.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 331,
+    "runs": 7598,
+    "avg": 29.8,
+    "sr": 149.2,
+    "wk": 215,
+    "econ": 7.73
+   }
+  },
+  "f8196ad6-7f9d-4fd5-a481-380552d73039": {
+   "hid": "8024a618e5fd",
+   "name": "Lalit Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 555,
+    "rank": 85,
+    "bat": 67.5,
+    "bowl": 16.2,
+    "fld": 32.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 166,
+    "runs": 5542,
+    "avg": 39,
+    "sr": 165.6,
+    "wk": 17,
+    "econ": 9.58
+   }
+  },
+  "bab68258-d457-44b4-a0cf-75ff957c5a71": {
+   "hid": "acbab1a89423",
+   "name": "Ajay kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 553,
+    "rank": 86,
+    "bat": 39.7,
+    "bowl": 60.6,
+    "fld": 38.4
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 98,
+    "runs": 452,
+    "avg": 12.9,
+    "sr": 134.5,
+    "wk": 97,
+    "econ": 7.09
+   }
+  },
+  "a33c8134-dcde-4f12-aee0-0d51b276e4c4": {
+   "hid": "36daab9a01f5",
+   "name": "Kanishk Maini",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 552,
+    "rank": 87,
+    "bat": 62.1,
+    "bowl": 31.1,
+    "fld": 48.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 185,
+    "runs": 4476,
+    "avg": 25.2,
+    "sr": 168.8,
+    "wk": 27,
+    "econ": 8.9
+   }
+  },
+  "b042d122-5295-4579-81ab-243d70214205": {
+   "hid": "62a4d012316b",
+   "name": "Naveen Gujjar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 550,
+    "rank": 88,
+    "bat": 58.8,
+    "bowl": 39,
+    "fld": 61.1
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 1359,
+    "runs": 29444,
+    "avg": 31.1,
+    "sr": 157.5,
+    "wk": 586,
+    "econ": 8.12
+   }
+  },
+  "f88a8f17-daff-403c-ad03-654fc436094e": {
+   "hid": "ce65b4adcff2",
+   "name": "Shashank Verma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 550,
+    "rank": 89,
+    "bat": 59.2,
+    "bowl": 36.2,
+    "fld": 66.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1195,
+    "runs": 33615,
+    "avg": 34.3,
+    "sr": 149.9,
+    "wk": 304,
+    "econ": 8.73
+   }
+  },
+  "74a94fa2-480d-4350-a0cb-9065cdb0cc42": {
+   "hid": "192bd8fa62d5",
+   "name": "Dhruv Satya",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 547,
+    "rank": 90,
+    "bat": 60.1,
+    "bowl": 39.6,
+    "fld": 34.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 814,
+    "runs": 29037,
+    "avg": 47.4,
+    "sr": 134.3,
+    "wk": 65,
+    "econ": 7.98
+   }
+  },
+  "cf0b88ef-2f3a-45c8-be3d-48c361d50c7a": {
+   "hid": "20942575751c",
+   "name": "Ravinder Solanki",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 546,
+    "rank": 91,
+    "bat": 59.6,
+    "bowl": 38.6,
+    "fld": 44.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 586,
+    "runs": 13747,
+    "avg": 37.2,
+    "sr": 148.7,
+    "wk": 201,
+    "econ": 7.92
+   }
+  },
+  "70000abb-78e3-4185-a7bd-b8406db2ae33": {
+   "hid": "61fa4ac58a24",
+   "name": "N Rajan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 546,
+    "rank": 92,
+    "bat": 51.9,
+    "bowl": 42.6,
+    "fld": 71.3
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 450,
+    "runs": 12148,
+    "avg": 32.8,
+    "sr": 133.6,
+    "wk": 18,
+    "econ": 7.97
+   }
+  },
+  "2e342651-7b89-4813-ac27-15b842c5a51a": {
+   "hid": "6b3bba119695",
+   "name": "Anmol Dutta",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 546,
+    "rank": 93,
+    "bat": 41.4,
+    "bowl": 57.5,
+    "fld": 64.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 398,
+    "runs": 3780,
+    "avg": 19.3,
+    "sr": 121.8,
+    "wk": 431,
+    "econ": 7.88
+   }
+  },
+  "3dbc5a27-cdaa-436b-a922-43e33e76ab95": {
+   "hid": "02d5d176b0f2",
+   "name": "Tushar Khattar",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 545,
+    "rank": 94,
+    "bat": 56,
+    "bowl": 48.2,
+    "fld": 56.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 284,
+    "runs": 5553,
+    "avg": 28.5,
+    "sr": 159.4,
+    "wk": 229,
+    "econ": 7.97
+   }
+  },
+  "815da9b2-9fcb-41ae-b631-833c3c39c66c": {
+   "hid": "d48cec51a8b7",
+   "name": "Amar Bhardwaj",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 541,
+    "rank": 95,
+    "bat": 58.1,
+    "bowl": 41.1,
+    "fld": 45.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 523,
+    "runs": 13147,
+    "avg": 33,
+    "sr": 151.3,
+    "wk": 244,
+    "econ": 8.13
+   }
+  },
+  "e39d4f75-c575-4bc9-b118-8599e0f2dac5": {
+   "hid": "6823e276d0f6",
+   "name": "Deeapk Sheoran",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 540,
+    "rank": 96,
+    "bat": 32.7,
+    "bowl": 60.1,
+    "fld": 48.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 329,
+    "runs": 2332,
+    "avg": 16.7,
+    "sr": 105.9,
+    "wk": 351,
+    "econ": 7.31
+   }
+  },
+  "dd86a328-2dc3-407c-a087-8d07d3b81d95": {
+   "hid": "581883ba7e26",
+   "name": "Sandeep Adlakha",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 539,
+    "rank": 97,
+    "bat": 57.5,
+    "bowl": 43.9,
+    "fld": 39.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 534,
+    "runs": 12862,
+    "avg": 32.6,
+    "sr": 150.6,
+    "wk": 144,
+    "econ": 8.06
+   }
+  },
+  "c823e0cc-5ef8-426e-ae5b-6c2e2a86758e": {
+   "hid": "c16de23e1950",
+   "name": "Shreyans Jain",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 539,
+    "rank": 98,
+    "bat": 55,
+    "bowl": 50.4,
+    "fld": 52.5
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 215,
+    "runs": 5322,
+    "avg": 33.7,
+    "sr": 145.8,
+    "wk": 168,
+    "econ": 8.05
+   }
+  },
+  "349d2c72-fe57-4510-9b55-3bf70c3fc065": {
+   "hid": "2351fe16a5f4",
+   "name": "Ayush Soni",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 537,
+    "rank": 99,
+    "bat": 56.6,
+    "bowl": 47,
+    "fld": 37.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1024,
+    "runs": 22155,
+    "avg": 32,
+    "sr": 148.5,
+    "wk": 425,
+    "econ": 8.25
+   }
+  },
+  "2dfd0177-f577-4e28-a468-09517c517415": {
+   "hid": "161da4d0d940",
+   "name": "Nikhil Jhingon",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 536,
+    "rank": 100,
+    "bat": 61.7,
+    "bowl": 21,
+    "fld": 61.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 623,
+    "runs": 20474,
+    "avg": 48.5,
+    "sr": 141.7,
+    "wk": 20,
+    "econ": 9.62
+   }
+  },
+  "12c844e2-b083-4aad-8970-e24bbe70b7de": {
+   "hid": "014854c585e9",
+   "name": "Rupin Chopra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 536,
+    "rank": 101,
+    "bat": 29.7,
+    "bowl": 61.3,
+    "fld": 33.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 210,
+    "runs": 375,
+    "avg": 11.7,
+    "sr": 102.5,
+    "wk": 229,
+    "econ": 7.22
+   }
+  },
+  "427f1580-d76e-41c8-b9c7-be7bb1def6cc": {
+   "hid": "5db5cde5f078",
+   "name": "Amit Thakkar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 534,
+    "rank": 102,
+    "bat": 38.7,
+    "bowl": 58,
+    "fld": 43.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 1031,
+    "runs": 7310,
+    "avg": 14.7,
+    "sr": 124.7,
+    "wk": 1219,
+    "econ": 8.03
+   }
+  },
+  "45bb6ec1-05fb-49d2-8ead-e2b5aaa289e4": {
+   "hid": "d5676059a270",
+   "name": "Sandeep Atri",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 534,
+    "rank": 103,
+    "bat": 30.4,
+    "bowl": 60.4,
+    "fld": 39.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 929,
+    "runs": 3472,
+    "avg": 13.1,
+    "sr": 105.1,
+    "wk": 1048,
+    "econ": 7.57
+   }
+  },
+  "59aa405c-a0c3-4f0d-ad95-ec7656610124": {
+   "hid": "7f2dbc3b5ec4",
+   "name": "Saurabh Gupta",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 534,
+    "rank": 104,
+    "bat": 51.7,
+    "bowl": 54.7,
+    "fld": 40.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 559,
+    "runs": 14012,
+    "avg": 31.4,
+    "sr": 138.9,
+    "wk": 455,
+    "econ": 7.38
+   }
+  },
+  "73bede9a-618d-423d-be28-7a147d54c54a": {
+   "hid": "316e46b415e4",
+   "name": "Tarun Singh Chhonker",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 534,
+    "rank": 105,
+    "bat": 58.2,
+    "bowl": 34.3,
+    "fld": 56.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 325,
+    "runs": 9286,
+    "avg": 38.1,
+    "sr": 150,
+    "wk": 195,
+    "econ": 8.31
+   }
+  },
+  "9e5e0cb9-5f0f-4dee-94fa-3cf3e16af3e8": {
+   "hid": "70d1dbe207bc",
+   "name": "Rohit Rohilla",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 532,
+    "rank": 106,
+    "bat": 55.3,
+    "bowl": 47,
+    "fld": 46.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 506,
+    "runs": 10843,
+    "avg": 31.4,
+    "sr": 151,
+    "wk": 49,
+    "econ": 7.62
+   }
+  },
+  "545b366d-7749-4700-b385-94f154b1696e": {
+   "hid": "2cbfd8a2aecb",
+   "name": "Ishneet Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 532,
+    "rank": 107,
+    "bat": 59.4,
+    "bowl": 33.3,
+    "fld": 39.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 299,
+    "runs": 9188,
+    "avg": 36.6,
+    "sr": 147.3,
+    "wk": 65,
+    "econ": 8.71
+   }
+  },
+  "4f8cfdb6-cd56-4743-82da-51d6d1b22de9": {
+   "hid": "705e3d2a6e8f",
+   "name": "Prateek Bhutani",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 531,
+    "rank": 108,
+    "bat": 46.1,
+    "bowl": 55.2,
+    "fld": 49
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 271,
+    "runs": 3782,
+    "avg": 22.7,
+    "sr": 133.8,
+    "wk": 247,
+    "econ": 7.44
+   }
+  },
+  "68d642b3-8701-4535-8997-2fda88c91a4f": {
+   "hid": "dfba1622c64e",
+   "name": "Dhiraj Kapoor",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 530,
+    "rank": 109,
+    "bat": 58.8,
+    "bowl": 37.8,
+    "fld": 26.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1214,
+    "runs": 30621,
+    "avg": 27.6,
+    "sr": 159.8,
+    "wk": 755,
+    "econ": 8.7
+   }
+  },
+  "fba7c38f-37cc-436f-926b-f5148cdfe029": {
+   "hid": "345c10923441",
+   "name": "Deepak Khatter",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 530,
+    "rank": 110,
+    "bat": 54.1,
+    "bowl": 44,
+    "fld": 73.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 361,
+    "runs": 5241,
+    "avg": 31.6,
+    "sr": 149.4,
+    "wk": 314,
+    "econ": 8.61
+   }
+  },
+  "3dc61d6b-0c70-40de-b651-2cfda19f431f": {
+   "hid": "c77ff33bff8d",
+   "name": "Nikhil Dhingra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 527,
+    "rank": 111,
+    "bat": 46.8,
+    "bowl": 15.2,
+    "fld": 79.3
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 854,
+    "runs": 15883,
+    "avg": 27.1,
+    "sr": 128.8,
+    "wk": 82,
+    "econ": 11.58
+   }
+  },
+  "201fd946-436c-4651-b6a0-e100900663fb": {
+   "hid": "9c2e6b1e7225",
+   "name": "Yogesh Katyan",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 527,
+    "rank": 112,
+    "bat": 52.5,
+    "bowl": 49.3,
+    "fld": 68.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 436,
+    "runs": 8149,
+    "avg": 28.4,
+    "sr": 144.3,
+    "wk": 379,
+    "econ": 8.14
+   }
+  },
+  "15c14970-5a7b-43d7-8c64-c396298465b1": {
+   "hid": "94afb9d2f8a0",
+   "name": "Ravi kumar kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 526,
+    "rank": 113,
+    "bat": 32.4,
+    "bowl": 58,
+    "fld": 51.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 518,
+    "runs": 2083,
+    "avg": 13.7,
+    "sr": 111,
+    "wk": 496,
+    "econ": 7.18
+   }
+  },
+  "e9675831-640c-4408-9454-f3aca83ac0b1": {
+   "hid": "3a8fbe68292c",
+   "name": "Rahul Bhardwaj",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 524,
+    "rank": 114,
+    "bat": 43.7,
+    "bowl": 55.6,
+    "fld": 39.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 111,
+    "runs": 1801,
+    "avg": 21.4,
+    "sr": 124,
+    "wk": 103,
+    "econ": 7.27
+   }
+  },
+  "88d92566-dc2f-4032-bbaf-6391b309ca3c": {
+   "hid": "2f6ce78eeca7",
+   "name": "Inder singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 523,
+    "rank": 115,
+    "bat": 43.7,
+    "bowl": 53.6,
+    "fld": 66.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 361,
+    "runs": 6116,
+    "avg": 23.3,
+    "sr": 120.2,
+    "wk": 295,
+    "econ": 7.68
+   }
+  },
+  "48adb919-21a1-4306-a061-989d9b3ffe0d": {
+   "hid": "b59f57735763",
+   "name": "Manmohan Manmohan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 523,
+    "rank": 116,
+    "bat": 57.3,
+    "bowl": 36.8,
+    "fld": 39.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 221,
+    "runs": 5426,
+    "avg": 31,
+    "sr": 154.2,
+    "wk": 90,
+    "econ": 8.69
+   }
+  },
+  "55b061ce-d7db-4222-9821-d98848920772": {
+   "hid": "85c63ab32c6c",
+   "name": "Pradeep Yadav",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 522,
+    "rank": 117,
+    "bat": 57,
+    "bowl": 33.9,
+    "fld": 53.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 907,
+    "runs": 23340,
+    "avg": 33.5,
+    "sr": 147.4,
+    "wk": 134,
+    "econ": 8.12
+   }
+  },
+  "a3d9341d-04ae-4b03-891c-d119f09c0455": {
+   "hid": "1302d09b15dd",
+   "name": "Vishal Rajput",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 522,
+    "rank": 118,
+    "bat": 47.6,
+    "bowl": 54.7,
+    "fld": 33.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 470,
+    "runs": 2830,
+    "avg": 15.7,
+    "sr": 151.6,
+    "wk": 598,
+    "econ": 8.59
+   }
+  },
+  "c1f25d9d-b385-4b2f-8c4a-e497aa3e45a1": {
+   "hid": "95159ec30799",
+   "name": "Nakshatra Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 521,
+    "rank": 119,
+    "bat": 38.8,
+    "bowl": 56.2,
+    "fld": 45.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 560,
+    "runs": 5242,
+    "avg": 19.6,
+    "sr": 123,
+    "wk": 573,
+    "econ": 7.61
+   }
+  },
+  "0379f95d-ce0e-43c9-9721-8ecf85b94947": {
+   "hid": "0d14fb2e411e",
+   "name": "Peeyush Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 520,
+    "rank": 120,
+    "bat": 27.5,
+    "bowl": 59.7,
+    "fld": 35
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 601,
+    "runs": 2305,
+    "avg": 15.2,
+    "sr": 97,
+    "wk": 677,
+    "econ": 7.81
+   }
+  },
+  "4e54e85a-d8d7-4aa1-94bb-6530568c15f4": {
+   "hid": "4d47cea4c0be",
+   "name": "Somnath Bhattacharyya",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 520,
+    "rank": 121,
+    "bat": 57.7,
+    "bowl": 28.6,
+    "fld": 60.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 365,
+    "runs": 6670,
+    "avg": 29.5,
+    "sr": 158.4,
+    "wk": 194,
+    "econ": 9.32
+   }
+  },
+  "45311d14-beeb-4bfb-ac58-c4f2073df4f4": {
+   "hid": "206566587f81",
+   "name": "Ankush Bhargava",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 518,
+    "rank": 122,
+    "bat": 52.4,
+    "bowl": 49.5,
+    "fld": 50.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 419,
+    "runs": 9130,
+    "avg": 30.3,
+    "sr": 140.1,
+    "wk": 221,
+    "econ": 8.07
+   }
+  },
+  "4813989e-898c-4b5f-bfc7-eac99d149516": {
+   "hid": "777dfeaf5ecf",
+   "name": "Rahul",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 517,
+    "rank": 123,
+    "bat": 51.5,
+    "bowl": 45.6,
+    "fld": 78.5
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 382,
+    "runs": 8691,
+    "avg": 30.8,
+    "sr": 134.5,
+    "wk": 226,
+    "econ": 7.75
+   }
+  },
+  "b401e668-c63b-4b51-a4a7-da4ee6819be0": {
+   "hid": "5d538295bb48",
+   "name": "Nitin Singh Chauhan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 516,
+    "rank": 124,
+    "bat": 56.3,
+    "bowl": 37.8,
+    "fld": 36.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1509,
+    "runs": 37344,
+    "avg": 30.3,
+    "sr": 147.9,
+    "wk": 656,
+    "econ": 8.31
+   }
+  },
+  "bcd84e5c-c638-486f-b460-311ea0ed4b31": {
+   "hid": "86a1ec2a805d",
+   "name": "Man Mohan Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 510,
+    "rank": 125,
+    "bat": 49.4,
+    "bowl": 49.2,
+    "fld": 82.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 726,
+    "runs": 10293,
+    "avg": 24.3,
+    "sr": 141.3,
+    "wk": 508,
+    "econ": 7.87
+   }
+  },
+  "64dca6e1-5d3c-485e-972c-326186db7d22": {
+   "hid": "c879e62356b9",
+   "name": "Shadab Ali",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 510,
+    "rank": 126,
+    "bat": 51.2,
+    "bowl": 45.8,
+    "fld": 69.3
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 550,
+    "runs": 8307,
+    "avg": 21.4,
+    "sr": 146,
+    "wk": 313,
+    "econ": 7.79
+   }
+  },
+  "73a6c77b-4302-455e-b80c-8e8f6f61733b": {
+   "hid": "c6b22bf0cbda",
+   "name": "Rakesh Yadav",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 507,
+    "rank": 127,
+    "bat": 33.4,
+    "bowl": 55.7,
+    "fld": 45.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 671,
+    "runs": 2342,
+    "avg": 9.5,
+    "sr": 118.6,
+    "wk": 687,
+    "econ": 7.8
+   }
+  },
+  "b4bf8cdc-a1bc-4195-92b3-1976d74c2835": {
+   "hid": "d19c5b2938fa",
+   "name": "Anirudh Panta",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 507,
+    "rank": 128,
+    "bat": 50,
+    "bowl": 58.2,
+    "fld": 30.9
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 126,
+    "runs": 2397,
+    "avg": 22.2,
+    "sr": 148.4,
+    "wk": 7,
+    "econ": 6.86
+   }
+  },
+  "fb8c3395-9f1d-4169-9d14-8bb11a79a0a8": {
+   "hid": "a9db3b6df9b4",
+   "name": "Ajay Chhikara",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 505,
+    "rank": 129,
+    "bat": 22.6,
+    "bowl": 57.6,
+    "fld": 56.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 366,
+    "runs": 1787,
+    "avg": 12.2,
+    "sr": 113.5,
+    "wk": 387,
+    "econ": 7.77
+   }
+  },
+  "2ff9f67f-fb1e-4620-925c-d7bbe58d8c3d": {
+   "hid": "36ac75b429e2",
+   "name": "Akhil Sethi",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 504,
+    "rank": 130,
+    "bat": 47.3,
+    "bowl": 49.8,
+    "fld": 71.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 634,
+    "runs": 13731,
+    "avg": 32.1,
+    "sr": 127.6,
+    "wk": 478,
+    "econ": 8.12
+   }
+  },
+  "c7cf12b3-481c-4d10-9f0a-12d2c365e360": {
+   "hid": "bb9a0c2a75b5",
+   "name": "Karan Lamba",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 503,
+    "rank": 131,
+    "bat": 56.3,
+    "bowl": 30.3,
+    "fld": 40.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 191,
+    "runs": 3661,
+    "avg": 28.2,
+    "sr": 162.3,
+    "wk": 74,
+    "econ": 9.44
+   }
+  },
+  "53984ade-9fff-484f-b94d-d7b892f5f619": {
+   "hid": "e50eef8da9a7",
+   "name": "Vaibhv Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 500,
+    "rank": 132,
+    "bat": 59,
+    "bowl": 17.7,
+    "fld": 43.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 527,
+    "runs": 10980,
+    "avg": 24.5,
+    "sr": 167.8,
+    "wk": 56,
+    "econ": 8.94
+   }
+  },
+  "d7903f3c-9d8c-451d-8ee8-23092bf21349": {
+   "hid": "9b08c40b2488",
+   "name": "Ankit Taneja",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 500,
+    "rank": 133,
+    "bat": 50.1,
+    "bowl": 50.4,
+    "fld": 43.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 140,
+    "runs": 2963,
+    "avg": 30.2,
+    "sr": 130.2,
+    "wk": 34,
+    "econ": 7.2
+   }
+  },
+  "a20140cb-4180-4c3d-9e6e-3f27603b4411": {
+   "hid": "c8182f17ab55",
+   "name": "Madhav Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 499,
+    "rank": 134,
+    "bat": 53.4,
+    "bowl": 35.1,
+    "fld": 55.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 982,
+    "runs": 21344,
+    "avg": 29.7,
+    "sr": 143.9,
+    "wk": 440,
+    "econ": 8.39
+   }
+  },
+  "5d9cc957-079d-42cb-82d2-a1e09aef7c7b": {
+   "hid": "9686fc8e1567",
+   "name": "Dilip Mishra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 499,
+    "rank": 135,
+    "bat": 35.9,
+    "bowl": 54.2,
+    "fld": 41.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 64,
+    "runs": 630,
+    "avg": 16.2,
+    "sr": 110.3,
+    "wk": 60,
+    "econ": 7.42
+   }
+  },
+  "e29b14ef-1fd2-4394-9221-b274b0959892": {
+   "hid": "3bb628902d18",
+   "name": "Kundan Chandrhans",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 498,
+    "rank": 136,
+    "bat": 21.8,
+    "bowl": 58.6,
+    "fld": 28.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 1647,
+    "runs": 1925,
+    "avg": 7,
+    "sr": 82.3,
+    "wk": 1738,
+    "econ": 7.72
+   }
+  },
+  "446c0a0f-cfac-470c-bb2b-0c68e1e7b9f1": {
+   "hid": "9c0a33463486",
+   "name": "Karan Kashyap",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 497,
+    "rank": 137,
+    "bat": 53.5,
+    "bowl": 31.7,
+    "fld": 64.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 632,
+    "runs": 14807,
+    "avg": 28.2,
+    "sr": 144.7,
+    "wk": 265,
+    "econ": 9.35
+   }
+  },
+  "c90384cb-bcda-457c-acc7-a374612f4d06": {
+   "hid": "b99a7491e436",
+   "name": "Ravinder Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 493,
+    "rank": 138,
+    "bat": 51.1,
+    "bowl": 45.8,
+    "fld": 37.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 851,
+    "runs": 6004,
+    "avg": 21.4,
+    "sr": 155.7,
+    "wk": 584,
+    "econ": 7.76
+   }
+  },
+  "ff126723-0305-462c-8824-9ed21b45be68": {
+   "hid": "c1d376c44518",
+   "name": "Sanjeev Ananthakrishnan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 487,
+    "rank": 139,
+    "bat": 46.9,
+    "bowl": 48.2,
+    "fld": 64
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 1129,
+    "runs": 8244,
+    "avg": 19.5,
+    "sr": 144.2,
+    "wk": 1095,
+    "econ": 7.99
+   }
+  },
+  "9fb6c091-98b3-4405-b9ca-dc9e86190e94": {
+   "hid": "d9cc2679a3e3",
+   "name": "Uday Prakash",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 487,
+    "rank": 140,
+    "bat": 49.3,
+    "bowl": 42.6,
+    "fld": 63.7
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 212,
+    "runs": 3838,
+    "avg": 22.4,
+    "sr": 143.8,
+    "wk": 127,
+    "econ": 8.64
+   }
+  },
+  "3dfd12bc-e48e-4aa1-b3bd-44db66b22cc9": {
+   "hid": "ce7a04583f8a",
+   "name": "Vicky Malik",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 487,
+    "rank": 141,
+    "bat": 50.8,
+    "bowl": 39.9,
+    "fld": 52.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 204,
+    "runs": 4145,
+    "avg": 29.4,
+    "sr": 141.5,
+    "wk": 122,
+    "econ": 8.72
+   }
+  },
+  "6a74c4a2-a52b-41d9-a374-eb6285b30bb5": {
+   "hid": "a73bbf35e0af",
+   "name": "Amber Srivastava",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 486,
+    "rank": 142,
+    "bat": 53,
+    "bowl": 35,
+    "fld": 34.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 624,
+    "runs": 16273,
+    "avg": 32.6,
+    "sr": 137.3,
+    "wk": 55,
+    "econ": 8.35
+   }
+  },
+  "f062dc99-cb04-43b4-8878-66cb7d7f1b03": {
+   "hid": "7e2d595c5a80",
+   "name": "Nikhil Tandan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 486,
+    "rank": 143,
+    "bat": 58.3,
+    "bowl": 14.2,
+    "fld": 39.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 286,
+    "runs": 6107,
+    "avg": 24.3,
+    "sr": 167.1,
+    "wk": 32,
+    "econ": 12.06
+   }
+  },
+  "189ebf91-1932-44cd-a1ea-0584917daba7": {
+   "hid": "5527ede4019f",
+   "name": "Mukesh Ruhela",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 484,
+    "rank": 144,
+    "bat": 37.9,
+    "bowl": 51.9,
+    "fld": 37.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 758,
+    "runs": 11334,
+    "avg": 20.4,
+    "sr": 111.5,
+    "wk": 583,
+    "econ": 8.03
+   }
+  },
+  "2958263e-eb12-4cb6-af95-6639d415be41": {
+   "hid": "e36b118e54ab",
+   "name": "Sandeep Negi",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 483,
+    "rank": 145,
+    "bat": 46.2,
+    "bowl": 48.9,
+    "fld": 48.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 875,
+    "runs": 13023,
+    "avg": 20.8,
+    "sr": 139.8,
+    "wk": 685,
+    "econ": 7.97
+   }
+  },
+  "4f8cef2a-ebb2-4db6-905a-9db2ae69f3d6": {
+   "hid": "5f32cad4d437",
+   "name": "Amit Bhandari",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 483,
+    "rank": 146,
+    "bat": 51.3,
+    "bowl": 40.7,
+    "fld": 34.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 257,
+    "runs": 5410,
+    "avg": 33,
+    "sr": 132.2,
+    "wk": 21,
+    "econ": 8.85
+   }
+  },
+  "d3eb994d-e39f-4e70-8c7d-671723c3d57d": {
+   "hid": "57fbc6fdd4f6",
+   "name": "Muzaffar Aarif",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 481,
+    "rank": 147,
+    "bat": 38.7,
+    "bowl": 51.3,
+    "fld": 38.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 598,
+    "runs": 8490,
+    "avg": 20.2,
+    "sr": 113.8,
+    "wk": 431,
+    "econ": 7.32
+   }
+  },
+  "421ba39f-c9c8-4e36-9d30-4481233d3ab9": {
+   "hid": "c4181fae0d2c",
+   "name": "Mrinal Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 480,
+    "rank": 148,
+    "bat": 53.3,
+    "bowl": 30.7,
+    "fld": 37.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 813,
+    "runs": 18189,
+    "avg": 27.9,
+    "sr": 142.7,
+    "wk": 181,
+    "econ": 9.13
+   }
+  },
+  "0dcdcfd2-97a7-45a4-9080-2fc431c1d9fe": {
+   "hid": "174a75ff1882",
+   "name": "GOEL VIPIN MEERUTHI",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 480,
+    "rank": 149,
+    "bat": 44.2,
+    "bowl": 47.9,
+    "fld": 64.5
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 500,
+    "runs": 7488,
+    "avg": 19.3,
+    "sr": 132.6,
+    "wk": 291,
+    "econ": 7.9
+   }
+  },
+  "989dbe4c-a82e-4ba1-bfa8-e94b595ba767": {
+   "hid": "1967121fe08e",
+   "name": "hitesh guwalani",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 480,
+    "rank": 150,
+    "bat": 48.8,
+    "bowl": 43.8,
+    "fld": 53.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 167,
+    "runs": 1877,
+    "avg": 22.9,
+    "sr": 145.6,
+    "wk": 140,
+    "econ": 8.17
+   }
+  },
+  "281a641a-de46-4bc1-8ae7-4fb1bfdde9d9": {
+   "hid": "51ff39938120",
+   "name": "Sandeep K B",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 477,
+    "rank": 151,
+    "bat": 41.1,
+    "bowl": 48,
+    "fld": 69.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 697,
+    "runs": 10283,
+    "avg": 22.7,
+    "sr": 120,
+    "wk": 457,
+    "econ": 8.3
+   }
+  },
+  "f28b5469-524f-4bed-b263-e3998180f75e": {
+   "hid": "db3b2b329336",
+   "name": "Paras gupta",
+   "cat": "B",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 475,
+    "rank": 152,
+    "bat": 51.1,
+    "bowl": 37.1,
+    "fld": 35.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 430,
+    "runs": 11213,
+    "avg": 37.6,
+    "sr": 128.7,
+    "wk": 81,
+    "econ": 8.06
+   }
+  },
+  "9f7a5c40-c122-4a33-9754-cc389cf2c044": {
+   "hid": "c2fb7d0ab909",
+   "name": "Vasim Ahmed",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 473,
+    "rank": 153,
+    "bat": 51.5,
+    "bowl": 27.9,
+    "fld": 60.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 369,
+    "runs": 8214,
+    "avg": 26,
+    "sr": 144.7,
+    "wk": 76,
+    "econ": 9.13
+   }
+  },
+  "6b220e32-b275-4c62-ad63-30c96eb54773": {
+   "hid": "ee0bb229fa4c",
+   "name": "Naveen Pratap",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 472,
+    "rank": 154,
+    "bat": 51,
+    "bowl": 22.1,
+    "fld": 48.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 678,
+    "runs": 14245,
+    "avg": 27,
+    "sr": 143.4,
+    "wk": 133,
+    "econ": 9.08
+   }
+  },
+  "cd632415-0985-45ce-a28e-e201fe11e47d": {
+   "hid": "4cc22eb776ee",
+   "name": "Jaspreet Singh Kapur",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 472,
+    "rank": 155,
+    "bat": 50.8,
+    "bowl": 33,
+    "fld": 48.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 407,
+    "runs": 9080,
+    "avg": 30.5,
+    "sr": 138.2,
+    "wk": 103,
+    "econ": 9.22
+   }
+  },
+  "7f1df3b8-e5e9-4cd2-9c44-c4bc71d1ae44": {
+   "hid": "58d40b627ef3",
+   "name": "Asheet Taneja",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 463,
+    "rank": 156,
+    "bat": 43.1,
+    "bowl": 21.5,
+    "fld": 28.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 721,
+    "runs": 13735,
+    "avg": 23.6,
+    "sr": 123,
+    "wk": 71,
+    "econ": 9.25
+   }
+  },
+  "b8353f3d-0ac3-4655-9efc-d7a9182d9719": {
+   "hid": "30bbc710c158",
+   "name": "Tanuj Jaglan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 463,
+    "rank": 157,
+    "bat": 33.9,
+    "bowl": 50.1,
+    "fld": 39
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 186,
+    "runs": 770,
+    "avg": 17.5,
+    "sr": 104.6,
+    "wk": 190,
+    "econ": 8.01
+   }
+  },
+  "1bae88c7-d312-4e05-a9f5-8a29fc9f86e9": {
+   "hid": "3caae6b52905",
+   "name": "Harsh Dahiya",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 460,
+    "rank": 158,
+    "bat": 42,
+    "bowl": 46.8,
+    "fld": 50.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 277,
+    "runs": 3827,
+    "avg": 24.1,
+    "sr": 121.7,
+    "wk": 193,
+    "econ": 7.58
+   }
+  },
+  "053de4c3-35c8-40f3-986a-f19f2e37c5a4": {
+   "hid": "e515e205a02b",
+   "name": "Pulkit Bhardwaj",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 459,
+    "rank": 159,
+    "bat": 32.8,
+    "bowl": 50.1,
+    "fld": 36.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 303,
+    "runs": 1937,
+    "avg": 20.4,
+    "sr": 98.8,
+    "wk": 277,
+    "econ": 8.37
+   }
+  },
+  "8aad7655-5680-42f7-90eb-9fb105a87cf3": {
+   "hid": "566af1a7977d",
+   "name": "Navneet Dwivedi",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 458,
+    "rank": 160,
+    "bat": 34,
+    "bowl": 48.7,
+    "fld": 50.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 327,
+    "runs": 1835,
+    "avg": 17,
+    "sr": 107.9,
+    "wk": 242,
+    "econ": 7.54
+   }
+  },
+  "777a9d2b-86db-4d85-94d5-4daa65b43d15": {
+   "hid": "93b35523ba25",
+   "name": "Arvind Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 457,
+    "rank": 161,
+    "bat": 47.3,
+    "bowl": 40.5,
+    "fld": 43
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 263,
+    "runs": 3782,
+    "avg": 18.7,
+    "sr": 139.8,
+    "wk": 160,
+    "econ": 8.59
+   }
+  },
+  "5037e470-cb10-4ddf-9fc5-51f8fde693c8": {
+   "hid": "ba42e29274e1",
+   "name": "Ajay Yadav",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 453,
+    "rank": 162,
+    "bat": 41.7,
+    "bowl": 45.1,
+    "fld": 63
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 301,
+    "runs": 2143,
+    "avg": 17.6,
+    "sr": 132.1,
+    "wk": 216,
+    "econ": 7.8
+   }
+  },
+  "643d08fa-e460-4047-b8e4-71d6ff6726f8": {
+   "hid": "3576f12b45fe",
+   "name": "Deepak Begraj",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 451,
+    "rank": 163,
+    "bat": 49.9,
+    "bowl": 30.8,
+    "fld": 30.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 521,
+    "runs": 10684,
+    "avg": 25.7,
+    "sr": 138.8,
+    "wk": 113,
+    "econ": 9.21
+   }
+  },
+  "50771e94-d558-4c73-81d5-a02a49de1d28": {
+   "hid": "a2f01f661f7c",
+   "name": "Ganesh Joshi",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 449,
+    "rank": 164,
+    "bat": 47.1,
+    "bowl": 31,
+    "fld": 67.9
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 310,
+    "runs": 7906,
+    "avg": 28.3,
+    "sr": 129.3,
+    "wk": 100,
+    "econ": 8.52
+   }
+  },
+  "f41745dc-e3b4-4b73-a3cb-bdc1f9f2ab1f": {
+   "hid": "7fc58ffddc47",
+   "name": "Virender Verma",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 449,
+    "rank": 165,
+    "bat": 28.2,
+    "bowl": 50.4,
+    "fld": 28.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 294,
+    "runs": 2369,
+    "avg": 17.6,
+    "sr": 91,
+    "wk": 329,
+    "econ": 8.43
+   }
+  },
+  "fc991f11-7bc8-4c61-8e97-c024a29e07b9": {
+   "hid": "05f79114e9a4",
+   "name": "Sahil Gulati",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 449,
+    "rank": 166,
+    "bat": 44.5,
+    "bowl": 38.2,
+    "fld": 77.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 208,
+    "runs": 2014,
+    "avg": 15.6,
+    "sr": 144.3,
+    "wk": 178,
+    "econ": 9.85
+   }
+  },
+  "a501b43b-908f-4e71-9b21-9b47b7ce2a2a": {
+   "hid": "f78e7414b7b6",
+   "name": "Viqar Najar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 449,
+    "rank": 167,
+    "bat": 45.1,
+    "bowl": 44.2,
+    "fld": 45.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 82,
+    "runs": 1128,
+    "avg": 21.7,
+    "sr": 133.8,
+    "wk": 83,
+    "econ": 9.27
+   }
+  },
+  "b4642540-2747-4195-927e-36250683cf17": {
+   "hid": "e6eaf5fc6e46",
+   "name": "Himmat Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 446,
+    "rank": 168,
+    "bat": 27.8,
+    "bowl": 49.1,
+    "fld": 45.4
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 360,
+    "runs": 731,
+    "avg": 9.3,
+    "sr": 98.9,
+    "wk": 362,
+    "econ": 8.43
+   }
+  },
+  "8780e8a8-463f-44aa-953c-944cec65ace1": {
+   "hid": "ba79044bb17d",
+   "name": "Rahul Chaturvedi",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 445,
+    "rank": 169,
+    "bat": 45.3,
+    "bowl": 42.6,
+    "fld": 40.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 216,
+    "runs": 4077,
+    "avg": 25.3,
+    "sr": 126.6,
+    "wk": 131,
+    "econ": 8.28
+   }
+  },
+  "82f1c4b1-69ae-4b52-b20b-3da75daff7e2": {
+   "hid": "dfb1d63ed71d",
+   "name": "Akshay Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 445,
+    "rank": 170,
+    "bat": 31.2,
+    "bowl": 48.6,
+    "fld": 36.4
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 102,
+    "runs": 813,
+    "avg": 20.3,
+    "sr": 92.4,
+    "wk": 79,
+    "econ": 7.48
+   }
+  },
+  "a5d6ccc5-bea6-4873-855b-65fc2f321e22": {
+   "hid": "182d36a54153",
+   "name": "Maneet Chawla",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 443,
+    "rank": 171,
+    "bat": 51.4,
+    "bowl": 20.5,
+    "fld": 32.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 464,
+    "runs": 10861,
+    "avg": 26.6,
+    "sr": 141.1,
+    "wk": 40,
+    "econ": 9.68
+   }
+  },
+  "63ba81e0-a4ab-4133-b4e3-3cb0bacb7ad4": {
+   "hid": "be78531356b4",
+   "name": "Varun Khanna",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 433,
+    "rank": 172,
+    "bat": 26.5,
+    "bowl": 48.6,
+    "fld": 31.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 403,
+    "runs": 722,
+    "avg": 9.8,
+    "sr": 99,
+    "wk": 444,
+    "econ": 8.8
+   }
+  },
+  "91e40c29-4c54-4c5f-8683-0f9a752688c1": {
+   "hid": "7794da9b2ad0",
+   "name": "M Aamir Moin",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 432,
+    "rank": 173,
+    "bat": 45,
+    "bowl": 39,
+    "fld": 34.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 824,
+    "runs": 15188,
+    "avg": 27.5,
+    "sr": 127.5,
+    "wk": 232,
+    "econ": 8.15
+   }
+  },
+  "2fb080e2-aeef-4c66-aff0-b319b186d1f4": {
+   "hid": "a0d5dd09c2e2",
+   "name": "Ankit Arora",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 430,
+    "rank": 174,
+    "bat": 44.2,
+    "bowl": 33.9,
+    "fld": 61.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 296,
+    "runs": 5107,
+    "avg": 23.3,
+    "sr": 130,
+    "wk": 125,
+    "econ": 8.96
+   }
+  },
+  "80de6adf-3166-4531-875f-18af1a6f8be5": {
+   "hid": "a0487e668e5d",
+   "name": "Rahul Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 427,
+    "rank": 175,
+    "bat": 25.2,
+    "bowl": 48.1,
+    "fld": 32.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 235,
+    "runs": 902,
+    "avg": 12.2,
+    "sr": 87.1,
+    "wk": 181,
+    "econ": 7.17
+   }
+  },
+  "bb9a4b33-4b40-4820-87d9-9debf24ae916": {
+   "hid": "80c01b626327",
+   "name": "Ramit Gill",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 425,
+    "rank": 176,
+    "bat": 45.3,
+    "bowl": 33.3,
+    "fld": 36
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 385,
+    "runs": 7319,
+    "avg": 27.9,
+    "sr": 121.9,
+    "wk": 147,
+    "econ": 8.84
+   }
+  },
+  "929ca24c-1e3b-49e1-a1f0-b065ed54cb7b": {
+   "hid": "f4e4baef49c3",
+   "name": "Somya Vardhan Azad",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 425,
+    "rank": 177,
+    "bat": 49.6,
+    "bowl": 18,
+    "fld": 33.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 220,
+    "runs": 4910,
+    "avg": 26.8,
+    "sr": 136,
+    "wk": 16,
+    "econ": 10.41
+   }
+  },
+  "10648bdd-7467-4788-8678-4f39c75f74f2": {
+   "hid": "b3977389ecdb",
+   "name": "Bawa Mamik",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 422,
+    "rank": 178,
+    "bat": 44.5,
+    "bowl": 24.9,
+    "fld": 25.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 645,
+    "runs": 9500,
+    "avg": 18.9,
+    "sr": 133.9,
+    "wk": 108,
+    "econ": 9.46
+   }
+  },
+  "e8116c62-6106-4248-8dee-ddb8f4be17db": {
+   "hid": "f23ff2ce5bcd",
+   "name": "Pankaj Avlash",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 421,
+    "rank": 179,
+    "bat": 37.2,
+    "bowl": 41.9,
+    "fld": 61
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 1540,
+    "runs": 10034,
+    "avg": 19.6,
+    "sr": 111.7,
+    "wk": 487,
+    "econ": 7.54
+   }
+  },
+  "ce18553f-0005-4ecb-ad4b-9288d6fc14fc": {
+   "hid": "1a9ccbda5ef4",
+   "name": "Awanish Kumar Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 418,
+    "rank": 180,
+    "bat": 33.2,
+    "bowl": 44,
+    "fld": 42.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 605,
+    "runs": 5276,
+    "avg": 21.9,
+    "sr": 100.8,
+    "wk": 521,
+    "econ": 8.93
+   }
+  },
+  "7744144e-5316-4047-9e5b-bdf27f162d41": {
+   "hid": "33464ddb57e5",
+   "name": "Ankur Jain",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 416,
+    "rank": 181,
+    "bat": 44.2,
+    "bowl": 32,
+    "fld": 41.5
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 480,
+    "runs": 8424,
+    "avg": 24.2,
+    "sr": 125.2,
+    "wk": 151,
+    "econ": 8.57
+   }
+  },
+  "521e4552-c8ec-4da8-bd44-90c65b39064a": {
+   "hid": "ba9c2e4741f7",
+   "name": "Ankur Mishra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 415,
+    "rank": 182,
+    "bat": 42.2,
+    "bowl": 38.9,
+    "fld": 41.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 392,
+    "runs": 6846,
+    "avg": 26.3,
+    "sr": 118.9,
+    "wk": 137,
+    "econ": 8.24
+   }
+  },
+  "97ccb900-3827-45ff-81ff-f2966825d0e6": {
+   "hid": "d4c3eacb1712",
+   "name": "Ankush Mehra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 414,
+    "rank": 183,
+    "bat": 33.9,
+    "bowl": 43.8,
+    "fld": 36.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 139,
+    "runs": 979,
+    "avg": 15.8,
+    "sr": 107.1,
+    "wk": 119,
+    "econ": 8.38
+   }
+  },
+  "94834d66-cb14-46a7-a4ea-e2c450627dbb": {
+   "hid": "a65e9ae70185",
+   "name": "Manu Maini",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 397,
+    "rank": 184,
+    "bat": 44.7,
+    "bowl": 22.8,
+    "fld": 32.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 190,
+    "runs": 3957,
+    "avg": 24.4,
+    "sr": 125.1,
+    "wk": 14,
+    "econ": 9.51
+   }
+  },
+  "5787799b-82ce-4799-b51f-efd59b2efc8f": {
+   "hid": "481f07d9043f",
+   "name": "Anuj Gupta",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 394,
+    "rank": 185,
+    "bat": 43.2,
+    "bowl": 27.4,
+    "fld": 30.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 299,
+    "runs": 4345,
+    "avg": 16.7,
+    "sr": 130.6,
+    "wk": 88,
+    "econ": 10
+   }
+  },
+  "d925d920-6f9f-4a0c-bab1-bad45d84cd71": {
+   "hid": "f3c6c6640436",
+   "name": "Sumit Lakra",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 387,
+    "rank": 186,
+    "bat": 36.9,
+    "bowl": 39.7,
+    "fld": 31.4
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 438,
+    "runs": 6432,
+    "avg": 18.1,
+    "sr": 110.6,
+    "wk": 231,
+    "econ": 8.12
+   }
+  },
+  "edadaad3-38de-4a94-9569-ed6b711be615": {
+   "hid": "7522eb93fb54",
+   "name": "Navendu Boylla",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 384,
+    "rank": 187,
+    "bat": 39.5,
+    "bowl": 35.6,
+    "fld": 33.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 217,
+    "runs": 3696,
+    "avg": 19.8,
+    "sr": 115.8,
+    "wk": 65,
+    "econ": 8.23
+   }
+  },
+  "51aadea3-3f0d-4633-8bf2-9a2201698cce": {
+   "hid": "0155f2c64e43",
+   "name": "Sathya Ram",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 382,
+    "rank": 188,
+    "bat": 39.7,
+    "bowl": 30.8,
+    "fld": 45.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 668,
+    "runs": 11033,
+    "avg": 21.6,
+    "sr": 118,
+    "wk": 89,
+    "econ": 9.04
+   }
+  },
+  "81b1d4ff-613d-4b32-afff-5ae59d10dc3f": {
+   "hid": "62db170908ef",
+   "name": "Gaurav Gupta",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 350,
+    "rank": 189,
+    "bat": 15.3,
+    "bowl": 40.9,
+    "fld": 25.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 185,
+    "runs": 141,
+    "avg": 6.1,
+    "sr": 67.8,
+    "wk": 113,
+    "econ": 8.84
+   }
+  },
+  "a7c4f02e-be47-494c-b82b-c1ddfd218607": {
+   "hid": "ca51748eb132",
+   "name": "Gyanendra Srivastava",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 345,
+    "rank": 190,
+    "bat": 37.3,
+    "bowl": 23.5,
+    "fld": 36.6
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 475,
+    "runs": 7926,
+    "avg": 20,
+    "sr": 110.6,
+    "wk": 139,
+    "econ": 9.56
+   }
+  },
+  "f7f5770b-32ec-406c-90c3-9e7573da904a": {
+   "hid": "f30bb2784a41",
+   "name": "Prashant Arora",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 287,
+    "rank": 191,
+    "bat": 34,
+    "bowl": 8.6,
+    "fld": 29.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 316,
+    "runs": 3458,
+    "avg": 15.6,
+    "sr": 110.3,
+    "wk": 45,
+    "econ": 12.27
+   }
+  },
+  "094c906c-b6a5-4ab5-9fd4-ed3305ece811": {
+   "hid": "7c808d68d1ad",
+   "name": "Sridharan Kannan",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 244,
+    "rank": 192,
+    "bat": 29.1,
+    "bowl": 6.8,
+    "fld": 24.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 243,
+    "runs": 2432,
+    "avg": 13.1,
+    "sr": 100.6,
+    "wk": 10,
+    "econ": 11.16
+   }
+  },
+  "7f8d7f5f-33ef-4f1f-80fa-b81a206a4b89": {
+   "hid": "0b2a366dc3e5",
+   "name": "Jaipal Singh",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 612,
+    "rank": 193,
+    "bat": 36.4,
+    "bowl": 66.7,
+    "fld": 77.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 265,
+    "runs": 581,
+    "avg": 9.9,
+    "sr": 125,
+    "wk": 318,
+    "econ": 7.28
+   }
+  },
+  "f9cde25c-50d4-493a-abb9-9a27b7e081b7": {
+   "hid": "f6defeccff37",
+   "name": "Aneesh Gautam",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 586,
+    "rank": 194,
+    "bat": 45,
+    "bowl": 63.9,
+    "fld": 33.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 439,
+    "runs": 4178,
+    "avg": 16.5,
+    "sr": 140.6,
+    "wk": 568,
+    "econ": 7.69
+   }
+  },
+  "ab4a0aaa-0cf8-46d6-9c27-03c583fd6cfb": {
+   "hid": "f043848bae60",
+   "name": "Vineet Trehan",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 577,
+    "rank": 195,
+    "bat": 60.6,
+    "bowl": 16.3,
+    "fld": 68.2
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 50,
+    "runs": 982,
+    "avg": 39.3,
+    "sr": 153.9,
+    "wk": 7,
+    "econ": 10.35
+   }
+  },
+  "638d38e0-4660-487f-bfd5-9cac395e5440": {
+   "hid": "b463d7bfc721",
+   "name": "Vikram Sagar",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 573,
+    "rank": 196,
+    "bat": 18.3,
+    "bowl": 69.9,
+    "fld": 24.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 502,
+    "runs": 434,
+    "avg": 6.9,
+    "sr": 70.7,
+    "wk": 684,
+    "econ": 7.03
+   }
+  },
+  "41ebdb08-f818-4e9d-89e5-53465c605c1e": {
+   "hid": "363dee89d7f0",
+   "name": "Sunil Kumar V",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 572,
+    "rank": 197,
+    "bat": 61.5,
+    "bowl": 46.7,
+    "fld": 35.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 727,
+    "runs": 19041,
+    "avg": 30.7,
+    "sr": 163.2,
+    "wk": 345,
+    "econ": 7.78
+   }
+  },
+  "78e827d7-66e4-4068-b96c-66657edf5296": {
+   "hid": "b010ec72949e",
+   "name": "Vikram Singh Dahiya",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 545,
+    "rank": 198,
+    "bat": 21.7,
+    "bowl": 65,
+    "fld": 26.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 346,
+    "runs": 734,
+    "avg": 8.2,
+    "sr": 83.4,
+    "wk": 514,
+    "econ": 8.22
+   }
+  },
+  "8b65609f-2fbe-4f23-b59d-781d9dbbc5f8": {
+   "hid": "6cd6658091d4",
+   "name": "Lokesh Kumar",
+   "cat": "Special",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 534,
+    "rank": 199,
+    "bat": 38.4,
+    "bowl": 57.1,
+    "fld": 57.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 76,
+    "runs": 496,
+    "avg": 13.1,
+    "sr": 131.6,
+    "wk": 92,
+    "econ": 8.04
+   }
+  },
+  "3ced8dde-e840-4fe4-bd53-baae6a45621b": {
+   "hid": "c2ec00314ce9",
+   "name": "Saurabh Khanduri",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 486,
+    "rank": 200,
+    "bat": 30.5,
+    "bowl": 53.6,
+    "fld": 45.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 202,
+    "runs": 1148,
+    "avg": 12.3,
+    "sr": 106,
+    "wk": 240,
+    "econ": 8.49
+   }
+  },
+  "d5b7e219-96f8-4d83-96ec-4acd182c6003": {
+   "hid": "cbe2e844e460",
+   "name": "Saurav Suneja",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 478,
+    "rank": 201,
+    "bat": 29.4,
+    "bowl": 53.3,
+    "fld": 39.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 411,
+    "runs": 1904,
+    "avg": 12.8,
+    "sr": 103.4,
+    "wk": 486,
+    "econ": 8.78
+   }
+  },
+  "ee38d849-2231-44bd-a040-2fe938281c1d": {
+   "hid": "8ec8bedf1cb1",
+   "name": "Sunny Girotra",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 477,
+    "rank": 202,
+    "bat": 18.3,
+    "bowl": 57.1,
+    "fld": 24.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 377,
+    "runs": 378,
+    "avg": 6,
+    "sr": 72.7,
+    "wk": 423,
+    "econ": 7.77
+   }
+  },
+  "c65d2ad7-f81c-4ba1-b26e-dc3fbf74826f": {
+   "hid": "75e335b45583",
+   "name": "Shashi Sehrawat",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 475,
+    "rank": 203,
+    "bat": 31.2,
+    "bowl": 53.5,
+    "fld": 23.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 223,
+    "runs": 742,
+    "avg": 11.2,
+    "sr": 109.6,
+    "wk": 210,
+    "econ": 8.14
+   }
+  },
+  "d94eccd9-5e15-43c7-a25c-73900d28e612": {
+   "hid": "d246e21f272c",
+   "name": "Rahul Gupta",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 463,
+    "rank": 204,
+    "bat": 32.6,
+    "bowl": 50.4,
+    "fld": 40.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 520,
+    "runs": 3426,
+    "avg": 15.2,
+    "sr": 107.7,
+    "wk": 524,
+    "econ": 8.15
+   }
+  },
+  "213940d0-c53f-42ce-ac81-e1d7bd6a7fe2": {
+   "hid": "49be5af62e8c",
+   "name": "KARAN MINOCHA",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 463,
+    "rank": 205,
+    "bat": 24.2,
+    "bowl": 52.1,
+    "fld": 48.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 415,
+    "runs": 1373,
+    "avg": 11.3,
+    "sr": 90.7,
+    "wk": 492,
+    "econ": 8.63
+   }
+  },
+  "d6e888a8-4a54-4d23-ad97-f5e07e490b03": {
+   "hid": "0d2f7e169e8e",
+   "name": "Sharad Singh",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 434,
+    "rank": 206,
+    "bat": 28.9,
+    "bowl": 47.4,
+    "fld": 41.9
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 325,
+    "runs": 1044,
+    "avg": 12.7,
+    "sr": 100.8,
+    "wk": 266,
+    "econ": 7.87
+   }
+  },
+  "42cc5f88-8639-4985-b2ed-0c2e7328c1b9": {
+   "hid": "46ef93d334b0",
+   "name": "Sameer Johry",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 431,
+    "rank": 207,
+    "bat": 42.8,
+    "bowl": 36.5,
+    "fld": 73.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 246,
+    "runs": 1046,
+    "avg": 15.2,
+    "sr": 142.5,
+    "wk": 191,
+    "econ": 8.57
+   }
+  },
+  "de2a1e24-d6b7-4dbf-8760-34df0d02b794": {
+   "hid": "a31a5183768c",
+   "name": "Karan Bhatt",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 427,
+    "rank": 208,
+    "bat": 32.7,
+    "bowl": 45.9,
+    "fld": 34.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 831,
+    "runs": 5104,
+    "avg": 12.5,
+    "sr": 107.4,
+    "wk": 710,
+    "econ": 8.44
+   }
+  },
+  "1bd161ca-686d-48c2-b66f-0896b32988e1": {
+   "hid": "625f85c7ed40",
+   "name": "Choudhary Dheeraj",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 427,
+    "rank": 209,
+    "bat": 40.1,
+    "bowl": 43.6,
+    "fld": 39.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 170,
+    "runs": 706,
+    "avg": 13.6,
+    "sr": 133.5,
+    "wk": 146,
+    "econ": 8.31
+   }
+  },
+  "e8ab3a11-1b64-4e0f-b34f-3dd90a0fb05c": {
+   "hid": "27b5bc12a8f8",
+   "name": "Atul Sharma",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 389,
+    "rank": 210,
+    "bat": 41,
+    "bowl": 32.7,
+    "fld": 31
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 273,
+    "runs": 2409,
+    "avg": 13.9,
+    "sr": 131.8,
+    "wk": 190,
+    "econ": 8.96
+   }
+  },
+  "5444557c-5862-4379-acec-227b1c499eb3": {
+   "hid": "673577528786",
+   "name": "Yogesh Pushkarna",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 389,
+    "rank": 211,
+    "bat": 30.8,
+    "bowl": 41.9,
+    "fld": 25.3
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 192,
+    "runs": 283,
+    "avg": 9.4,
+    "sr": 110.1,
+    "wk": 154,
+    "econ": 8.39
+   }
+  },
+  "063b2c80-0895-4de8-aa66-f8b4058b9056": {
+   "hid": "1d1cd51d2ba9",
+   "name": "Mayank Tomar",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 381,
+    "rank": 212,
+    "bat": 22.2,
+    "bowl": 42.7,
+    "fld": 32.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 643,
+    "runs": 1812,
+    "avg": 11.5,
+    "sr": 82,
+    "wk": 562,
+    "econ": 8.91
+   }
+  },
+  "99a29fb2-5fa8-41fc-9b82-933fd5882940": {
+   "hid": "d65247ea92d3",
+   "name": "Sanjay singh singh",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 376,
+    "rank": 213,
+    "bat": 40,
+    "bowl": 29.5,
+    "fld": 33.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 192,
+    "runs": 2484,
+    "avg": 14,
+    "sr": 123.2,
+    "wk": 40,
+    "econ": 9.88
+   }
+  },
+  "c808fd15-8e33-45cb-a085-c6d3bf91497a": {
+   "hid": "6393f1d5186a",
+   "name": "Jayant Maini",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 374,
+    "rank": 214,
+    "bat": 41.1,
+    "bowl": 24.3,
+    "fld": 33.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 87,
+    "runs": 1047,
+    "avg": 15.2,
+    "sr": 144.2,
+    "wk": 14,
+    "econ": 8.85
+   }
+  },
+  "5f91cafc-3ad2-4227-9207-57ee368635fa": {
+   "hid": "42deacab39a2",
+   "name": "Varun Gupta",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 355,
+    "rank": 215,
+    "bat": 35.8,
+    "bowl": 33.3,
+    "fld": 38.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 216,
+    "runs": 2470,
+    "avg": 15,
+    "sr": 114.8,
+    "wk": 88,
+    "econ": 9.13
+   }
+  },
+  "f4aed0c4-10f4-4440-9166-812ab3413fb4": {
+   "hid": "6225f4457282",
+   "name": "Deepak Bajaj",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 334,
+    "rank": 216,
+    "bat": 23,
+    "bowl": 36.4,
+    "fld": 30.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 369,
+    "runs": 1051,
+    "avg": 11.6,
+    "sr": 83.9,
+    "wk": 332,
+    "econ": 9.83
+   }
+  },
+  "9bf2f246-9b11-41d9-8e8a-052d3cfb2146": {
+   "hid": "9b5a414906b0",
+   "name": "Anubhav Dubey",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 263,
+    "rank": 217,
+    "bat": 29.7,
+    "bowl": 14.5,
+    "fld": 21.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 40,
+    "runs": 84,
+    "avg": 9.3,
+    "sr": 105,
+    "wk": 19,
+    "econ": 11
+   }
+  },
+  "f3f200a5-9fe6-4509-b456-9d75db3c7a18": {
+   "hid": "0f137cd1da15",
+   "name": "Kanishk Sheel",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 259,
+    "rank": 218,
+    "bat": 13.8,
+    "bowl": 29.5,
+    "fld": 19.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 96,
+    "runs": 267,
+    "avg": 5.2,
+    "sr": 70.3,
+    "wk": 79,
+    "econ": 11.06
+   }
+  },
+  "66736c5b-797d-4d00-9371-caa46b3bba59": {
+   "hid": "8eef2b4825e4",
+   "name": "Nitin Gupta",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 234,
+    "rank": 219,
+    "bat": 25.2,
+    "bowl": 15.6,
+    "fld": 26.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 93,
+    "runs": 702,
+    "avg": 12.3,
+    "sr": 88.1,
+    "wk": 44,
+    "econ": 10.51
+   }
+  },
+  "0e3eb030-c948-4f2c-862b-b353d1bfb786": {
+   "hid": "3b09b9f6920f",
+   "name": "Manu Raj Talwar",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 227,
+    "rank": 220,
+    "bat": 26.3,
+    "bowl": 6.1,
+    "fld": 34.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 289,
+    "runs": 2748,
+    "avg": 11.9,
+    "sr": 91.2,
+    "wk": 1,
+    "econ": 12.89
+   }
+  },
+  "0615618b-5f83-4c74-9c87-8d69b5fd21d5": {
+   "hid": "16fcfc3d1bde",
+   "name": "Varun Venugopalan",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 207,
+    "rank": 221,
+    "bat": 18.1,
+    "bowl": 20.8,
+    "fld": 29.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 178,
+    "runs": 278,
+    "avg": 7.1,
+    "sr": 72.2,
+    "wk": 112,
+    "econ": 10.05
+   }
+  },
+  "0921dd17-283d-4b00-8c3c-be94b16b1ee0": {
+   "hid": "d287f40904f1",
+   "name": "Ranjan K Kochhar",
+   "cat": "Special",
+   "u35": false,
+   "auction": true,
+   "role": "No Stats",
+   "keeper": false,
+   "stats": {
+    "m": 0,
+    "runs": 0,
+    "avg": null,
+    "sr": null,
+    "wk": 0,
+    "econ": null
+   }
+  },
+  "e0498021-1dd1-4fad-a2cc-83c559886321": {
+   "hid": "5b548178914c",
+   "name": "Gurmeet Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 883,
+    "rank": null,
+    "bat": 95.9,
+    "bowl": 60,
+    "fld": 87
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 301,
+    "runs": 10454,
+    "avg": 61.9,
+    "sr": 230.2,
+    "wk": 304,
+    "econ": 7.38
+   },
+   "team": "UP Chandigarh Warriors",
+   "how": "retained"
+  },
+  "1a6552b2-e437-4705-bead-0839d00a7de6": {
+   "hid": "d76241ecc4c0",
+   "name": "Nikhil Raina",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 782,
+    "rank": null,
+    "bat": 86.1,
+    "bowl": 43,
+    "fld": 98.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 500,
+    "runs": 21706,
+    "avg": 50.8,
+    "sr": 202.7,
+    "wk": 182,
+    "econ": 8.62
+   },
+   "team": "Jaipur Blasters",
+   "how": "owner"
+  },
+  "2c1dcbce-9ae7-4961-88c8-dd081a6d949a": {
+   "hid": "69da9e82fc04",
+   "name": "Lokender Kumar",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 769,
+    "rank": null,
+    "bat": 83.1,
+    "bowl": 58.2,
+    "fld": 58.3
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 599,
+    "runs": 18397,
+    "avg": 43.4,
+    "sr": 211.2,
+    "wk": 447,
+    "econ": 6.73
+   },
+   "team": "ACCI Disruptors",
+   "how": "retained"
+  },
+  "33d338c6-b544-4391-bf9c-819cd360e559": {
+   "hid": "783c0c7c9fe7",
+   "name": "Anubhav Attri",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 761,
+    "rank": null,
+    "bat": 52.2,
+    "bowl": 84.8,
+    "fld": 41.3
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 316,
+    "runs": 5274,
+    "avg": 28.4,
+    "sr": 142.9,
+    "wk": 500,
+    "econ": 6.06
+   },
+   "team": "Lucknow Strikers",
+   "how": "retained"
+  },
+  "041d5008-081b-4fbe-9871-0ae104c3e2c7": {
+   "hid": "8df9ba2def36",
+   "name": "Hitesh Yadav",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 754,
+    "rank": null,
+    "bat": 82.4,
+    "bowl": 52.9,
+    "fld": 60.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 783,
+    "runs": 35048,
+    "avg": 77.7,
+    "sr": 176.8,
+    "wk": 427,
+    "econ": 7.33
+   },
+   "team": "Lucknow Strikers",
+   "how": "retained"
+  },
+  "3459b640-3067-4828-9ea2-93d996fe148e": {
+   "hid": "6de82f1710cb",
+   "name": "Abhinav Chaturvedi",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 735,
+    "rank": null,
+    "bat": 48.7,
+    "bowl": 81.2,
+    "fld": 56.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 366,
+    "runs": 4354,
+    "avg": 22.9,
+    "sr": 145.4,
+    "wk": 500,
+    "econ": 5.9
+   },
+   "team": "Gurugram Gladiators",
+   "how": "retained"
+  },
+  "f431011f-354a-43b1-a302-abae1bb94838": {
+   "hid": "ce42118b454a",
+   "name": "Harchit Sanan",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 730,
+    "rank": null,
+    "bat": 64.5,
+    "bowl": 75.6,
+    "fld": 67.7
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 206,
+    "runs": 3961,
+    "avg": 38.8,
+    "sr": 166.3,
+    "wk": 282,
+    "econ": 6.64
+   },
+   "team": "Goa Monks Cricket Club",
+   "how": "owner"
+  },
+  "44e6bf23-fd39-45f7-8831-94b650b46166": {
+   "hid": "5670768b7ebf",
+   "name": "Dheeraj Pathak",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 728,
+    "rank": null,
+    "bat": 78.1,
+    "bowl": 56.1,
+    "fld": 60.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 222,
+    "runs": 6689,
+    "avg": 47.1,
+    "sr": 188.5,
+    "wk": 165,
+    "econ": 7.35
+   },
+   "team": "Punjab Royals Legends",
+   "how": "retained"
+  },
+  "45731a87-55e5-425e-8559-4c8d9964de55": {
+   "hid": "1964bae618ee",
+   "name": "Vipul Sharma",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 717,
+    "rank": null,
+    "bat": 78.4,
+    "bowl": 49.6,
+    "fld": 59.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 393,
+    "runs": 11567,
+    "avg": 37.9,
+    "sr": 210.4,
+    "wk": 274,
+    "econ": 8.16
+   },
+   "team": "Haryana Hammers",
+   "how": "retained"
+  },
+  "c23b0172-57fb-442c-9250-51873a9a2e97": {
+   "hid": "6747d06d2f46",
+   "name": "Prateek Suneja",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 712,
+    "rank": null,
+    "bat": 78.1,
+    "bowl": 45.9,
+    "fld": 68.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 220,
+    "runs": 6679,
+    "avg": 40,
+    "sr": 202.5,
+    "wk": 144,
+    "econ": 8.64
+   },
+   "team": "Gurugram Gladiators",
+   "how": "owner"
+  },
+  "090104f5-8d69-4e5a-bc25-2be87b15efa0": {
+   "hid": "6a9ebde60ce6",
+   "name": "Sunil Singh Chauhan",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 702,
+    "rank": null,
+    "bat": 48.5,
+    "bowl": 76.7,
+    "fld": 59.2
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 559,
+    "runs": 4408,
+    "avg": 24,
+    "sr": 142.9,
+    "wk": 792,
+    "econ": 6.66
+   },
+   "team": "Jaipur Blasters",
+   "how": "retained"
+  },
+  "b489d06d-1955-4e5a-8e32-4dc70dd17ee2": {
+   "hid": "c7d90d827001",
+   "name": "Shubhendu Kaushik",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 692,
+    "rank": null,
+    "bat": 79.4,
+    "bowl": 33.5,
+    "fld": 58.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 538,
+    "runs": 21303,
+    "avg": 47.6,
+    "sr": 190.2,
+    "wk": 50,
+    "econ": 8.65
+   },
+   "team": "Delhi Giants",
+   "how": "owner"
+  },
+  "8e658d18-23e7-4ff3-8827-5516c7ee84f3": {
+   "hid": "22db06ad5f91",
+   "name": "Kuldeep Diwan",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 681,
+    "rank": null,
+    "bat": 56.8,
+    "bowl": 71.2,
+    "fld": 66.6
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 593,
+    "runs": 8646,
+    "avg": 29.1,
+    "sr": 160.2,
+    "wk": 762,
+    "econ": 7
+   },
+   "team": "Barrington Red Fox",
+   "how": "retained"
+  },
+  "db00c8f7-e22f-49dc-825a-5cda5c3dabd4": {
+   "hid": "39b99ba9993a",
+   "name": "Rohan Diwakar",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 670,
+    "rank": null,
+    "bat": 71.1,
+    "bowl": 46.2,
+    "fld": 89.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 288,
+    "runs": 9227,
+    "avg": 45.5,
+    "sr": 177.3,
+    "wk": 151,
+    "econ": 8.27
+   },
+   "team": "Lucknow Strikers",
+   "how": "retained"
+  },
+  "c22866d4-2a36-447f-afcb-c6e9e76a5041": {
+   "hid": "b8f2b24c9ae2",
+   "name": "Vikas Grover",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 664,
+    "rank": null,
+    "bat": 68.4,
+    "bowl": 58.8,
+    "fld": 68.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 693,
+    "runs": 24207,
+    "avg": 43.1,
+    "sr": 169.9,
+    "wk": 684,
+    "econ": 7.32
+   },
+   "team": "UP Chandigarh Warriors",
+   "how": "retained"
+  },
+  "d4f87608-51b5-4df4-b1ae-0d9ffd4dcb9f": {
+   "hid": "2fe46260c4f9",
+   "name": "Karamvir Singh Lall",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 664,
+    "rank": null,
+    "bat": 71.8,
+    "bowl": 44.8,
+    "fld": 72.9
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 632,
+    "runs": 21868,
+    "avg": 48.9,
+    "sr": 165.3,
+    "wk": 384,
+    "econ": 8.41
+   },
+   "team": "Tokyo Drifters",
+   "how": "retained"
+  },
+  "8b7a26ec-3149-4f65-9ad2-4aa5a5f23d96": {
+   "hid": "82e256d29e5a",
+   "name": "Vishal Dullu",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 658,
+    "rank": null,
+    "bat": 63,
+    "bowl": 66.4,
+    "fld": 66.8
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 852,
+    "runs": 23122,
+    "avg": 37.2,
+    "sr": 161.3,
+    "wk": 883,
+    "econ": 7.04
+   },
+   "team": "Punjab Royals Legends",
+   "how": "retained"
+  },
+  "658464df-e72d-45f7-b276-4d7e5ab19edc": {
+   "hid": "ee1247ceee8e",
+   "name": "Vished Banger",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 656,
+    "rank": null,
+    "bat": 72.9,
+    "bowl": 36.8,
+    "fld": 71.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 481,
+    "runs": 18079,
+    "avg": 54.6,
+    "sr": 165.6,
+    "wk": 301,
+    "econ": 8.76
+   },
+   "team": "UP Chandigarh Warriors",
+   "how": "owner"
+  },
+  "6e5f0b2b-7d71-4370-afdd-238226c351ae": {
+   "hid": "3cfb9ab7bbe2",
+   "name": "Monu Thapa",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 655,
+    "rank": null,
+    "bat": 56.9,
+    "bowl": 69.7,
+    "fld": 37.2
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 601,
+    "runs": 9924,
+    "avg": 31.9,
+    "sr": 155.5,
+    "wk": 664,
+    "econ": 6.61
+   },
+   "team": "Goa Monks Cricket Club",
+   "how": "retained"
+  },
+  "56e0cace-4a4f-4a0d-9b61-ae1ecbddfbe4": {
+   "hid": "945f585b7a50",
+   "name": "Abhishek Kohli",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 644,
+    "rank": null,
+    "bat": 67.1,
+    "bowl": 59.5,
+    "fld": 43.6
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 329,
+    "runs": 7251,
+    "avg": 32.1,
+    "sr": 184.1,
+    "wk": 318,
+    "econ": 7.61
+   },
+   "team": "Bhiwadi Power Wings",
+   "how": "owner"
+  },
+  "61de2a1d-f69c-4d38-bf91-fdbc8e48b8c2": {
+   "hid": "17c8ff0d3645",
+   "name": "Rajesh Varma",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 642,
+    "rank": null,
+    "bat": 37,
+    "bowl": 71.4,
+    "fld": 65.6
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 397,
+    "runs": 3705,
+    "avg": 18.6,
+    "sr": 115.4,
+    "wk": 480,
+    "econ": 6.56
+   },
+   "team": "Bhiwadi Power Wings",
+   "how": "owner"
+  },
+  "25a24ed9-9dc3-4162-8641-40c4e7f4eda9": {
+   "hid": "4723406580f6",
+   "name": "Mandeep Sangwan",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 617,
+    "rank": null,
+    "bat": 65.7,
+    "bowl": 48.3,
+    "fld": 55.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 386,
+    "runs": 12310,
+    "avg": 44.1,
+    "sr": 157.7,
+    "wk": 188,
+    "econ": 7.65
+   },
+   "team": "Haryana Hammers",
+   "how": "owner"
+  },
+  "ba7bc904-70ed-4361-9068-7bc3db362020": {
+   "hid": "ad2d4cb09674",
+   "name": "Chetan Sharma",
+   "cat": "A",
+   "u35": true,
+   "auction": false,
+   "spi": {
+    "score": 616,
+    "rank": null,
+    "bat": 71.9,
+    "bowl": 29.4,
+    "fld": 36.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 453,
+    "runs": 16266,
+    "avg": 44.1,
+    "sr": 176.4,
+    "wk": 47,
+    "econ": 9.38
+   },
+   "team": "Delhi Giants",
+   "how": "owner"
+  },
+  "2db1b08d-6ee8-486e-8589-68c89080d282": {
+   "hid": "d9ed44f5efb1",
+   "name": "Siddharth Juneja",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 601,
+    "rank": null,
+    "bat": 63.9,
+    "bowl": 42.7,
+    "fld": 72.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 521,
+    "runs": 12360,
+    "avg": 34.5,
+    "sr": 173.9,
+    "wk": 225,
+    "econ": 7.35
+   },
+   "team": "Jaipur Blasters",
+   "how": "owner"
+  },
+  "eafb7156-d97b-4328-a0d2-a7527aaf8379": {
+   "hid": "306fdc69082b",
+   "name": "Jasneet Singh Kohli",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 600,
+    "rank": null,
+    "bat": 58.9,
+    "bowl": 59.5,
+    "fld": 72.9
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 372,
+    "runs": 5872,
+    "avg": 30.7,
+    "sr": 166.2,
+    "wk": 331,
+    "econ": 7.13
+   },
+   "team": "Tokyo Drifters",
+   "how": "retained"
+  },
+  "64e12029-35e1-435e-8fc7-999b0b2dadd1": {
+   "hid": "c95b6db63b56",
+   "name": "Aditya Narayan Mahajan",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 597,
+    "rank": null,
+    "bat": 63.1,
+    "bowl": 27.1,
+    "fld": 38
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 358,
+    "runs": 10046,
+    "avg": 33.6,
+    "sr": 168.3,
+    "wk": 10,
+    "econ": 8.53
+   },
+   "team": "Bhiwadi Power Wings",
+   "how": "retained"
+  },
+  "9a80ab74-d129-4c37-8e34-1d86fc10dafa": {
+   "hid": "9db6733cd04a",
+   "name": "Kapil Mehta",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 593,
+    "rank": null,
+    "bat": 57.5,
+    "bowl": 59.3,
+    "fld": 65.1
+   },
+   "role": "All-rounder",
+   "keeper": true,
+   "stats": {
+    "m": 538,
+    "runs": 13457,
+    "avg": 35.6,
+    "sr": 145.9,
+    "wk": 570,
+    "econ": 7.59
+   },
+   "team": "Barrington Red Fox",
+   "how": "owner"
+  },
+  "f2c04be4-d310-4abb-8084-f4844ac582c0": {
+   "hid": "99703afeb0d8",
+   "name": "Ullas Singh",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 590,
+    "rank": null,
+    "bat": 67,
+    "bowl": 33,
+    "fld": 43.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 454,
+    "runs": 14621,
+    "avg": 44.4,
+    "sr": 160.3,
+    "wk": 117,
+    "econ": 9.12
+   },
+   "team": "Barrington Red Fox",
+   "how": "retained"
+  },
+  "8d65be33-03db-457b-8850-1b19f761e60d": {
+   "hid": "326dca785f5c",
+   "name": "Dharmender Dharmender",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 588,
+    "rank": null,
+    "bat": 52.8,
+    "bowl": 61.3,
+    "fld": 44.7
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 293,
+    "runs": 4449,
+    "avg": 23.3,
+    "sr": 156.6,
+    "wk": 289,
+    "econ": 6.86
+   },
+   "team": "Bhiwadi Power Wings",
+   "how": "retained"
+  },
+  "533ddc15-e3af-47f9-a3ee-a3ee187c5a46": {
+   "hid": "8a9dcd4e89a8",
+   "name": "Ayush Jagga",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 584,
+    "rank": null,
+    "bat": 65.6,
+    "bowl": 34.9,
+    "fld": 45.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1180,
+    "runs": 44891,
+    "avg": 51.6,
+    "sr": 144.2,
+    "wk": 112,
+    "econ": 8.43
+   },
+   "team": "Gurugram Gladiators",
+   "how": "owner"
+  },
+  "fb60a91e-e8f4-4b8f-ad1c-6e18651100dc": {
+   "hid": "9541effee12c",
+   "name": "Bhupender Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 584,
+    "rank": null,
+    "bat": 61.5,
+    "bowl": 50.2,
+    "fld": 44.7
+   },
+   "role": "All-rounder",
+   "keeper": true,
+   "stats": {
+    "m": 331,
+    "runs": 8344,
+    "avg": 32.7,
+    "sr": 163.9,
+    "wk": 209,
+    "econ": 8.25
+   },
+   "team": "Haryana Hammers",
+   "how": "owner"
+  },
+  "3db2bce9-be15-49d6-b457-1a2f1feebc7b": {
+   "hid": "34973bac875c",
+   "name": "Ankit Bajpai",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 578,
+    "rank": null,
+    "bat": 55.1,
+    "bowl": 58.3,
+    "fld": 61.6
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 673,
+    "runs": 16176,
+    "avg": 33,
+    "sr": 145.8,
+    "wk": 613,
+    "econ": 7.42
+   },
+   "team": "Jaipur Blasters",
+   "how": "owner"
+  },
+  "205b8600-94dc-42f0-9125-3423208bf7b1": {
+   "hid": "5548abd37b15",
+   "name": "Ombir Singh",
+   "cat": "Special",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 572,
+    "rank": null,
+    "bat": 46.8,
+    "bowl": 61.2,
+    "fld": 39.2
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 264,
+    "runs": 3978,
+    "avg": 32.6,
+    "sr": 118.4,
+    "wk": 213,
+    "econ": 6.65
+   },
+   "team": "Haryana Hammers",
+   "how": "retained"
+  },
+  "4de29a0e-0452-4326-8238-fab9bace9d3a": {
+   "hid": "6c2237ad641d",
+   "name": "Devender Mann",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 570,
+    "rank": null,
+    "bat": 49.4,
+    "bowl": 59.6,
+    "fld": 49.2
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 450,
+    "runs": 3414,
+    "avg": 19.1,
+    "sr": 150.1,
+    "wk": 539,
+    "econ": 7.96
+   },
+   "team": "Delhi Giants",
+   "how": "retained"
+  },
+  "571d7f26-6d38-4d68-9c0b-fd1c8d70e3ac": {
+   "hid": "7f7f6269533d",
+   "name": "Sajal Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 560,
+    "rank": null,
+    "bat": 43.4,
+    "bowl": 59.9,
+    "fld": 47.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 740,
+    "runs": 10325,
+    "avg": 21.8,
+    "sr": 128.7,
+    "wk": 746,
+    "econ": 7.57
+   },
+   "team": "Gurugram Gladiators",
+   "how": "retained"
+  },
+  "ff80e90b-a51f-4d4f-a687-787b6238c236": {
+   "hid": "fdbc9664d8fa",
+   "name": "Sachin Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 546,
+    "rank": null,
+    "bat": 54,
+    "bowl": 52.9,
+    "fld": 71.5
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 503,
+    "runs": 11551,
+    "avg": 33.6,
+    "sr": 140.5,
+    "wk": 504,
+    "econ": 7.42
+   },
+   "team": "Delhi Giants",
+   "how": "retained"
+  },
+  "327c1d7f-ca88-4f9b-a661-8e63213cbd26": {
+   "hid": "1bec1ec34fda",
+   "name": "Saurabh Malik",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 546,
+    "rank": null,
+    "bat": 58.7,
+    "bowl": 35.8,
+    "fld": 67.8
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 65,
+    "runs": 1242,
+    "avg": 23,
+    "sr": 174,
+    "wk": 55,
+    "econ": 8.96
+   },
+   "team": "Barrington Red Fox",
+   "how": "retained"
+  },
+  "3ab51421-ae3f-4068-97cf-74814f95d74a": {
+   "hid": "3df427893966",
+   "name": "Amrinder Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 537,
+    "rank": null,
+    "bat": 53.6,
+    "bowl": 49.8,
+    "fld": 69.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 377,
+    "runs": 4795,
+    "avg": 27.6,
+    "sr": 156.9,
+    "wk": 311,
+    "econ": 7.39
+   },
+   "team": "ACCI Disruptors",
+   "how": "retained"
+  },
+  "7d0ed24d-3842-4b70-baf0-440dd93e5c71": {
+   "hid": "47d77839de03",
+   "name": "Sunil Bansal",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 530,
+    "rank": null,
+    "bat": 46,
+    "bowl": 55.5,
+    "fld": 43.5
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 342,
+    "runs": 7711,
+    "avg": 28.6,
+    "sr": 119.2,
+    "wk": 285,
+    "econ": 7.26
+   },
+   "team": "Punjab Royals Legends",
+   "how": "owner"
+  },
+  "15b836f0-ab94-481a-b551-e94f5cf16b99": {
+   "hid": "c4f73db71959",
+   "name": "Ravinder Kumar Nandal",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 527,
+    "rank": null,
+    "bat": 55,
+    "bowl": 39.9,
+    "fld": 70.2
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 639,
+    "runs": 15489,
+    "avg": 29.8,
+    "sr": 146.7,
+    "wk": 166,
+    "econ": 8.34
+   },
+   "team": "Punjab Royals Legends",
+   "how": "owner"
+  },
+  "9429e09a-4976-4339-9772-0e24ea423bd0": {
+   "hid": "ea28b8834aa4",
+   "name": "Kuldeep Negi",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 526,
+    "rank": null,
+    "bat": 54.7,
+    "bowl": 41.9,
+    "fld": 64.3
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 241,
+    "runs": 5279,
+    "avg": 33.6,
+    "sr": 145,
+    "wk": 119,
+    "econ": 8.26
+   },
+   "team": "Punjab Royals Legends",
+   "how": "retained"
+  },
+  "2d3fa3d2-0427-4a58-8dd0-6c1363f24e2f": {
+   "hid": "1c689377ab3c",
+   "name": "Hemant Balyan",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 518,
+    "rank": null,
+    "bat": 53,
+    "bowl": 43.4,
+    "fld": 67.7
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 517,
+    "runs": 10593,
+    "avg": 36.8,
+    "sr": 135.7,
+    "wk": 398,
+    "econ": 8.51
+   },
+   "team": "Jaipur Blasters",
+   "how": "retained"
+  },
+  "3e9ec081-bac3-4450-b778-a9390a8b8722": {
+   "hid": "8bd908cb52c0",
+   "name": "Pradeep Mahlawat",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 515,
+    "rank": null,
+    "bat": 55.1,
+    "bowl": 38.9,
+    "fld": 48.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 759,
+    "runs": 12844,
+    "avg": 27.9,
+    "sr": 155.8,
+    "wk": 411,
+    "econ": 7.96
+   },
+   "team": "ACCI Disruptors",
+   "how": "owner"
+  },
+  "1dae0b32-4b42-4d36-9f4c-8f975a6ed45e": {
+   "hid": "a317d21b4fad",
+   "name": "Saurabh Anand",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 500,
+    "rank": null,
+    "bat": 46.4,
+    "bowl": 49,
+    "fld": 79.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 844,
+    "runs": 15651,
+    "avg": 25.5,
+    "sr": 137.7,
+    "wk": 711,
+    "econ": 8.39
+   },
+   "team": "Tokyo Drifters",
+   "how": "owner"
+  },
+  "dc8220ec-e7f8-45f6-afae-af934bcc1588": {
+   "hid": "93d6bb61dd4f",
+   "name": "Vishal Salgy",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 495,
+    "rank": null,
+    "bat": 54,
+    "bowl": 37.1,
+    "fld": 32.6
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 1628,
+    "runs": 45005,
+    "avg": 32.6,
+    "sr": 140.6,
+    "wk": 87,
+    "econ": 8.04
+   },
+   "team": "ACCI Disruptors",
+   "how": "owner"
+  },
+  "b4d94ae4-0dd1-4f38-b10c-53c219ceb9f3": {
+   "hid": "5e620a5d8a08",
+   "name": "Gaganpreet Singh",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 474,
+    "rank": null,
+    "bat": 51,
+    "bowl": 34.9,
+    "fld": 44.7
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 518,
+    "runs": 10550,
+    "avg": 27.2,
+    "sr": 138.1,
+    "wk": 154,
+    "econ": 8.31
+   },
+   "team": "UP Chandigarh Warriors",
+   "how": "owner"
+  },
+  "05aeeb33-f638-410b-9e10-790eb877c7c5": {
+   "hid": "5480cf38c454",
+   "name": "Sameer Bhalla",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 470,
+    "rank": null,
+    "bat": 46.7,
+    "bowl": 26.2,
+    "fld": 50.3
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 302,
+    "runs": 6448,
+    "avg": 24.5,
+    "sr": 129.5,
+    "wk": 103,
+    "econ": 10.38
+   },
+   "team": "Goa Monks Cricket Club",
+   "how": "owner"
+  },
+  "7ae0de69-5b47-4bd2-bae1-3e0eeea113b4": {
+   "hid": "20697ec38dc1",
+   "name": "Akshit Diviaj Gupta",
+   "cat": "Special",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 468,
+    "rank": null,
+    "bat": 26.5,
+    "bowl": 53.6,
+    "fld": 27.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 210,
+    "runs": 1550,
+    "avg": 13,
+    "sr": 86.9,
+    "wk": 224,
+    "econ": 8.53
+   },
+   "team": "Bhiwadi Power Wings",
+   "how": "owner"
+  },
+  "0df4ebc5-0a3b-4ce9-81e9-d02df1f78897": {
+   "hid": "958564964d97",
+   "name": "Parakh Kapoor",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 452,
+    "rank": null,
+    "bat": 44.4,
+    "bowl": 46.1,
+    "fld": 36.1
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 229,
+    "runs": 3804,
+    "avg": 19.4,
+    "sr": 132.3,
+    "wk": 249,
+    "econ": 9.71
+   },
+   "team": "Delhi Giants",
+   "how": "owner"
+  },
+  "2e6a6b00-f1a4-4668-8c9a-265d940fb5e2": {
+   "hid": "c9aeef755016",
+   "name": "Gaurav Sethi",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 445,
+    "rank": null,
+    "bat": 50.9,
+    "bowl": 21.1,
+    "fld": 42
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 345,
+    "runs": 7447,
+    "avg": 24.8,
+    "sr": 141.5,
+    "wk": 38,
+    "econ": 8.99
+   },
+   "team": "Gurugram Gladiators",
+   "how": "owner"
+  },
+  "b372068c-c9b3-488d-8185-4e141819c189": {
+   "hid": "d2bf8ea61adf",
+   "name": "Aditya Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 442,
+    "rank": null,
+    "bat": 46.7,
+    "bowl": 36.1,
+    "fld": 39.8
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 272,
+    "runs": 5226,
+    "avg": 22.3,
+    "sr": 131.9,
+    "wk": 156,
+    "econ": 9.31
+   },
+   "team": "Goa Monks Cricket Club",
+   "how": "owner"
+  },
+  "2f3f062a-2a61-4f83-b531-ed23ea569600": {
+   "hid": "85a64c6a0a34",
+   "name": "Saransh Sharma",
+   "cat": "Special",
+   "u35": true,
+   "auction": false,
+   "spi": {
+    "score": 404,
+    "rank": null,
+    "bat": 20.3,
+    "bowl": 45.3,
+    "fld": 46.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 153,
+    "runs": 375,
+    "avg": 9.6,
+    "sr": 76.2,
+    "wk": 131,
+    "econ": 8.39
+   },
+   "team": "Barrington Red Fox",
+   "how": "owner"
+  },
+  "978704c4-a9bd-4a02-a6e4-72073407cbc0": {
+   "hid": "4c7edcda0648",
+   "name": "Prashant Yadav",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 380,
+    "rank": null,
+    "bat": 36.2,
+    "bowl": 38.3,
+    "fld": 39.7
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 632,
+    "runs": 7935,
+    "avg": 18.5,
+    "sr": 112.2,
+    "wk": 381,
+    "econ": 9.03
+   },
+   "team": "Lucknow Strikers",
+   "how": "owner"
+  },
+  "828f6fe2-ce59-4a2c-a8d7-6baa4711738a": {
+   "hid": "d6006b141588",
+   "name": "Vikram Chadha",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 379,
+    "rank": null,
+    "bat": 40.4,
+    "bowl": 30.5,
+    "fld": 30.8
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 1012,
+    "runs": 17391,
+    "avg": 24.6,
+    "sr": 117.1,
+    "wk": 369,
+    "econ": 9.01
+   },
+   "team": "Tokyo Drifters",
+   "how": "owner"
+  },
+  "d05c502b-7112-440f-a1e3-249fd4e2d4ad": {
+   "hid": "2f7249050134",
+   "name": "Sandeep Kumar",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 369,
+    "rank": null,
+    "bat": 40.2,
+    "bowl": 28.5,
+    "fld": 20.6
+   },
+   "role": "All-rounder",
+   "keeper": false,
+   "stats": {
+    "m": 51,
+    "runs": 815,
+    "avg": 24.7,
+    "sr": 114.6,
+    "wk": 11,
+    "econ": 10.65
+   },
+   "team": "UP Chandigarh Warriors",
+   "how": "owner"
+  },
+  "39f75475-a935-4169-9045-74ead6a50321": {
+   "hid": "4e05aa15222d",
+   "name": "Bharat Sharma",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 347,
+    "rank": null,
+    "bat": 40.1,
+    "bowl": 12.8,
+    "fld": 40.4
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 238,
+    "runs": 3486,
+    "avg": 18,
+    "sr": 117.4,
+    "wk": 13,
+    "econ": 9.66
+   },
+   "team": "Haryana Hammers",
+   "how": "owner"
+  },
+  "9ccc13bd-b0fb-45ff-8332-61bf9735160a": {
+   "hid": "733a0071befa",
+   "name": "Luvi Grover",
+   "cat": "B",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 342,
+    "rank": null,
+    "bat": 38.3,
+    "bowl": 18.5,
+    "fld": 34.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 714,
+    "runs": 11864,
+    "avg": 19.6,
+    "sr": 111.2,
+    "wk": 59,
+    "econ": 8.72
+   },
+   "team": "Lucknow Strikers",
+   "how": "owner"
+  },
+  "92e6b196-8ea6-47c0-b263-6f9eaeb1a9a6": {
+   "hid": "75a778548326",
+   "name": "Sumit Talwar",
+   "cat": "Special",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 312,
+    "rank": null,
+    "bat": 36.7,
+    "bowl": 6.3,
+    "fld": 49.1
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 254,
+    "runs": 2916,
+    "avg": 12.5,
+    "sr": 117.4,
+    "wk": 3,
+    "econ": 11.72
+   },
+   "team": "Tokyo Drifters",
+   "how": "owner"
+  },
+  "dfbd1869-c897-4bda-8642-8cce747225f4": {
+   "hid": "f2637dae4874",
+   "name": "Russell Stamets",
+   "cat": "Special",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 237,
+    "rank": null,
+    "bat": 28.1,
+    "bowl": 6.3,
+    "fld": 27.9
+   },
+   "role": "Batter",
+   "keeper": false,
+   "stats": {
+    "m": 475,
+    "runs": 5593,
+    "avg": 16.6,
+    "sr": 88.8,
+    "wk": 7,
+    "econ": 10.85
+   },
+   "team": "ACCI Disruptors",
+   "how": "owner"
+  }
+ }
+}

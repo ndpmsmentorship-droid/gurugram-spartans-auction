@@ -4,7 +4,7 @@
 // If you change a number here, change it in auction_rules too.
 //
 // Source: the league platform's tournament config (pulled 14-Aug-26).
-// min_increment 500 — Season 1 cleared at ₹500 steps (…372,500 / …431,500).
+// min_increment 500 — Season 1 cleared at 500 pts steps (…372,500 / …431,500).
 
 import { normCategory, type AuctionCategory } from "@/lib/scout/tier";
 import { LEAGUE } from "@/lib/league";
@@ -29,10 +29,27 @@ const SDLL_RULES: Rules = {
   cap: { "A+": 3, A: 8, B: 13, Special: 3 },
 };
 
+// SLL-2 as the hall runs it (hall/lib/rules.mjs, rule book as amended 15 Dec 2026): a squad of exactly 18,
+// at most 6 from Category A, exactly 2 Legends ("Special"), at most 2 under 35 (owners included); base A 35,000 ·
+// B 20,000 · Legend 15,000 pts, steps 10,000 · 5,000 · 5,000; open bidding stops at 75,000 pts, sealed bids up to
+// 1,50,000 pts. Used by the War Room (18 Dec 2026); SDLL_RULES above still drive the old admin console.
+// cap = most a squad may hold of each category (B is bounded only by the 18 and the 2 Legend places).
+export const SLL2_RULES: Rules = {
+  squadMin: 18,
+  squadMax: 18,
+  maxBid: 150000,
+  minIncrement: 5000,
+  base: { "A+": 35000, A: 35000, B: 20000, Special: 15000 },
+  cap: { "A+": 0, A: 6, B: 16, Special: 2 },
+  step: { "A+": 10000, A: 10000, B: 5000, Special: 5000 },
+};
+export const SLL2_U35_MAX = 2;
+export const SLL2_OPEN_CAP = 75000;
+
 // USCL Season 2 OFFICIAL RULEBOOK (received 2 Oct 2026):
 //  - auction base / increment: Legend 3K / 1K · A+ 20K / 5K · A 10K / 3K · B 6K / 2K
-//  - purse ₹1,75,000 (after owner-player value) + optional top-ups ₹50,000 and
-//    ₹25,000 during the auction → ₹2,50,000 at most
+//  - purse 1,75,000 pts (after owner-player value) + optional top-ups 50,000 pts and
+//    25,000 pts during the auction → 2,50,000 pts at most
 //  - squad 18–20 including owners; age above 30 and below 35: max 3 bought
 //  - category mixes (0 A+ · 6 A · 6 B, 1 A+ · 5 A · 6 B, or 2 A+ · 3 A · 7 B, + 1 Legend) apply to
 //    the match-day XII, not to buying — so no category caps on purchase.
@@ -86,7 +103,7 @@ export const categoryCap = (c: string | null | undefined, r: Rules = DEFAULT_RUL
   r.cap[normCategory(c) ?? "B"];
 
 export const inr = (n: number | null | undefined) =>
-  "₹" + Math.round(n || 0).toLocaleString("en-IN");
+  Math.round(n || 0).toLocaleString("en-IN") + " pts";
 
 /** Quick-raise ladder — coarser as the price climbs, the way a room bids. */
 export function raiseSteps(current: number | null, base: number, r: Rules = DEFAULT_RULES, category?: string | null) {

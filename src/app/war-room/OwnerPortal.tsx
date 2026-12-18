@@ -8,6 +8,7 @@ import LivePool from "./LivePool";
 import AIChat from "./AIChat";
 import OwnersCircle from "./OwnersCircle";
 import SealedBid from "./SealedBid";
+import TenderButton from "./TenderButton";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
@@ -86,12 +87,13 @@ export default function OwnerPortal({
               >
                 <span className="sm:hidden">{t.short}</span>
                 <span className="hidden sm:inline">{t.label}</span>
-                {t.key === "live" && <span className="ml-1.5 hidden rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold sm:inline">soon</span>}
               </button>
             ))}
             {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
                 book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
-            <a href={`/spartansscout/api/library?tab=${tab}`} className="ml-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3 py-1.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A] sm:px-3.5">
+            {/* Secret bid: always in the bar, live only while the operator has a sealed tender open (Nikhil, 17 Dec 2026). */}
+            <TenderButton team={plan.team.name} />
+            <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium text-white/65 transition hover:text-white sm:px-4 sm:text-sm">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>
               <span className="sr-only sm:hidden">Library</span>
@@ -131,32 +133,8 @@ export default function OwnerPortal({
           <OwnersCircle {...circle} />
         </div>
         <div hidden={tab !== "live"}>
-          {/* Work in progress for owners until auction night is ready (Nikhil, 25 Nov 2026); the league admin still sees it. */}
-          {warRoom.canRecord ? (
-            <>
-              <p className="mx-auto mb-3 max-w-[1280px] rounded-[10px] border border-dashed border-gold-line bg-gold-fill px-3 py-2 text-[0.78rem] text-gold">
-                Work in progress — owners see a &ldquo;coming soon&rdquo; page here; only the league admin sees the War Room.
-              </p>
-              <WarRoom {...warRoom} onSnapshot={(read) => (snapshot.current = read)} />
-            </>
-          ) : (
-            <section className="mx-auto max-w-[640px] rounded-[18px] border border-line bg-surface p-6 text-center shadow-[var(--elev-sm)] sm:p-10">
-              <p className="eyebrow">War Zone · coming soon</p>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase leading-tight">Your auction-night console</h2>
-              <p className="mx-auto mt-3 max-w-[46ch] text-sm text-muted">
-                Purse, open slots, the player on the block and who can still afford him — live on auction night, Sat 19 Dec. We&rsquo;re still building it and will open it before the auction.
-              </p>
-              <p className="mx-auto mt-2 max-w-[46ch] text-sm text-muted">Until then, build your squad of 18 on the Plan tab and go through the Final pool.</p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={() => setTab("plan")} className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white">
-                  Plan your squad
-                </button>
-                <button type="button" onClick={() => setTab("pool")} className="rounded-full border border-line px-5 py-2.5 text-sm font-medium">
-                  Final pool
-                </button>
-              </div>
-            </section>
-          )}
+          {/* Open to franchise owners for auction night (18 Dec 2026): each owner sees his own franchise. */}
+          <WarRoom {...warRoom} onSnapshot={(read) => (snapshot.current = read)} />
         </div>
       </div>
 

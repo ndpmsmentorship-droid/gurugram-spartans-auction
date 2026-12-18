@@ -74,12 +74,11 @@ function LoginTabs() {
         >
           <span className="sm:hidden">{t.short}</span>
           <span className="hidden sm:inline">{t.label}</span>
-          {t.key === "live" && <span className="ml-1.5 hidden rounded-full bg-gold-fill px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wide text-gold sm:inline">soon</span>}
         </Link>
       ))}
       <Link
         href={signInTo("/api/library")}
-        className="ml-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF1F8E] px-3 py-1.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(255,31,142,.35)] transition hover:bg-[#E0127A] sm:px-3.5"
+        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium text-white/65 transition hover:text-white sm:px-4 sm:text-sm"
       >
         <span aria-hidden>▶</span>
         <span className="hidden sm:inline">Ball Library</span>

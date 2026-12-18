@@ -67,6 +67,7 @@ export type PoolEntry = {
   roleTags: RoleTag[]; // top-10 jobs in the top leagues, e.g. Death bowler #2 (role-tags.ts)
   tags: string[]; // CricHeroes player-type tags, e.g. Hard Hitter · Economist
   chLink: string | null; // public CricHeroes profile (https://cricheroes.com/… only)
+  sold?: { team: string; price: number } | null; // bought in the hall tonight (laid on in the browser, LivePool usePool)
 };
 
 const SEASON = "SDLL-S2";

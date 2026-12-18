@@ -38,7 +38,7 @@ export function normCategory(c: string | null | undefined): AuctionCategory | nu
 export function catLabel(c: string | null | undefined): string {
   const n = normCategory(c);
   if (!n) return c ?? "";
-  return n === "Special" && LEAGUE === "uscl" ? "Legend" : n;
+  return n === "Special" ? "Legend" : n; // SLL-2 calls them Legends too (18 Dec 2026)
 }
 
 // "Premium" = the two U35 marquee categories. Kept under the old name because

@@ -276,7 +276,9 @@ export default function WarRoom(props: {
           return r && (Number(r.purse_total) !== t.purse_total || r.purse_max !== t.purse_max) ? { ...t, purse_total: Number(r.purse_total), purse_max: r.purse_max } : t;
         }));
       }
-      if (sold.data) {
+      // SLL-2 squads come from the page and the hall alone (20 Dec 2026): a slow database read no longer holds them back,
+      // and a failed hall read keeps the squads as they were instead of wiping tonight's sales.
+      if (sdll ? !!hall : sold.data) {
         type SoldRow = { id: string; team_id: string; sold_price: number; acquired: string; rtm_against: string | null };
         const base = sdll
           ? (props.players.filter((p) => p.team_id).map((p) => ({ id: p.id, team_id: p.team_id, sold_price: p.sold_price, acquired: p.acquired, rtm_against: null })) as unknown as SoldRow[])

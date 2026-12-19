@@ -6832,6 +6832,54 @@
    },
    "team": "ACCI Disruptors",
    "how": "owner"
+  },
+  "f73358fe-696c-4550-986c-ecbccc17b357": {
+   "hid": "9a9a59164cfa",
+   "name": "Madhur Malhotra",
+   "cat": "A",
+   "u35": true,
+   "auction": true,
+   "spi": {
+    "score": 677,
+    "rank": null,
+    "bat": null,
+    "bowl": null,
+    "fld": null
+   },
+   "role": "Batter",
+   "keeper": true,
+   "stats": {
+    "m": 467,
+    "runs": 16930,
+    "avg": 49.2,
+    "sr": 181.5,
+    "wk": 362,
+    "econ": 8.04
+   }
+  },
+  "fbe7d089-6a7e-4f0f-a710-fa2ac2fc5ee0": {
+   "hid": "b46928f9f83b",
+   "name": "Ashok Yadav",
+   "cat": "B",
+   "u35": false,
+   "auction": true,
+   "spi": {
+    "score": 455,
+    "rank": null,
+    "bat": null,
+    "bowl": null,
+    "fld": null
+   },
+   "role": "Bowler",
+   "keeper": true,
+   "stats": {
+    "m": 587,
+    "runs": 7286,
+    "avg": 17.6,
+    "sr": 112.5,
+    "wk": 98,
+    "econ": 7.27
+   }
   }
  }
 }

@@ -40,7 +40,8 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
       ]);
       if (!alive) return;
       setSynced(Date.now());
-      if (sold.data) {
+      // SLL-2 (20 Dec 2026): needs only the hall, not the database; a failed hall read keeps the squads as they were.
+      if (LEAGUE === "sdll" ? !!hall : sold.data) {
         // SLL-2: teams come from the hall (page.tsx puts retained players and owners on their teams; the database
         // still holds Season 1 / test sales), so start from those and lay the hall's sales over them (18 Dec 2026).
         type Row = { id: string; team_id: string; sold_price: number | null };

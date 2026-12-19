@@ -2,6 +2,7 @@ import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
 import { readHall, nameKey } from "@/lib/hall";
+import { ownersSeeHall } from "@/lib/hall-visibility";
 import sll2Pool from "@/lib/auction/sll2-pool.json";
 
 // Hall player id -> registration id (18 Dec 2026): sales are matched to the portal's lists by registration, not by
@@ -22,6 +23,8 @@ let teamsCache: { at: number; season: string | null; rows: TeamRow[] } | null = 
 export async function GET(req: Request) {
   const profile = await getCurrentProfile();
   if (!profile) return Response.json({ hall: null }, { status: 401 });
+  // Dry run (19 Dec 2026): owners see nothing from the hall until the league opens it to them; admins always do.
+  if (profile.role !== "admin" && !(await ownersSeeHall(createAdminClient()))) return Response.json({ hall: null, hidden: true });
   const hall = await readHall();
   if (!hall) return Response.json({ hall: null });
 

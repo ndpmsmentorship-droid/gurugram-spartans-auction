@@ -1,5 +1,6 @@
 import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { ownersSeeHall } from "@/lib/hall-visibility";
 import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
 import { hallSeason, nameKey, type HallState } from "@/lib/hall";
 import { hallSignal, realtimeConfig } from "@/lib/hall-signal";
@@ -61,6 +62,8 @@ async function context(req: Request) {
   ]);
   if (!profile) return { error: Response.json({ error: "You were signed out, so your figure was NOT sent. Sign in again.", signedOut: true }, { status: 401 }) };
   const admin = profile.role === "admin";
+  // Dry run (19 Dec 2026): no secret bid for owners until the league opens the hall to them; admins can still test.
+  if (!admin && !(await ownersSeeHall(sb))) return { error: Response.json({ state: null, title: "Not open yet", text: "The auction opens here when the league starts it." }) };
   if (!admin && profile.role !== "owner") return { error: Response.json({ owner: false, state: null, title: "Owners only", text: "Secret bids are sent from an owner's login." }) };
   const mine = admin ? teams.find((t) => t.id === teamParam) ?? null : teams.find((t) => t.owner_profile_id === profile.id) ?? null;
   if (!mine) {

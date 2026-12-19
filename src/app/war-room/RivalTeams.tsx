@@ -64,7 +64,8 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
         const mine = buys.filter((b) => b.team_id === t.id);
         const before = players.filter((p) => p.team_id === t.id && (p.acquired === "owner" || p.acquired === "retained"));
         const tot = totals.get(t.id) ?? {
-          team_id: t.id, count: before.length, spent: 0, purse: t.purse_total,
+          // owners and retained players sit in the squad at their category base, as the hall counts them
+          team_id: t.id, count: before.length, spent: before.reduce((a, p) => a + (p.sold_price ?? 0), 0), purse: t.purse_total,
           A: before.filter((p) => catOf(p) === "A").length, B: before.filter((p) => catOf(p) === "B").length,
           L: before.filter((p) => catOf(p) === "L").length, u35: before.filter((p) => p.u35).length,
         };

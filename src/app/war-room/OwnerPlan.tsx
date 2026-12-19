@@ -75,7 +75,13 @@ export default function OwnerPlan(props: { seasonId: string; profileId: string; 
   const sll2 = LEAGUE === "sdll";
   const target = sll2 ? SLL2_SQUAD.size : Math.max(R.squadMin, 12);
   const floor = sll2 ? SLL2_SQUAD.base.B : R.base.B; // cheapest way to fill a slot
-  const maxSafe = Math.max(0, purseLeft - Math.max(0, target - mine.length - 1) * floor);
+  // SLL-2: the hall's rule (19 Dec 2026): keep every other open place at base, a Legend still needed at 15,000 and
+  // any other at 20,000, and never above the 1,50,000 sealed-bid ceiling.
+  const legendsLeft = sll2 ? Math.max(0, SLL2_SQUAD.mix.Legend - mine.filter((p) => normCategory(p.auction_category) === "Special").length) : 0;
+  const otherPlaces = Math.max(0, target - mine.length - 1);
+  const maxSafe = sll2
+    ? Math.max(0, Math.min(150000, purseLeft - (Math.min(legendsLeft, otherPlaces) * SLL2_SQUAD.base.Legend + Math.max(0, otherPlaces - legendsLeft) * floor)))
+    : Math.max(0, purseLeft - otherPlaces * floor);
   const topUp = Math.max(0, (team.purse_max ?? team.purse_total) - team.purse_total);
   const cats = useMemo(() => {
     const c: Record<string, number> = { "A+": 0, A: 0, B: 0, Special: 0 };

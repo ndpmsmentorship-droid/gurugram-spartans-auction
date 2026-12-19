@@ -30,7 +30,7 @@ const SDLL_RULES: Rules = {
 };
 
 // SLL-2 as the hall runs it (hall/lib/rules.mjs, rule book as amended 15 Dec 2026): a squad of exactly 18,
-// at most 6 from Category A, exactly 2 Legends ("Special"), at most 2 under 35 (owners included); base A 35,000 ·
+// at most 6 from Category A, exactly 2 Legends ("Special"), at most 2 under 35 (owners included); base A 30,000 (from 35,000, 19 Dec 2026) ·
 // B 20,000 · Legend 15,000 pts, steps 10,000 · 5,000 · 5,000; open bidding stops at 75,000 pts, sealed bids up to
 // 1,50,000 pts. Used by the War Room (18 Dec 2026); SDLL_RULES above still drive the old admin console.
 // cap = most a squad may hold of each category (B is bounded only by the 18 and the 2 Legend places).
@@ -39,7 +39,7 @@ export const SLL2_RULES: Rules = {
   squadMax: 18,
   maxBid: 150000,
   minIncrement: 5000,
-  base: { "A+": 35000, A: 35000, B: 20000, Special: 15000 },
+  base: { "A+": 30000, A: 30000, B: 20000, Special: 15000 },
   cap: { "A+": 0, A: 6, B: 16, Special: 2 },
   step: { "A+": 10000, A: 10000, B: 5000, Special: 5000 },
 };
@@ -66,13 +66,13 @@ const USCL_RULES: Rules = {
 
 /** SLL-2 Rules & Regulations (decided 4–5 Nov 2026; no category above A since 9 Dec 2026): squad of 18 =
  *  Legend 2 · A up to 6 · B the rest, 10 or more when A is under 6 (playing XII: at least 1 Legend, at most 5 A, the rest B);
- *  base / raise / cap: Legend 15K/5K · A 35K/10K · B 20K/5K; cap 75K in every category (Nikhil, 15 Dec 2026).
+ *  base / raise / cap: Legend 15K/5K · A 30K/10K (was 35K, 19 Dec 2026) · B 20K/5K; cap 75K in every category (Nikhil, 15 Dec 2026).
  *  Used by the owners' Plan tiles. NOTE: the live board's checks (SDLL_RULES + auction_rules in the
  *  database) still carry the Season 1 numbers — align both before the 19 Dec auction. */
 export const SLL2_SQUAD = {
   size: 18,
   mix: { Legend: 2, A: 6, B: 10 } as const,
-  base: { Legend: 15000, A: 35000, B: 20000 } as const,
+  base: { Legend: 15000, A: 30000, B: 20000 } as const,
   cap: { Legend: 75000, A: 75000, B: 75000 } as const,
 };
 

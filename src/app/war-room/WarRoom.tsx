@@ -30,7 +30,7 @@ import { usePlanCalls } from "@/lib/auction/plan-calls";
 import { clipsUrl } from "@/lib/scout/clips";
 import { rtmState, rtmThreats, RTM_MAX_AGAINST } from "@/lib/auction/rtm";
 
-export type WRTeam = { id: string; name: string; purse_total: number; purse_max?: number | null; logo_url?: string | null };
+export type WRTeam = { id: string; name: string; purse_total: number; purse_max?: number | null; logo_url?: string | null; division?: string | null };
 export type WRPlayer = {
   id: string;
   full_name: string;
@@ -61,7 +61,7 @@ export type WRPlayer = {
   spi?: { score: number; rank: number | null; bat: number | null; bowl: number | null; fld: number | null } | null; // SLL-2 SPI (hall pool)
   u35?: boolean; // SLL-2: under 35 on the cut-off (hall pool), max 2 a squad
 };
-type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null; phase?: string | null; result?: { team_id: string | null; team: string | null; price: number } | null };
+type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null; phase?: string | null; result?: { team_id: string | null; team: string | null; price: number } | null; demo?: { name: string; photo: string | null; cat: string | null } | null };
 
 // ---- player tags ---------------------------------------------------------
 type Phase = { balls: number; runs: number; wkts: number; econ: number | null };
@@ -267,7 +267,7 @@ export default function WarRoom(props: {
         if (ht) setTeams((ts) => ts.map((t) => { const h = ht.get(t.id); return h?.purse != null && h.purse !== t.purse_total ? { ...t, purse_total: h.purse } : t; }));
         const hl = hall?.lot;
         const lotId = hl?.reg ? props.players.find((p) => p.reg_id === hl.reg)?.id ?? null : null;
-        setLot({ player_id: lotId, current_bid: hl?.bid ?? null, base_price: null, leading_team_id: hl?.leader_team_id ?? null, phase: hl?.phase ?? null, result: hl?.result ?? null });
+        setLot({ player_id: lotId, current_bid: hl?.bid ?? null, base_price: null, leading_team_id: hl?.leader_team_id ?? null, phase: hl?.phase ?? null, result: hl?.result ?? null, demo: hl?.demo ? { name: hl.name ?? "Sample player", photo: hl.photo ?? null, cat: hl.cat ?? null } : null });
       }
       if (purses.data && !(sdll && hall?.teams?.length)) {
         const pm = new Map((purses.data as unknown as { id: string; purse_total: number; purse_max: number | null }[]).map((r) => [r.id, r]));
@@ -745,7 +745,30 @@ export default function WarRoom(props: {
           </p>
         </div>
         <div className="mt-3 grid items-stretch gap-2.5 sm:gap-3 md:grid-cols-2 xl:grid-cols-[2.2fr_1.25fr_1.45fr_1fr]">
-          {!onBlock ? (
+          {!onBlock && lot.demo ? (
+            // a sample player (demo lot before the real auction, 19 Dec 2026): shown as the big screen shows him; his sale
+            // never counts, so no squad, purse or team total changes.
+            <div className="flex flex-col items-center gap-3 rounded-[12px] border border-dashed border-[#0b1630] bg-wash px-4 pb-5 pt-4 text-center md:col-span-2 xl:col-span-4">
+              <span className="rounded-full bg-[#0b1630] px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white">Sample player · demo, does not count</span>
+              <PlayerPhoto src={lot.demo.photo} name={lot.demo.name} className="h-56 w-44 rounded-[12px]" sizes="180px" />
+              <p className="font-display text-3xl leading-tight">{lot.demo.name}</p>
+              {lot.demo.cat && <p className="text-sm text-muted">{lot.demo.cat === "L" ? "Legend" : `Cat ${lot.demo.cat}`}</p>}
+              <div className="rounded-[12px] bg-[#0b1630] px-6 py-3 text-white">
+                {lot.phase === "sold" ? (
+                  <p className="font-display text-2xl leading-tight">Sold{lot.leading_team_id ? ` to ${lot.leading_team_id === myTeamId ? "Us" : teams.find((t) => t.id === lot.leading_team_id)?.name ?? ""}` : ""}{lot.current_bid != null ? ` · ${inr(lot.current_bid)}` : ""}</p>
+                ) : lot.phase === "unsold" ? (
+                  <p className="font-display text-2xl leading-tight">Unsold</p>
+                ) : (
+                  <>
+                    <p className="label-mono !text-white/60">{lot.current_bid != null ? "Current bid" : "Waiting for the first bid"}</p>
+                    <p className="font-display text-3xl leading-tight tabular-nums">{lot.current_bid != null ? inr(lot.current_bid) : "—"}</p>
+                    {lot.leading_team_id && <p className="text-sm text-white/75">{lot.leading_team_id === myTeamId ? "Us" : teams.find((t) => t.id === lot.leading_team_id)?.name}</p>}
+                  </>
+                )}
+              </div>
+              <p className="max-w-sm text-xs text-muted">This is how a real player appears here. Sample players never join a squad or touch a purse.</p>
+            </div>
+          ) : !onBlock ? (
             // empty block: our crest (USCL's if the team has none) fills the card instead of a blank space
             <div className="flex flex-col items-center gap-3 rounded-[12px] border border-line bg-wash px-4 pb-4 pt-3 text-center md:col-span-2">
               {props.league === "uscl" && (

@@ -3774,7 +3774,7 @@
    "name": "Pulkit Bhardwaj",
    "cat": "B",
    "u35": false,
-   "auction": true,
+   "auction": false,
    "spi": {
     "score": 459,
     "rank": 159,
@@ -3791,7 +3791,8 @@
     "sr": 98.8,
     "wk": 277,
     "econ": 8.37
-   }
+   },
+   "withdrawn": true
   },
   "8aad7655-5680-42f7-90eb-9fb105a87cf3": {
    "hid": "566af1a7977d",

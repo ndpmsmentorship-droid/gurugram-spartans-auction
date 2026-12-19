@@ -5,6 +5,7 @@ import { privateFile } from "@/lib/owners-private";
 import { loadRoleTags, type RoleTag } from "@/lib/auction/role-tags";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { byRec, POOL_LOCKED } from "@/lib/auction/recommend-rules";
+import sll2Pool from "@/lib/auction/sll2-pool.json";
 
 // The live player pool for the owners' portal: every Season 2 registration as
 // it comes in, grouped Selected / Under review / Rejected from the league's
@@ -123,7 +124,9 @@ function roleOf(
 
 // Once the pool is locked (Nikhil, 17 Dec 2026) owners get the FINAL pool only: approved players, plus owners and
 // retained players, who are with their teams. Everyone who didn't make it (unpaid, new, held) stays on the server.
-const inFinalPool = (p: PoolEntry) => !POOL_LOCKED || p.status === "pool" || !!p.owner || !!p.retained;
+// Withdrawn from the auction after the pool was locked (sll2-pool.json withdrawn: Pulkit Bhardwaj, 19 Dec 2026).
+const WITHDRAWN = new Set(Object.entries((sll2Pool as { players: Record<string, { withdrawn?: boolean }> }).players).filter(([, v]) => v.withdrawn).map(([k]) => k));
+const inFinalPool = (p: PoolEntry) => !WITHDRAWN.has(p.id) && (!POOL_LOCKED || p.status === "pool" || !!p.owner || !!p.retained);
 
 export async function loadOwnerPool({
   photos = true,

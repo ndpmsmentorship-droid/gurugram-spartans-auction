@@ -47,6 +47,16 @@ export async function GET(req: Request) {
     .map((s) => ({ key: nameKey(s.name), reg: REG_OF_HALL.get(s.pid) ?? null, name: s.name, team_id: portalTeamOf(s.teamName)?.id ?? null, team: portalTeamOf(s.teamName)?.name ?? s.teamName, sold_price: s.price, at: s.at ?? null }))
     .filter((s) => s.key && s.team_id);
 
+  // A sample player (demo lot, 19 Dec 2026): not in the pool, so the War Zone shows him from the hall's own name and
+  // photo (owners-private/hall-photos/<pid>.jpg). His sale never reaches the portal: the hall leaves demo sales out.
+  const demo = !!hall.lot && /^sample\d+$/.test(hall.lot.pid);
+  // Never lets a photo problem break the feed: no photo, initials instead.
+  const demoPhoto = demo
+    ? await Promise.resolve()
+        .then(() => createAdminClient().storage.from("owners-private").createSignedUrl(`hall-photos/${hall.lot!.pid}.jpg`, 6 * 60 * 60))
+        .then((r) => r?.data?.signedUrl ?? null)
+        .catch(() => null)
+    : null;
   return Response.json({
     hall: {
       via: hall.via,
@@ -70,6 +80,7 @@ export async function GET(req: Request) {
             bid: hall.lot.bid ?? null,
             leader_team_id: hall.lot.leader ? portalTeamOf(hall.teams.find((t) => t.id === hall.lot!.leader)?.name ?? null)?.id ?? null : null,
             tender: hall.lot.tender,
+            ...(demo && { demo: true, photo: demoPhoto, cat: hall.lot.cat ?? null }),
           }
         : null,
       // Every franchise as the hall counts it: retained players and owners included, top-up included in the purse.

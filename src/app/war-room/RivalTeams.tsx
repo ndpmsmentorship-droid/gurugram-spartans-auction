@@ -27,12 +27,13 @@ function ago(at: number | null, now: number) {
 
 export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam[]; players: WRPlayer[]; myTeamId: string }) {
   const [hall, setHall] = useState<HallView>(null);
+  const [tried, setTried] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    const pull = async () => { const h = await getHall(); if (alive) setHall(h); };
+    const pull = async () => { const h = await getHall(); if (alive) { setHall(h); setTried(true); } };
     void pull();
     const id = setInterval(pull, 5000);
     const tick = setInterval(() => setNow(Date.now()), 20000);
@@ -54,12 +55,19 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
 
   const cards = useMemo(() => {
     const totals = new Map((hall?.teams ?? []).map((t) => [t.team_id, t]));
+    // Hall not connected (before the auction, or the hall laptop is off): every franchise in a group still shows, with
+    // the squad it had before the auction (owners and retained players) and its full purse (19 Dec 2026).
+    const live = totals.size > 0;
     return teams
-      .filter((t) => totals.has(t.id))
+      .filter((t) => (live ? totals.has(t.id) : /^group\b/i.test(t.division ?? "")))
       .map((t) => {
-        const tot = totals.get(t.id)!;
         const mine = buys.filter((b) => b.team_id === t.id);
         const before = players.filter((p) => p.team_id === t.id && (p.acquired === "owner" || p.acquired === "retained"));
+        const tot = totals.get(t.id) ?? {
+          team_id: t.id, count: before.length, spent: 0, purse: t.purse_total,
+          A: before.filter((p) => catOf(p) === "A").length, B: before.filter((p) => catOf(p) === "B").length,
+          L: before.filter((p) => catOf(p) === "L").length, u35: before.filter((p) => p.u35).length,
+        };
         const purse = tot.purse ?? t.purse_total;
         const left = purse - tot.spent;
         const places = Math.max(0, SQUAD - tot.count);
@@ -72,9 +80,16 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
       .sort((a, b) => Number(b.t.id !== myTeamId) - Number(a.t.id !== myTeamId) || b.last - a.last || a.t.name.localeCompare(b.t.name));
   }, [teams, hall, buys, players, myTeamId]);
 
+  // The groups (19 Dec 2026): the owner's own group first, clearly marked, then the other one.
+  const myGroup = teams.find((t) => t.id === myTeamId)?.division ?? null;
+  const sections = useMemo(() => {
+    const names = [...new Set(cards.map((c) => c.t.division ?? "Other teams"))].sort((a, b) => Number(b === myGroup) - Number(a === myGroup) || a.localeCompare(b));
+    return names.map((g) => ({ g, mine: g === myGroup, cards: cards.filter((c) => (c.t.division ?? "Other teams") === g) }));
+  }, [cards, myGroup]);
+
   const teamOf = (id: string) => teams.find((t) => t.id === id);
 
-  if (!hall) {
+  if (!hall && !tried) {
     return <p className="mx-auto max-w-[1320px] py-16 text-center text-muted">Connecting to the auction hall…</p>;
   }
 
@@ -82,7 +97,7 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
     <div className="mx-auto max-w-[1320px]">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow !text-red">● Live from the hall</p>
+          <p className="eyebrow !text-red">{hall?.teams?.length ? "● Live from the hall" : "Before the auction · the hall is not connected"}</p>
           <h1 className="mt-1 text-[2rem] leading-none sm:text-[2.6rem]">Rival teams</h1>
           <p className="mt-2 max-w-xl text-sm text-muted">Every buy the moment the hammer falls: who each franchise has taken, what it has left and the most it can bid now.</p>
         </div>
@@ -119,9 +134,21 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
         )}
       </section>
 
-      {/* one card per franchise; ours is last */}
-      <section className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {cards.map(({ t, tot, mine, before, purse, left, places, legendsNeeded, maxBid, top }) => {
+      {/* one card per franchise, by group: the owner's own group first (ours last in it), then the other group */}
+      {sections.map(({ g, mine: ownGroup, cards: groupCards }) => (
+      <section key={g} className={`mt-6 rounded-[18px] border p-3 sm:p-4 ${ownGroup ? "border-[#0b1630] bg-[color-mix(in_srgb,#0b1630_5%,transparent)]" : "border-line"}`}>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-1">
+          <div className="flex items-center gap-2.5">
+            <span className={`grid h-9 w-9 place-items-center rounded-full font-display text-lg ${ownGroup ? "bg-[#0b1630] text-white" : "bg-wash text-ink"}`}>{g.replace(/^Group\s*/i, "").slice(0, 2)}</span>
+            <div>
+              <h2 className="font-display text-2xl leading-none">{g}</h2>
+              <p className="mt-0.5 text-[0.75rem] text-muted">{ownGroup ? "Your group · the teams you play in the league stage" : "The other group"} · {groupCards.length} bidding teams</p>
+            </div>
+          </div>
+          {ownGroup && <span className="rounded-full bg-[#c9251d] px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">Your group</span>}
+        </div>
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {groupCards.map(({ t, tot, mine, before, purse, left, places, legendsNeeded, maxBid, top }) => {
           const ours = t.id === myTeamId;
           const isOpen = open === t.id;
           return (
@@ -146,7 +173,7 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
                 </div>
                 <div className="rounded-[10px] bg-wash px-2 py-2">
                   <dt className="label-mono">Max bid now</dt>
-                  <dd className="mt-1 font-display text-lg leading-none tabular-nums text-red">{places ? inr(maxBid) : "Full"}</dd>
+                  <dd className="mt-1 font-display text-lg leading-none tabular-nums text-red">{!hall?.teams?.length ? "—" : places ? inr(maxBid) : "Full"}</dd>
                 </div>
                 <div className="rounded-[10px] bg-wash px-2 py-2">
                   <dt className="label-mono">Spent</dt>
@@ -199,7 +226,9 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
             </article>
           );
         })}
+      </div>
       </section>
+      ))}
     </div>
   );
 }

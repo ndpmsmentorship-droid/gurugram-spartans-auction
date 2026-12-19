@@ -165,7 +165,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
         canSwitch: profile.role === "admin",
         profileId: profile.id,
         canRecord: profile.role === "admin",
-        teams: list.map(({ id, name, purse_total, purse_max, logo_url }) => ({ id, name, purse_total, purse_max, logo_url })),
+        teams: list.map(({ id, name, purse_total, purse_max, logo_url, division }) => ({ id, name, purse_total, purse_max, logo_url, division })),
         players,
         // SLL-2: the player on the block comes from the hall (first poll, a few seconds); the database lot is a test leftover.
         initialLot: LEAGUE === "sdll"

@@ -8,7 +8,7 @@ export type HallView = {
   via: string;
   tender: { team: string; url: string; open: boolean; player: string | null } | null;
   sold: HallSold[];
-  lot?: { reg: string | null; name: string | null; bid: number | null; leader_team_id: string | null; tender: boolean } | null;
+  lot?: { reg: string | null; name: string | null; bid: number | null; leader_team_id: string | null; tender: boolean; phase?: string; result?: { team_id: string | null; team: string | null; price: number } | null } | null;
   teams?: HallTeamTotals[];
 } | null;
 export type HallTeamTotals = { team_id: string; count: number; spent: number; purse: number | null; A: number; B: number; L: number; u35: number };

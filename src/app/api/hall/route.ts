@@ -54,9 +54,17 @@ export async function GET(req: Request) {
         ? { team: myHall.name, url: myHall.tender ?? myHall.local, open: !!hall.lot?.tender && hall.lot.tenderTeams.includes(myHall.id), player: hall.lot?.tender ? hall.lot.name : null }
         : null,
       sold,
-      // The player on the block and the open bid (SLL-2 War Zone, 18 Dec 2026). Only while he is being bid for.
-      lot: hall.lot && (hall.lot.phase === "live" || hall.lot.phase === "tender")
+      // The player on the block (SLL-2 War Zone): exactly the player the big screen shows, in every phase, with the
+      // result once the hammer falls, until the next player is put up (19 Dec 2026).
+      lot: hall.lot
         ? {
+            phase: hall.lot.phase,
+            result: (() => {
+              if (hall.lot!.phase !== "sold") return null;
+              const s = [...hall.sales].reverse().find((x) => x.pid === hall.lot!.pid);
+              const t = s ? portalTeamOf(s.teamName) : null;
+              return s ? { team_id: t?.id ?? null, team: t?.name ?? s.teamName ?? null, price: s.price } : null;
+            })(),
             reg: REG_OF_HALL.get(hall.lot.pid) ?? null,
             name: hall.lot.name,
             bid: hall.lot.bid ?? null,

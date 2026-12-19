@@ -61,7 +61,7 @@ export type WRPlayer = {
   spi?: { score: number; rank: number | null; bat: number | null; bowl: number | null; fld: number | null } | null; // SLL-2 SPI (hall pool)
   u35?: boolean; // SLL-2: under 35 on the cut-off (hall pool), max 2 a squad
 };
-type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null };
+type Lot = { player_id: string | null; current_bid: number | null; base_price: number | null; leading_team_id: string | null; phase?: string | null; result?: { team_id: string | null; team: string | null; price: number } | null };
 
 // ---- player tags ---------------------------------------------------------
 type Phase = { balls: number; runs: number; wkts: number; econ: number | null };
@@ -267,7 +267,7 @@ export default function WarRoom(props: {
         if (ht) setTeams((ts) => ts.map((t) => { const h = ht.get(t.id); return h?.purse != null && h.purse !== t.purse_total ? { ...t, purse_total: h.purse } : t; }));
         const hl = hall?.lot;
         const lotId = hl?.reg ? props.players.find((p) => p.reg_id === hl.reg)?.id ?? null : null;
-        setLot({ player_id: lotId, current_bid: hl?.bid ?? null, base_price: null, leading_team_id: hl?.leader_team_id ?? null });
+        setLot({ player_id: lotId, current_bid: hl?.bid ?? null, base_price: null, leading_team_id: hl?.leader_team_id ?? null, phase: hl?.phase ?? null, result: hl?.result ?? null });
       }
       if (purses.data && !(sdll && hall?.teams?.length)) {
         const pm = new Map((purses.data as unknown as { id: string; purse_total: number; purse_max: number | null }[]).map((r) => [r.id, r]));
@@ -848,8 +848,23 @@ export default function WarRoom(props: {
 
               {/* the bid and the verdict */}
               <div className="min-w-0 rounded-[12px] border border-line bg-wash p-3.5 sm:p-4 flex flex-col gap-2">
+                {/* The hammer has fallen: the same result the big screen shows, until the next player is put up (19 Dec 2026). */}
+                {lotIsThis && lot.phase === "sold" && lot.result ? (
+                  <div className="rounded-[10px] bg-[#0b1630] px-3.5 py-3 text-white">
+                    <p className="label-mono !text-white/60">Sold to</p>
+                    <p className="mt-1 font-display text-2xl leading-tight">{lot.result.team_id === myTeamId ? "Us · " : ""}{lot.result.team ?? "—"}</p>
+                    <p className="mt-1 font-display text-4xl leading-none tabular-nums text-[#ff7a70]">{inr(lot.result.price)}</p>
+                  </div>
+                ) : lotIsThis && lot.phase === "unsold" ? (
+                  <div className="rounded-[10px] bg-[#0b1630] px-3.5 py-3 text-white">
+                    <p className="label-mono !text-white/60">Result</p>
+                    <p className="mt-1 font-display text-3xl leading-none">Unsold</p>
+                  </div>
+                ) : lotIsThis && (lot.phase === "tender" || lot.phase === "tied") ? (
+                  <p className="rounded-[10px] bg-[color-mix(in_srgb,var(--red)_10%,transparent)] px-3 py-1.5 text-sm font-semibold text-red-deep">{lot.phase === "tied" ? "Sealed bids tied: lucky draw" : "Sealed bids open"}</p>
+                ) : null}
                 <div>
-                  <p className="label-mono">{bidIsBase ? "Base" : "Current bid"}</p>
+                  <p className="label-mono">{bidIsBase ? "Base" : lotIsThis && ["sold", "unsold"].includes(lot.phase ?? "") ? "Last open bid" : "Current bid"}</p>
                   <p className="mt-1 font-display text-4xl leading-none text-red tabular-nums">{inr(bid)}</p>
                   <p className={`mt-1.5 text-sm font-medium leading-snug ${nextBid <= maxForCat(onBlock.cat) ? "text-up" : "text-red"}`}>
                     {nextBid <= maxForCat(onBlock.cat) ? `We can go to ${inr(maxForCat(onBlock.cat))}${props.league === "sdll" && maxForCat(onBlock.cat) > SLL2_OPEN_CAP ? " (sealed bid past 75,000)" : ""}` : "Beyond our safe limit"}

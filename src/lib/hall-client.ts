@@ -3,7 +3,7 @@
 // Browser side of the hall link (see src/lib/hall.ts). One request every few seconds, shared by the
 // War Zone, the Plan tab and the blue Secret bid button.
 
-export type HallSold = { key: string; reg?: string | null; name: string | null; team_id: string; team?: string | null; sold_price: number };
+export type HallSold = { key: string; reg?: string | null; name: string | null; team_id: string; team?: string | null; sold_price: number; at?: number | null };
 export type HallView = {
   via: string;
   tender: { team: string; url: string; open: boolean; player: string | null } | null;

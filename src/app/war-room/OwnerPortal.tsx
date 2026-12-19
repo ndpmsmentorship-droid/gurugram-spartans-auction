@@ -9,12 +9,13 @@ import AIChat from "./AIChat";
 import OwnersCircle from "./OwnersCircle";
 import SealedBid from "./SealedBid";
 import TenderButton from "./TenderButton";
+import RivalTeams from "./RivalTeams";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "plan" | "pool" | "spi" | "owners" | "live";
+export type PortalTab = "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "plan", label: "Plan", short: "Plan" },
@@ -22,6 +23,7 @@ const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "spi", label: "SPI", short: "SPI" },
   { key: "owners", label: "Owners’ Circle", short: "Owners" },
   { key: "live", label: "War Zone", short: "War Zone" },
+  { key: "rivals", label: "Rivals", short: "Rivals" },
 ];
 
 function ping(kind: "tab" | "heartbeat", tab: PortalTab) {
@@ -85,8 +87,8 @@ export default function OwnerPortal({
                 aria-current={tab === t.key ? "page" : undefined}
                 className={`flex-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium transition sm:px-4 sm:text-sm lg:flex-none ${tab === t.key ? "bg-white text-ink" : "text-white/65 hover:text-white"}`}
               >
-                <span className="sm:hidden">{t.short}</span>
-                <span className="hidden sm:inline">{t.label}</span>
+                <span className="xl:hidden">{t.short}</span>
+                <span className="hidden xl:inline">{t.label}</span>
               </button>
             ))}
             {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
@@ -102,7 +104,7 @@ export default function OwnerPortal({
               href="https://playfulventures.co.in/rules"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-white/65 hover:text-white sm:inline-flex"
+              className="hidden shrink-0 rounded-full px-3 py-1.5 text-sm text-white/65 hover:text-white 2xl:inline-flex"
             >
               Rules ↗
             </a>
@@ -135,6 +137,10 @@ export default function OwnerPortal({
         <div hidden={tab !== "live"}>
           {/* Open to franchise owners for auction night (18 Dec 2026): each owner sees his own franchise. */}
           <WarRoom {...warRoom} onSnapshot={(read) => (snapshot.current = read)} />
+        </div>
+        <div hidden={tab !== "rivals"}>
+          {/* Every franchise's buys as they happen (19 Dec 2026). Mounted only while open: it polls the hall. */}
+          {tab === "rivals" && <RivalTeams teams={warRoom.teams} players={warRoom.players} myTeamId={warRoom.myTeamId} />}
         </div>
       </div>
 

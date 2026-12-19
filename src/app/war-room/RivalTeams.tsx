@@ -1,0 +1,209 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import TeamCrest from "@/app/TeamCrest";
+import { PlayerPhoto } from "@/app/register/PlayerCard";
+import { getHall, onHallChange, type HallView } from "@/lib/hall-client";
+import { inr } from "@/lib/auction/rules";
+import type { WRPlayer, WRTeam } from "./WarRoom";
+
+// Rival teams (19 Dec 2026): every franchise's buys as they happen, newest first, straight from the auction hall.
+// A league-wide strip of the latest buys, then one card per team: what it has left, the most it can bid now under
+// the SLL-2 rules, its category counts, and its latest buys. Tap a card for the whole squad (owners and retained too).
+const SQUAD = 18, LEGENDS = 2, A_MAX = 6, U35_MAX = 2, BASE_L = 15000, BASE_OTHER = 20000, SEALED_MAX = 150000;
+
+type Buy = { reg: string | null; name: string; team_id: string; price: number; at: number | null; p: WRPlayer | null };
+
+const catOf = (p: WRPlayer | null) => (p?.auction_category === "Special" ? "L" : p?.auction_category ?? null);
+const catName = (c: string | null) => (c === "L" ? "Legend" : c === "A" ? "Cat A" : c === "B" ? "Cat B" : "");
+function ago(at: number | null, now: number) {
+  if (!at) return "";
+  const s = Math.max(0, Math.round((now - at) / 1000));
+  if (s < 60) return "just now";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  return new Date(at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+}
+
+export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam[]; players: WRPlayer[]; myTeamId: string }) {
+  const [hall, setHall] = useState<HallView>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const [open, setOpen] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const pull = async () => { const h = await getHall(); if (alive) setHall(h); };
+    void pull();
+    const id = setInterval(pull, 5000);
+    const tick = setInterval(() => setNow(Date.now()), 20000);
+    const off = onHallChange(() => void pull());
+    return () => { alive = false; clearInterval(id); clearInterval(tick); off(); };
+  }, []);
+
+  const byReg = useMemo(() => new Map(players.filter((p) => p.reg_id).map((p) => [p.reg_id!, p])), [players]);
+
+  // Bought at the auction, newest first (the hall's order when a sale has no time).
+  const buys: Buy[] = useMemo(
+    () =>
+      (hall?.sold ?? [])
+        .map((s, i) => ({ reg: s.reg ?? null, name: s.name ?? "", team_id: s.team_id, price: s.sold_price, at: s.at ?? null, i, p: s.reg ? byReg.get(s.reg) ?? null : null }))
+        .sort((a, b) => (b.at ?? b.i) - (a.at ?? a.i))
+        .map(({ i, ...b }) => (void i, b)),
+    [hall, byReg],
+  );
+
+  const cards = useMemo(() => {
+    const totals = new Map((hall?.teams ?? []).map((t) => [t.team_id, t]));
+    return teams
+      .filter((t) => totals.has(t.id))
+      .map((t) => {
+        const tot = totals.get(t.id)!;
+        const mine = buys.filter((b) => b.team_id === t.id);
+        const before = players.filter((p) => p.team_id === t.id && (p.acquired === "owner" || p.acquired === "retained"));
+        const purse = tot.purse ?? t.purse_total;
+        const left = purse - tot.spent;
+        const places = Math.max(0, SQUAD - tot.count);
+        const legendsNeeded = Math.max(0, LEGENDS - tot.L);
+        // The most it can bid now on a non-Legend and still fill every other place at base (hall rule, safe limit).
+        const maxBid = places ? Math.max(0, Math.min(SEALED_MAX, left - (legendsNeeded * BASE_L + Math.max(0, places - 1 - legendsNeeded) * BASE_OTHER))) : 0;
+        const top = mine.reduce<Buy | null>((m, b) => (!m || b.price > m.price ? b : m), null);
+        return { t, tot, mine, before, purse, left, places, legendsNeeded, maxBid, top, last: mine[0]?.at ?? 0 };
+      })
+      .sort((a, b) => Number(b.t.id !== myTeamId) - Number(a.t.id !== myTeamId) || b.last - a.last || a.t.name.localeCompare(b.t.name));
+  }, [teams, hall, buys, players, myTeamId]);
+
+  const teamOf = (id: string) => teams.find((t) => t.id === id);
+
+  if (!hall) {
+    return <p className="mx-auto max-w-[1320px] py-16 text-center text-muted">Connecting to the auction hall…</p>;
+  }
+
+  return (
+    <div className="mx-auto max-w-[1320px]">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="eyebrow !text-red">● Live from the hall</p>
+          <h1 className="mt-1 text-[2rem] leading-none sm:text-[2.6rem]">Rival teams</h1>
+          <p className="mt-2 max-w-xl text-sm text-muted">Every buy the moment the hammer falls: who each franchise has taken, what it has left and the most it can bid now.</p>
+        </div>
+        <p className="text-xs tabular-nums text-muted">{buys.length} bought so far</p>
+      </div>
+
+      {/* the latest buys across the league */}
+      <section className="mt-5 rounded-[16px] border border-[#0b1630] bg-[#0b1630] p-3.5 text-white sm:p-4">
+        <p className="label-mono !text-white/60">Latest buys · all teams</p>
+        {buys.length === 0 ? (
+          <p className="py-6 text-center text-sm text-white/70">No player sold yet.</p>
+        ) : (
+          <div className="mt-3 flex snap-x gap-2.5 overflow-x-auto pb-1">
+            {buys.slice(0, 10).map((b, i) => {
+              const t = teamOf(b.team_id);
+              const fresh = b.at && now - b.at < 120000;
+              return (
+                <div key={`${b.reg ?? b.name}-${i}`} className={`relative w-[168px] shrink-0 snap-start overflow-hidden rounded-[12px] border ${fresh ? "border-[#ff7a70]" : "border-white/15"} bg-white/[0.06]`}>
+                  <PlayerPhoto src={b.p?.photo_url ?? null} name={b.name} className="h-[150px] w-full" sizes="168px" />
+                  {fresh && <span className="absolute left-2 top-2 rounded-full bg-[#c9251d] px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide">Just sold</span>}
+                  <div className="p-2.5">
+                    <p className="truncate font-display text-[1.05rem] leading-tight">{b.name}</p>
+                    <p className="mt-0.5 font-display text-xl leading-none tabular-nums text-[#ff7a70]">{inr(b.price)}</p>
+                    <div className="mt-2 flex items-center gap-1.5 text-[0.72rem] text-white/75">
+                      {t && <TeamCrest name={t.name} logoUrl={t.logo_url} size={18} />}
+                      <span className="truncate">{t?.name ?? b.team_id}</span>
+                    </div>
+                    <p className="mt-0.5 text-[0.66rem] text-white/50">{[catName(catOf(b.p)), ago(b.at, now)].filter(Boolean).join(" · ")}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* one card per franchise; ours is last */}
+      <section className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {cards.map(({ t, tot, mine, before, purse, left, places, legendsNeeded, maxBid, top }) => {
+          const ours = t.id === myTeamId;
+          const isOpen = open === t.id;
+          return (
+            <article key={t.id} className={`flex flex-col rounded-[16px] border bg-surface p-3.5 shadow-[var(--elev-sm)] sm:p-4 ${ours ? "border-[var(--gold-line)]" : "border-line"}`}>
+              <header className="flex items-center gap-3">
+                <TeamCrest name={t.name} logoUrl={t.logo_url} size={44} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-display text-xl leading-tight">{t.name}</p>
+                  <p className="text-[0.72rem] text-muted">{ours ? "Your team · " : ""}{mine.length} bought · {tot.count}/{SQUAD} in squad</p>
+                </div>
+              </header>
+
+              {/* squad fill */}
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-wash" aria-hidden>
+                <span className="block h-full rounded-full bg-ink" style={{ width: `${Math.min(100, (tot.count / SQUAD) * 100)}%` }} />
+              </div>
+
+              <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-[10px] bg-wash px-2 py-2">
+                  <dt className="label-mono">Purse left</dt>
+                  <dd className="mt-1 font-display text-lg leading-none tabular-nums">{inr(left)}</dd>
+                </div>
+                <div className="rounded-[10px] bg-wash px-2 py-2">
+                  <dt className="label-mono">Max bid now</dt>
+                  <dd className="mt-1 font-display text-lg leading-none tabular-nums text-red">{places ? inr(maxBid) : "Full"}</dd>
+                </div>
+                <div className="rounded-[10px] bg-wash px-2 py-2">
+                  <dt className="label-mono">Spent</dt>
+                  <dd className="mt-1 font-display text-lg leading-none tabular-nums">{inr(tot.spent)}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-2.5 flex flex-wrap gap-1.5 text-[0.72rem]">
+                <Pill warn={tot.L < LEGENDS && places <= legendsNeeded + 1}>Legends {tot.L}/{LEGENDS}</Pill>
+                <Pill warn={tot.A >= A_MAX}>Cat A {tot.A}/{A_MAX}</Pill>
+                <Pill>Cat B {tot.B}</Pill>
+                <Pill warn={tot.u35 >= U35_MAX}>Under 35 {tot.u35}/{U35_MAX}</Pill>
+                {purse > 500000 && <Pill>Top-up taken</Pill>}
+              </div>
+
+              <p className="label-mono mt-4">Latest buys</p>
+              {mine.length === 0 ? (
+                <p className="mt-2 text-sm text-muted">Nothing bought yet.</p>
+              ) : (
+                <ul className="mt-1.5 divide-y divide-line">
+                  {(isOpen ? mine : mine.slice(0, 4)).map((b, i) => (
+                    <li key={`${b.reg ?? b.name}-${i}`} className="flex items-center gap-2.5 py-2">
+                      <PlayerPhoto src={b.p?.photo_url ?? null} name={b.name} className="h-11 w-9 shrink-0 rounded-[8px]" sizes="40px" />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[0.9rem] font-semibold leading-tight">{b.name}{b === top && mine.length > 1 && <span className="ml-1.5 rounded-full bg-[color-mix(in_srgb,var(--red)_10%,transparent)] px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-red-deep">Top buy</span>}</p>
+                        <p className="text-[0.7rem] text-muted">{[catName(catOf(b.p)), b.p?.primary_role, ago(b.at, now)].filter(Boolean).join(" · ")}</p>
+                      </div>
+                      <b className="shrink-0 font-display text-[1.05rem] tabular-nums">{inr(b.price)}</b>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {isOpen && before.length > 0 && (
+                <>
+                  <p className="label-mono mt-3">Before the auction</p>
+                  <ul className="mt-1 flex flex-wrap gap-1.5">
+                    {before.map((p) => (
+                      <li key={p.id} className="rounded-full border border-line px-2 py-0.5 text-[0.72rem]">
+                        {p.full_name} <span className="text-faint">· {p.acquired === "owner" ? "Owner" : "Retained"}{catOf(p) ? ` · ${catName(catOf(p))}` : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <button type="button" onClick={() => setOpen(isOpen ? null : t.id)} className="mt-auto pt-3 text-left text-[0.8rem] font-semibold text-red-deep hover:underline">
+                {isOpen ? "Show less" : `Whole squad (${tot.count}) →`}
+              </button>
+            </article>
+          );
+        })}
+      </section>
+    </div>
+  );
+}
+
+function Pill({ children, warn = false }: { children: React.ReactNode; warn?: boolean }) {
+  return <span className={`rounded-full border px-2 py-0.5 font-medium ${warn ? "border-red text-red-deep" : "border-line text-muted"}`}>{children}</span>;
+}

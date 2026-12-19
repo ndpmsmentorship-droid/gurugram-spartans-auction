@@ -156,7 +156,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     <OwnerPortal
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
-      tab={(["plan", "pool", "spi", "owners", "live"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
+      tab={(["plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

@@ -44,7 +44,7 @@ export async function GET(req: Request) {
   const myHall = mine ? hall.teams.find((t) => nameKey(t.name) === nameKey(mine.name)) ?? null : null;
 
   const sold = hall.sales
-    .map((s) => ({ key: nameKey(s.name), reg: REG_OF_HALL.get(s.pid) ?? null, name: s.name, team_id: portalTeamOf(s.teamName)?.id ?? null, team: portalTeamOf(s.teamName)?.name ?? s.teamName, sold_price: s.price }))
+    .map((s) => ({ key: nameKey(s.name), reg: REG_OF_HALL.get(s.pid) ?? null, name: s.name, team_id: portalTeamOf(s.teamName)?.id ?? null, team: portalTeamOf(s.teamName)?.name ?? s.teamName, sold_price: s.price, at: s.at ?? null }))
     .filter((s) => s.key && s.team_id);
 
   return Response.json({

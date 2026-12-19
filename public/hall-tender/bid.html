@@ -207,7 +207,7 @@ async function post(m) {
       label("Sent · waiting for the hall…");
       poll(); setTimeout(poll, 400); setTimeout(poll, 1000);
       clearTimeout(watchT);
-      watchT = setTimeout(() => { if (sending && S?.tender?.mine == null) say("The hall has not confirmed your figure yet. Keep this page open. If “Sealed” does not appear before the clock ends, tell the desk your figure."); }, 6000);
+      watchT = setTimeout(() => { if (sending && S?.tender?.mine == null) showErr("The hall has not confirmed your figure yet. Send it again (it is never counted twice), or tell the desk your figure."); }, 6000);
       return;
     }
     if (r && r.status === 401) {
@@ -227,7 +227,7 @@ async function post(m) {
     await sleep(wait); wait = Math.min(2000, Math.round(wait * 1.6));
   }
 }
-function showErr(msg) { sending = null; clearTimeout(watchT); showErr0(msg); }
+function showErr(msg) { sending = null; clearTimeout(watchT); disarm(); showErr0(msg); } // the button reads "Submit" again
 function showErr0(msg) { $("err") && ($("err").textContent = msg); $("seal") && ($("seal").disabled = false); $("any") && ($("any").disabled = false); }
 async function poll() {
   if (polling) { pollAgain = true; return; } polling = true; // a change mid-request: ask once more straight after
@@ -377,7 +377,8 @@ function buildForm(L) {
   amt.oninput = () => { typed = amt.value.replace(/[^\d]/g, "").slice(0, 7); amt.value = typed ? (+typed).toLocaleString("en-IN") : ""; clearWarn(); update(); };
   $("steps").onclick = (e) => {
     const d = Number(e.target.dataset.d); if (!d) return;
-    const v = Math.min(S.tender.max, Math.max(BASE + 1000, (figure() || BASE) + d));
+    // Always a whole $1,000 (19 Dec 2026: the cap itself can be an odd figure, e.g. 1,49,958, which the hall refuses).
+    const v = Math.min(maxR(), Math.max(BASE + 1000, Math.round(((figure() || BASE) + d) / 1000) * 1000));
     typed = String(v); amt.value = v.toLocaleString("en-IN"); clearWarn(); update();
     try { navigator.vibrate?.(10); } catch {}
   };
@@ -390,9 +391,11 @@ const short = (n) => "$" + (n >= 100000 ? (n / 100000).toFixed(2).replace(/\.?0+
 function disarm() { armed = 0; clearTimeout(armT); $("sealT") && ($("sealT").textContent = "Submit sealed bid"); $("seal") && $("seal").classList.remove("ink"); }
 function clearWarn() { disarm(); $("warnbox") && ($("warnbox").innerHTML = ""); $("err") && ($("err").textContent = ""); $("seal") && ($("seal").disabled = false); }
 
+// The highest figure this team can send: its cap rounded DOWN to a whole $1,000 (the hall takes only multiples).
+const maxR = () => Math.floor((S?.tender?.max ?? 0) / 1000) * 1000;
 function update() {
   const TD = S.tender; if (!$("fig")) return;
-  const v = figure(), max = TD.max, safe = TD.safe, span = Math.max(1, max - BASE);
+  const v = figure(), max = maxR(), safe = TD.safe, span = Math.max(1, max - BASE);
   const over = v > 0 && v > safe;
   $("bar").style.width = `${Math.max(0, Math.min(1, (v - BASE) / span)) * 100}%`;
   const sf = (safe - BASE) / span;
@@ -404,6 +407,7 @@ function update() {
   const a = $("amt"); a.style.width = Math.max(1, (a.value || a.placeholder).length) + 0.4 + "ch";
   $("sub").textContent = !v ? `Above ${inr(BASE)}, up to ${inr(max)}`
     : v > max ? `Above your cap of ${inr(max)}`
+    : v % 1000 ? `In multiples of ${inr(1000)}: try ${inr(Math.min(max, Math.round(v / 1000) * 1000))}`
     : over ? (safe > 0 ? `${inr(v - safe)} over your safe limit` : "No safe room left")
     : `${inr(safe - v)} under your safe limit`;
   $("hint").textContent = `${TD.holder ? `You hold ${inr(BASE)}: send nothing and it stands · ` : ""}One figure · revealed together · can't be changed`;
@@ -415,7 +419,8 @@ function submit(anyway, confirmed) {
   clearWarn();
   if (!v) return ($("err").textContent = "Enter your figure first");
   if (v <= BASE) return ($("err").textContent = `Your figure must be above ${inr(BASE)}`);
-  if (v > TD.max) return ($("err").textContent = `The most you can bid is ${inr(TD.max)}`);
+  if (v % 1000) return ($("err").textContent = `In multiples of ${inr(1000)}: try ${inr(Math.min(maxR(), Math.round(v / 1000) * 1000))}`);
+  if (v > maxR()) return ($("err").textContent = `The most you can bid is ${inr(maxR())}`);
   // Over this team's safe limit: warn and let them choose. Never blocks.
   if (!anyway && v > TD.safe) {
     const need = TD.places ? ` You'd still need ${TD.places} player${TD.places === 1 ? "" : "s"}${TD.legendsNeeded ? ` (${TD.legendsNeeded} Legend${TD.legendsNeeded === 1 ? "" : "s"})` : ""} at base price.` : "";

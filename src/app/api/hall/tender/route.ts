@@ -19,6 +19,23 @@ const FRESH_MS = 90_000;
 // While sealed bids run the hall reports every 5 s; quiet for longer than this and a figure is not taken (it could not
 // reach the hall in time), so the owner is told at once to use the paper slip.
 const SEND_FRESH_MS = 15_000;
+// The big screen's own photo of the player on the block (owners-private/hall-photos/<hall id>.jpg, uploaded by the
+// hall), as a signed link kept for an hour (19 Dec 2026). None found: the page shows his initials.
+const photoCache = new Map<string, { at: number; url: string | null }>();
+async function hallPhoto(sb: Db, pid: string | null | undefined): Promise<string | null> {
+  if (!pid || !/^[a-z0-9]{6,32}$/i.test(pid)) return null;
+  const hit = photoCache.get(pid);
+  if (hit && Date.now() - hit.at < 60 * 60_000) return hit.url;
+  let url: string | null = null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data } = await (sb as any).storage.from("owners-private").createSignedUrl(`hall-photos/${pid}.jpg`, 3 * 60 * 60);
+    url = data?.signedUrl ?? null;
+  } catch { url = null; }
+  photoCache.set(pid, { at: Date.now(), url });
+  return url;
+}
+
 let teamsCache: { at: number; rows: { id: string; name: string; owner_profile_id: string | null }[] } | null = null;
 
 async function loadTeams(sb: Db) {
@@ -67,7 +84,8 @@ export async function GET(req: Request) {
   if (!view?.tender?.inTender) return Response.json({ state: null, rt, admin });
   // The hall's clock now: its time at the push plus how long the push has been sitting here.
   const now = (live.state.pushedAt ?? Date.parse(live.updated_at)) + (Date.now() - Date.parse(live.updated_at));
-  const state = { ...view, now, lot: view.lot ? { ...view.lot, photo: null } : null };
+  const lotPid = (live.state as { lot?: { pid?: string } | null }).lot?.pid ?? null;
+  const state = { ...view, now, lot: view.lot ? { ...view.lot, photo: await hallPhoto(sb, lotPid) } : null };
   // The hall's answer to this team's last figure, if it refused it in the last minute.
   const { data: q } = await sb.from("hall_tender_queue").select("id, status, message, created_at").eq("hall_team", hallTeam.id)
     .order("id", { ascending: false }).limit(1);

@@ -145,6 +145,12 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     const q = { ...p, ...teamFix };
     return { ...(SPI_PUBLISHED || q.team_id ? q : { ...q, auction_category: null }), reg_id: reg };
   }) as WRPlayer[];
+  // Owners and retained players with no row of their own in the player database (19 Dec 2026): taken from the War
+  // Room's list, so the Plan tab counts them at their category base too and its purse left matches the hall's.
+  if (LEAGUE === "sdll") {
+    const inPlan = new Set(planPlayers.map((p) => p.reg_id).filter(Boolean));
+    for (const p of pooled) if (p.reg_id && TEAM_REGS.has(p.reg_id) && p.team_id && !inPlan.has(p.reg_id)) { planPlayers.push(p); inPlan.add(p.reg_id); }
+  }
   // Owners' Circle contacts: franchise owners and admins only, never the shared demo login (Demo XI).
   // Work in progress (Nikhil, 4 Dec 2026): admins only for now; owners get a coming-soon card and no contact data.
   // Opened to franchise owners on 10 Dec 2026 (Nikhil: "make recommendations public to owners in owners circle").

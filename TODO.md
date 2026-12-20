@@ -6,7 +6,7 @@ Last updated: 2026-12-15
 ## After the auction (20 Dec 2026)
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
 - [x] Goa Monks: Wasim Ahmed added as the 18th player (Nikhil, 20 Dec)
-- [ ] Goa Monks now have 7 Category A players; rule 6.1 allows 6: record an exception or change it
+- [x] Goa Monks have 7 Category A players (rule 6.1 allows 6): League exception made by Nikhil, 20 Dec, noted in the official report
 - [x] /admin: auction outcome tag on every registration
 - [ ] Gurugram Gladiators: 17 players; decide the 18th place and rule 6.9
 - [ ] One sold player: finish the open check on /admin

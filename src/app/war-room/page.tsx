@@ -37,7 +37,7 @@ type Sll2 = {
 };
 const SLL2 = (sll2Pool as { players: Record<string, Sll2> }).players;
 const AUCTION_REGS = new Set(Object.entries(SLL2).filter(([, v]) => v.auction).map(([k]) => k));
-// Players with a team before the auction (retained / owners, 59): on their teams, never in the pool. The hall is the
+// Players with a team before the auction (retained / owners, 60): on their teams, never in the pool. The hall is the
 // record for who is where (18 Dec 2026): the database's own team links were Season 1 / test sales.
 const TEAM_REGS = new Set(Object.entries(SLL2).filter(([, v]) => !v.auction && v.team).map(([k]) => k));
 const SLL2_REGS = new Set([...AUCTION_REGS, ...TEAM_REGS]);

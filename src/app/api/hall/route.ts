@@ -87,7 +87,10 @@ export async function GET(req: Request) {
           }
         : null,
       // Every franchise as the hall counts it: retained players and owners included, top-up included in the purse.
+      // Goa Monks: Wasim Ahmed (retained, Category A, base 30,000) was never entered in the hall, so it counts 17. The
+      // League added him on 20 Dec 2026 (Nikhil). Skipped if the hall ever counts 18 itself.
       teams: hall.teams
+        .map((t) => (t.name === "Goa Monks Cricket Club" && t.count === 17 ? { ...t, count: 18, spent: t.spent + 30_000, A: (t.A ?? 0) + 1 } : t))
         .map((t) => ({ team_id: portalTeamOf(t.name)?.id ?? null, count: t.count, spent: t.spent, purse: t.purse ?? null, A: t.A ?? 0, B: t.B ?? 0, L: t.L ?? 0, u35: t.u35 ?? 0 }))
         .filter((t) => t.team_id),
     },

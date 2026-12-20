@@ -6880,6 +6880,32 @@
     "wk": 98,
     "econ": 7.27
    }
+  },
+  "71297c9f-c73b-49cb-9e92-8cb6f481f84a": {
+   "hid": "185fc204ad3c",
+   "name": "Wasim Ahmed",
+   "cat": "A",
+   "u35": false,
+   "auction": false,
+   "spi": {
+    "score": 758,
+    "rank": null,
+    "bat": 55.7,
+    "bowl": 83.2,
+    "fld": 43.8
+   },
+   "role": "Bowler",
+   "keeper": false,
+   "stats": {
+    "m": 262,
+    "runs": 5175,
+    "avg": 32.8,
+    "sr": 150.2,
+    "wk": 418,
+    "econ": 6.26
+   },
+   "team": "Goa Monks Cricket Club",
+   "how": "retained"
   }
  }
 }

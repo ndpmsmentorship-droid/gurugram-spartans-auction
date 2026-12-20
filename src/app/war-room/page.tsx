@@ -16,6 +16,7 @@ import { inRegistrationPool, registrationMatcher } from "@/lib/auction/reg-pool"
 import sll2Pool from "@/lib/auction/sll2-pool.json";
 import { SLL2_RULES } from "@/lib/auction/rules";
 import { logOwnerActivity } from "@/lib/owner-activity";
+import { loadMySquad } from "@/lib/my-squad";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
@@ -31,7 +32,7 @@ export const dynamic = "force-dynamic";
 // and "if we lose him" list use only the 221 still to be auctioned; owners and retained players are with their teams.
 // Categories come from here too: the imported scout_players categories are stale.
 type Sll2 = {
-  name: string; cat: string; u35: boolean; auction: boolean; role?: string | null; keeper?: boolean; team?: string; how?: string;
+  name: string; cat: string; u35: boolean; auction: boolean; role?: string | null; keeper?: boolean; team?: string; how?: string; hold?: boolean;
   spi?: { score: number; rank: number | null; bat: number | null; bowl: number | null; fld: number | null };
   stats?: { m: number | null; runs: number | null; avg: number | null; sr: number | null; wk: number | null; econ: number | null };
 };
@@ -39,7 +40,7 @@ const SLL2 = (sll2Pool as { players: Record<string, Sll2> }).players;
 const AUCTION_REGS = new Set(Object.entries(SLL2).filter(([, v]) => v.auction).map(([k]) => k));
 // Players with a team before the auction (retained / owners, 60): on their teams, never in the pool. The hall is the
 // record for who is where (18 Dec 2026): the database's own team links were Season 1 / test sales.
-const TEAM_REGS = new Set(Object.entries(SLL2).filter(([, v]) => !v.auction && v.team).map(([k]) => k));
+const TEAM_REGS = new Set(Object.entries(SLL2).filter(([, v]) => !v.auction && v.team && !v.hold).map(([k]) => k));
 const SLL2_REGS = new Set([...AUCTION_REGS, ...TEAM_REGS]);
 const teamKey = (n: string | null | undefined) => (n ?? "").toLowerCase().replace(/[^a-z]/g, "");
 
@@ -47,7 +48,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   const profile = await getCurrentProfile();
   if (!profile) redirect("/login?next=/owners");
   const { team: teamParam, tab } = await searchParams;
-  void logOwnerActivity(profile, "visit", tab ?? "plan");
+  void logOwnerActivity(profile, "visit", tab ?? "squad");
 
   const seasonId = await getAuctionSeasonId();
   const sb = createAdminClient() as unknown as { from: (t: string) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -158,11 +159,15 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   const circleTeams = seesCircle ? await loadOwnersDirectory() : null;
   const circleRecs = circleTeams ? await loadRecommendations(circleTeams.map((t) => t.team)) : {};
   const logos = Object.fromEntries(list.map((t) => [t.name, t.logo_url ?? null]));
+  // My squad (20 Dec 2026): players' phones and emails, so only for the team's own login, or an admin.
+  const ownSquad = LEAGUE === "sdll" && (profile.role === "admin" || (profile.role === "owner" && mine.owner_profile_id === profile.id));
+  const squad = ownSquad ? await loadMySquad(mine.name) : null;
   return (
     <OwnerPortal
+      squad={{ squad, logo: mine.logo_url ?? null, teamName: mine.name }}
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
-      tab={(["plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "plan"}
+      tab={(["squad", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

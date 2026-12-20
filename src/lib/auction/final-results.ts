@@ -1,0 +1,24 @@
+import "server-only";
+import { privateFile } from "@/lib/owners-private";
+import { createAdminClient } from "@/lib/supabase/admin";
+import type { HallSale, HallTeam } from "@/lib/hall";
+
+// The SLL-2 auction is over (19 Dec 2026). The hall laptop is off, and its live copy counts only while it runs
+// (src/lib/hall.ts), so the portal reads the saved record of the night instead: every sale and each team's totals,
+// exactly as the hall had them, with no links. One private file: owners-private/auction-results-2026-12-19.json.
+const FILE = "auction-results-2026-12-19.json";
+export type FinalResults = { teams: Omit<HallTeam, "tender" | "local">[]; sales: HallSale[] };
+let cache: { at: number; data: FinalResults } | null = null;
+
+export async function finalResults(): Promise<FinalResults | null> {
+  if ((process.env.HALL_SEASON?.trim() || "live") !== "live") return null; // a test hall season
+  if (cache && Date.now() - cache.at < 5 * 60_000) return cache.data;
+  try {
+    const f = await privateFile(createAdminClient(), FILE);
+    const j = f ? (JSON.parse(await f.text()) as FinalResults) : null;
+    if (j?.teams?.length && j.sales?.length) cache = { at: Date.now(), data: { teams: j.teams, sales: j.sales } };
+  } catch {
+    /* keep the last copy read */
+  }
+  return cache?.data ?? null;
+}

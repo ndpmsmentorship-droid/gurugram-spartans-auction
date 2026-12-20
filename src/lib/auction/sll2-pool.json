@@ -6905,7 +6905,7 @@
     "econ": 6.26
    },
    "team": "Goa Monks Cricket Club",
-   "how": "retained"
+   "how": "retained", "hold": true
   }
  }
 }

@@ -6,6 +6,7 @@
 export type HallSold = { key: string; reg?: string | null; name: string | null; team_id: string; team?: string | null; sold_price: number; at?: number | null };
 export type HallView = {
   via: string;
+  final?: boolean; // the auction is over: this is the saved result, not the live hall
   tender: { team: string; url: string; open: boolean; player: string | null } | null;
   sold: HallSold[];
   lot?: { reg: string | null; name: string | null; bid: number | null; leader_team_id: string | null; tender: boolean; phase?: string; demo?: boolean; photo?: string | null; cat?: string | null; result?: { team_id: string | null; team: string | null; price: number } | null } | null;

@@ -98,11 +98,11 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
     <div className="mx-auto max-w-[1320px]">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow !text-red">{hall?.teams?.length ? "● Live from the hall" : "Before the auction · the hall is not connected"}</p>
+          <p className="eyebrow !text-red">{hall?.final ? "Final result · auction of 19 December" : hall?.teams?.length ? "● Live from the hall" : "Before the auction · the hall is not connected"}</p>
           <h1 className="mt-1 text-[2rem] leading-none sm:text-[2.6rem]">Rival teams</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted">Every buy the moment the hammer falls: who each franchise has taken, what it has left and the most it can bid now.</p>
+          <p className="mt-2 max-w-xl text-sm text-muted">{hall?.final ? "Every franchise’s squad after the auction: who it took, what it paid and what it has left." : "Every buy the moment the hammer falls: who each franchise has taken, what it has left and the most it can bid now."}</p>
         </div>
-        <p className="text-xs tabular-nums text-muted">{buys.length} bought so far</p>
+        <p className="text-xs tabular-nums text-muted">{buys.length} bought{hall?.final ? "" : " so far"}</p>
       </div>
 
       {/* the latest buys across the league */}
@@ -173,8 +173,8 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
                   <dd className="mt-1 font-display text-lg leading-none tabular-nums">{inr(left)}</dd>
                 </div>
                 <div className="rounded-[10px] bg-wash px-2 py-2">
-                  <dt className="label-mono">Max bid now</dt>
-                  <dd className="mt-1 font-display text-lg leading-none tabular-nums text-red">{!hall?.teams?.length ? "—" : places ? inr(maxBid) : "Full"}</dd>
+                  <dt className="label-mono">{hall?.final ? "Places open" : "Max bid now"}</dt>
+                  <dd className="mt-1 font-display text-lg leading-none tabular-nums text-red">{hall?.final ? places : !hall?.teams?.length ? "—" : places ? inr(maxBid) : "Full"}</dd>
                 </div>
                 <div className="rounded-[10px] bg-wash px-2 py-2">
                   <dt className="label-mono">Spent</dt>

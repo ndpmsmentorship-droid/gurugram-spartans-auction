@@ -10,14 +10,16 @@ import OwnersCircle from "./OwnersCircle";
 import SealedBid from "./SealedBid";
 import TenderButton from "./TenderButton";
 import RivalTeams from "./RivalTeams";
+import MySquad from "./MySquad";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
+export type PortalTab = "squad" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 const TABS: { key: PortalTab; label: string; short: string }[] = [
+  { key: "squad", label: "My squad", short: "Squad" },
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Final pool", short: "Pool" },
   { key: "spi", label: "SPI", short: "SPI" },
@@ -35,12 +37,14 @@ export default function OwnerPortal({
   warRoom,
   plan,
   circle,
+  squad,
   spiSrc,
 }: {
   tab: PortalTab;
   warRoom: Omit<React.ComponentProps<typeof WarRoom>, "onSnapshot">;
   plan: { seasonId: string; profileId: string; team: PlanTeam; players: PoolPlayer[]; leagueName?: string };
   circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null>; recs: CircleRecs };
+  squad: React.ComponentProps<typeof MySquad>;
   // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
   spiSrc: string;
 }) {
@@ -78,14 +82,14 @@ export default function OwnerPortal({
     <main className="flex-1">
       {slot &&
         createPortal(
-          <nav className="flex w-full min-w-0 items-center gap-1 lg:w-auto" aria-label="Owners’ portal">
+          <nav className="flex w-full min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] lg:w-auto [&::-webkit-scrollbar]:hidden" aria-label="Owners’ portal">
             {TABS.map((t) => (
               <button
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
                 aria-current={tab === t.key ? "page" : undefined}
-                className={`flex-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium transition sm:px-4 sm:text-sm lg:flex-none ${tab === t.key ? "bg-white text-ink" : "text-white/65 hover:text-white"}`}
+                className={`flex-1 shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium transition sm:px-4 sm:text-sm lg:flex-none ${tab === t.key ? "bg-white text-ink" : "text-white/65 hover:text-white"}`}
               >
                 <span className="xl:hidden">{t.short}</span>
                 <span className="hidden xl:inline">{t.label}</span>
@@ -113,6 +117,9 @@ export default function OwnerPortal({
         )}
 
       <div className="px-3 py-5 sm:px-6">
+        <div hidden={tab !== "squad"}>
+          <MySquad {...squad} />
+        </div>
         <div hidden={tab !== "plan"}>
           <OwnerPlan {...plan} />
         </div>

@@ -1,8 +1,10 @@
 import { getCurrentProfile } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
-import { readHall, nameKey } from "@/lib/hall";
+import { readHall, nameKey, type HallState } from "@/lib/hall";
+import { LEAGUE } from "@/lib/league";
 import { ownersSeeHall } from "@/lib/hall-visibility";
+import { finalResults } from "@/lib/auction/final-results";
 import sll2Pool from "@/lib/auction/sll2-pool.json";
 
 // Hall player id -> registration id (18 Dec 2026): sales are matched to the portal's lists by registration, not by
@@ -24,8 +26,12 @@ export async function GET(req: Request) {
   const profile = await getCurrentProfile();
   if (!profile) return Response.json({ hall: null }, { status: 401 });
   // Dry run (19 Dec 2026): owners see nothing from the hall until the league opens it to them; admins always do.
-  if (profile.role !== "admin" && !(await ownersSeeHall(createAdminClient()))) return Response.json({ hall: null, hidden: true });
-  const hall = await readHall();
+  // The auction is over (20 Dec 2026): the saved record of the night answers, not the hall (its laptop is off).
+  const final = LEAGUE === "sdll" ? await finalResults() : null;
+  if (!final && profile.role !== "admin" && !(await ownersSeeHall(createAdminClient()))) return Response.json({ hall: null, hidden: true });
+  const hall: HallState | null = final
+    ? { season: "live", via: "internet", lot: null, sales: final.sales, teams: final.teams.map((t) => ({ ...t, tender: null, local: "" })) }
+    : await readHall();
   if (!hall) return Response.json({ hall: null });
 
   // The portal's franchises (cached a minute: they don't change on auction night).
@@ -63,7 +69,8 @@ export async function GET(req: Request) {
   return Response.json({
     hall: {
       via: hall.via,
-      tender: myHall
+      final: !!final,
+      tender: myHall && !final
         ? { team: myHall.name, url: myHall.tender ?? myHall.local, open: !!hall.lot?.tender && hall.lot.tenderTeams.includes(myHall.id), player: hall.lot?.tender ? hall.lot.name : null }
         : null,
       sold,
@@ -87,10 +94,8 @@ export async function GET(req: Request) {
           }
         : null,
       // Every franchise as the hall counts it: retained players and owners included, top-up included in the purse.
-      // Goa Monks: Wasim Ahmed (retained, Category A, base 30,000) was never entered in the hall, so it counts 17. The
-      // League added him on 20 Dec 2026 (Nikhil). Skipped if the hall ever counts 18 itself.
+      // Goa Monks' 18th place (Wasim Ahmed) is on hold with the League (20 Dec 2026), so it counts 17, as in the hall.
       teams: hall.teams
-        .map((t) => (t.name === "Goa Monks Cricket Club" && t.count === 17 ? { ...t, count: 18, spent: t.spent + 30_000, A: (t.A ?? 0) + 1 } : t))
         .map((t) => ({ team_id: portalTeamOf(t.name)?.id ?? null, count: t.count, spent: t.spent, purse: t.purse ?? null, A: t.A ?? 0, B: t.B ?? 0, L: t.L ?? 0, u35: t.u35 ?? 0 }))
         .filter((t) => t.team_id),
     },

@@ -57,6 +57,7 @@ export default function Nav({ items }: { items: NavItem[] }) {
 
 // The portal's tabs, as they look in the masthead once signed in (OwnerPortal), for the sign-in page.
 const LOGIN_TABS = [
+  { key: "squad", label: "My squad", short: "Squad" },
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Final pool", short: "Pool" },
   { key: "owners", label: "Owners’ Circle", short: "Owners" },

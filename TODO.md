@@ -3,6 +3,15 @@
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
 Last updated: 2026-12-15
 
+## After the auction (20 Dec 2026)
+- [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
+- [ ] Goa Monks: confirm Wasim Ahmed as the 18th player (not entered in the hall system)
+- [ ] Gurugram Gladiators: 17 players; decide the 18th place and rule 6.9
+- [ ] Gaurav Gupta (Bhiwadi): fee still pending on 19 Dec
+- [ ] Varun Gupta (Bhiwadi): confirm Category B or Legend
+- [ ] Send the official report to owners (Nikhil to approve)
+- [ ] Reels: teammate uploads to the Drive folder, then check which players are missing
+
 ## 🔴 AUCTION EVE — Fri 18 Dec 2026 to-do + Sat 19 last-minute checks (written 18 Dec morning)
 Live board checked 18 Dec morning (read only): rules still Season 1 (squad 16–25, max bid 4L, raise 500, bases 30K/20K/10K/5K); a test lot is still LIVE (base 30K, bid 33K); 69 test events incl. 4 test sales; every purse still 5,00,000 (owners and retained not deducted, none loaded in teams); Demo XI team on the board; both diplomats' teams on the board with 5L purses.
 

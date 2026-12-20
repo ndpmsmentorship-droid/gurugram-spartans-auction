@@ -5,11 +5,14 @@ Last updated: 2026-12-15
 
 ## After the auction (20 Dec 2026)
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
-- [x] Goa Monks: Wasim Ahmed added as the 18th player (Nikhil, 20 Dec)
-- [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, then update count/spend in the saved results
+- [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, point `FILE` in `final-results.ts` at the `-final.json` results, and reword the report's two notes
 - [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
+- [ ] Open My squad once on the live site with a real login
+- [ ] WhatsApp the My squad message to the two owners whose mail bounces
+- [ ] Player terms: ask the lawyer to add that team owners may receive a player's email (mobile is already there)
+- [ ] Squad players with no date of birth or email on file: collect them
 - [ ] Gurugram Gladiators: 17 players; decide the 18th place and rule 6.9
 - [ ] One sold player: finish the open check on /admin
 - [ ] Varun Gupta (Bhiwadi): confirm Category B or Legend

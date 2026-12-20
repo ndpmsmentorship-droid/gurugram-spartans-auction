@@ -15,7 +15,7 @@ Last updated: 2026-12-15
 - [ ] Squad players with no date of birth or email on file: collect them
 - [ ] Gurugram Gladiators: 17 players; decide the 18th place and rule 6.9
 - [ ] One sold player: finish the open check on /admin
-- [ ] Varun Gupta (Bhiwadi): confirm Category B or Legend
+- [ ] Varun Gupta (Bhiwadi): official list says Legend, hall saved Category B at 15,000. Legend = 3 Legends for Bhiwadi (limit 2); B = below the 20,000 base. Decide
 - [ ] Send the official report to owners (Nikhil to approve)
 - [ ] Reels: teammate uploads to the Drive folder, then check which players are missing
 

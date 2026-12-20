@@ -6,7 +6,9 @@ Last updated: 2026-12-15
 ## After the auction (20 Dec 2026)
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
 - [x] Goa Monks: Wasim Ahmed added as the 18th player (Nikhil, 20 Dec)
-- [x] Goa Monks have 7 Category A players (rule 6.1 allows 6): League exception made by Nikhil, 20 Dec, noted in the official report
+- [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, then update count/spend in the saved results
+- [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
+- [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Gurugram Gladiators: 17 players; decide the 18th place and rule 6.9
 - [ ] One sold player: finish the open check on /admin

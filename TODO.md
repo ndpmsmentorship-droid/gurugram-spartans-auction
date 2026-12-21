@@ -9,7 +9,8 @@ Last updated: 2026-12-21
 - [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
 - [x] Gurugram Gladiators complete (Nikhil, 21 Dec): Yogesh Pushkarna added as a non-playing Legend, League exception (third Legend), at the Legends base price; 18 players, purse used up. In both saved results files (`via: "league exception"`), auction-outcome.json and the report PDF; backups in owners-private/backups/. Not mailed to anyone
 - [ ] ON HOLD (Nikhil, 21 Dec): swap Himmat Singh (Gurugram Gladiators, B) for an unsold B player; "Satya Ram" was sold (Sathya Ram to Punjab Royals Legends), only unsold Satya is Dhruv Satya. Nothing changed
-- [ ] Team kit tab on the owners' portal: each owner enters jersey name, number, T-shirt size, sleeves, lower size for their 18; league-wide list + size totals + Excel for the kit maker; size chart from Downloads/SDLL/Jersey Suneja.pdf (shorts chart empty). Mock-up sent 21 Dec, waiting for Nikhil's approval
+- [x] Team kit tab LIVE on the owners' portal (21 Dec, commit 7922161): father's name on jersey (from registration), number, T-shirt/sleeves/lower on the maker's 28-44 chart (XS 34, S 36, M 38, L 40, XL 42, 2XL 44; 3XL/4XL flagged), no shorts. Saves to owners-private/kit/<team>.json; owners see others' progress + size totals only; admin gets the full list as CSV for the maker
+- [ ] Team kit: open it once signed in as an owner and save one row (not tested signed in); tell owners about it (Nikhil to approve any mail); confirm 3XL/4XL and the size mapping with the maker; set a closing date; Kanishk Sheel (Gladiators) has no kit details
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

@@ -7,6 +7,7 @@ Last updated: 2026-12-21
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
 - [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, point `FILE` in `final-results.ts` at the `-final.json` results, and reword the report's two notes
 - [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
+- [x] Gurugram Gladiators complete (Nikhil, 21 Dec): Yogesh Pushkarna added as a non-playing Legend, League exception (third Legend), at the Legends base price; 18 players, purse used up. In both saved results files (`via: "league exception"`), auction-outcome.json and the report PDF; backups in owners-private/backups/. Not mailed to anyone
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

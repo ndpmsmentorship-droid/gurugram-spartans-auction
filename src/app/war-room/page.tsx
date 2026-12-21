@@ -18,6 +18,7 @@ import { SLL2_RULES } from "@/lib/auction/rules";
 import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadMySquad } from "@/lib/my-squad";
 import { loadTeamKit, loadLeagueKit } from "@/lib/team-kit";
+import { loadMatchCalendar } from "@/lib/match-calendar";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
@@ -173,9 +174,10 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     <OwnerPortal
       squad={{ squad, logo: mine.logo_url ?? null, teamName: mine.name }}
       kit={kit}
+      calendar={LEAGUE === "sdll" ? { cal: await loadMatchCalendar(profile.role === "admin"), myTeamId: mine.id, myTeam: mine.name, logo: mine.logo_url ?? null, isAdmin: profile.role === "admin" } : null}
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
-      tab={(["squad", "kit", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
+      tab={(["squad", "kit", "calendar", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

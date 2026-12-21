@@ -27,6 +27,10 @@ export default function MySquad({ squad, logo, teamName }: { squad: Squad | null
           <p className="mt-1.5 text-sm text-muted">{squad.count} of 18 players · {inr(squad.spent)} spent · {inr(squad.left)} left</p>
         </div>
       </header>
+      <a href="/spartansscout/api/reports/selected-players" className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white hover:bg-ink/90">
+        <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+        Selected Players Report (PDF)
+      </a>
       <p className="mt-4 max-w-2xl text-sm text-muted">Contact your players directly. Phone numbers and emails here are for your franchise only: please don&rsquo;t pass them on.</p>
 
       <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter the squad">

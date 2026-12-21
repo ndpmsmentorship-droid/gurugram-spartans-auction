@@ -13,7 +13,9 @@ Last updated: 2026-12-21
 - [ ] Team kit: open it once signed in as an owner and save one row (not tested signed in); tell owners about it (Nikhil to approve any mail); confirm 3XL/4XL and the size mapping with the maker; set a closing date; Kanishk Sheel (Gladiators) has no kit details
 - [x] Trade (Nikhil, 21 Dec): Sathya Ram to Gurugram Gladiators, Sanjeev Ananthakrishnan to Punjab Royals Legends; straight swap, team spend unchanged. Hall sales kept as history (`released`), trade entries `via: "league trade"`; portal, admin tags, both reports updated
 - [x] Plan and War Zone tabs hidden (21 Dec)
-- [ ] Match calendar tab on the owners' portal: mock-up sent 21 Dec, waiting for approval; stored fixtures are an old draft (no Bhiwadi/Jaipur/Haryana): enter the draw first
+- [x] Match calendar tab LIVE (21 Dec): next match, months, weekend-by-weekend, .ics for phone calendars, directions. Owners see dates/slots only until owners-private/calendar.json = {"published": true}; admins see the stored fixtures
+- [ ] Calendar: enter the draw (fixtures table is an old draft without Bhiwadi, Jaipur, Haryana), then publish calendar.json
+- [x] Selected Players Report PDF download on My squad (owners + admins, /api/reports/selected-players, file owners-private/reports/sll2-selected-players.pdf); re-upload after rebuilding the report
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

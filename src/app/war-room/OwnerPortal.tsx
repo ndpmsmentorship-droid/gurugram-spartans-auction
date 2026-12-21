@@ -12,12 +12,13 @@ import TenderButton from "./TenderButton";
 import RivalTeams from "./RivalTeams";
 import MySquad from "./MySquad";
 import TeamKit from "./TeamKit";
+import MatchCalendar from "./MatchCalendar";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "squad" | "kit" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
+export type PortalTab = "squad" | "kit" | "calendar" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 // Hidden after the auction (Nikhil, 21 Dec 2026): Plan and War Zone. Still mounted, so nothing else changes; a link to
 // either opens My squad. Take a key out of HIDDEN to bring its tab back.
@@ -25,6 +26,7 @@ const HIDDEN = new Set<PortalTab>(["plan", "live"]);
 const ALL_TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "squad", label: "My squad", short: "Squad" },
   { key: "kit", label: "Team kit", short: "Kit" },
+  { key: "calendar", label: "Calendar", short: "Calendar" },
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Final pool", short: "Pool" },
   { key: "spi", label: "SPI", short: "SPI" },
@@ -45,6 +47,7 @@ export default function OwnerPortal({
   circle,
   squad,
   kit,
+  calendar,
   spiSrc,
 }: {
   tab: PortalTab;
@@ -54,6 +57,8 @@ export default function OwnerPortal({
   squad: React.ComponentProps<typeof MySquad>;
   // Team kit (21 Dec 2026): null for a login that is not a franchise or admin.
   kit: React.ComponentProps<typeof TeamKit> | null;
+  // Match calendar (21 Dec 2026).
+  calendar: React.ComponentProps<typeof MatchCalendar> | null;
   // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
   spiSrc: string;
 }) {
@@ -131,6 +136,9 @@ export default function OwnerPortal({
         </div>
         <div hidden={tab !== "kit"}>
           {kit ? <TeamKit {...kit} /> : <p className="mx-auto max-w-[900px] py-16 text-center text-muted">The team kit list is for franchise owners.</p>}
+        </div>
+        <div hidden={tab !== "calendar"}>
+          {calendar ? <MatchCalendar {...calendar} /> : <p className="mx-auto max-w-[900px] py-16 text-center text-muted">The match calendar is coming soon.</p>}
         </div>
         <div hidden={tab !== "plan"}>
           <OwnerPlan {...plan} />

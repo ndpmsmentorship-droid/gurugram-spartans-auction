@@ -1,6 +1,9 @@
 // Team kit rules shared by the server and the owners' page (21 Dec 2026). See src/lib/team-kit.ts.
 export const KIT_SIZES = ["28", "30", "32", "34", "36", "38", "40", "42", "44", "3XL", "4XL"] as const;
 export const SLEEVES = ["Half", "Full"] as const;
+// Owners submit the kit list by this time (Nikhil, 21 Dec 2026: "by tomorrow night"). Shown highlighted on the Team kit page.
+export const KIT_DEADLINE = "2026-12-22T23:59:00+05:30";
+export const KIT_DEADLINE_TEXT = "Tuesday 22 December, 11:59 PM";
 const LETTER: Record<string, string> = { XS: "34", S: "36", M: "38", L: "40", XL: "42", "2XL": "44", XXL: "44", "3XL": "3XL", XXXL: "3XL", "4XL": "4XL" };
 export const toChart = (v: string | null | undefined) => {
   const s = (v ?? "").trim().toUpperCase();

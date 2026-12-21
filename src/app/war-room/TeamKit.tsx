@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_SIZES, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, submitKit } from "./kit-actions";
 
@@ -116,6 +116,8 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
           <p className="mt-1.5 text-sm text-muted">{team} · jersey names, numbers and sizes</p>
         </div>
       </header>
+
+      {players && <KitDeadline submittedAt={submittedAt} />}
 
       {players && (
         <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
@@ -248,5 +250,38 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
         )}
       </section>
     </div>
+  );
+}
+
+// The submit-by deadline, highlighted at the top of the page (Nikhil, 21 Dec 2026). Red until submitted, green after.
+function KitDeadline({ submittedAt }: { submittedAt: string | null }) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    tick();
+    const id = setInterval(tick, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const left = now === null ? null : new Date(KIT_DEADLINE).getTime() - now;
+  const h = left !== null && left > 0 ? Math.floor(left / 3_600_000) : 0;
+  const m = left !== null && left > 0 ? Math.floor((left % 3_600_000) / 60_000) : 0;
+  const done = !!submittedAt;
+  return (
+    <section role="status" className={`rounded-[16px] border-2 p-4 sm:p-5 ${done ? "border-up bg-[#e3f1e8]" : "border-[#c9251d] bg-[#fdecea]"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className={`label-mono ${done ? "text-up" : "text-[#c9251d]"}`}>Deadline</p>
+          <p className="mt-1 font-display text-xl uppercase sm:text-2xl">Submit your kit list by {KIT_DEADLINE_TEXT}</p>
+          <p className="mt-1 text-sm text-muted">
+            {done ? "Your list is submitted. You can still correct it until the deadline." : "Check every player’s father’s name, number and sizes below, then press Submit to the League."}
+          </p>
+        </div>
+        {left !== null && (
+          <p className={`rounded-full px-4 py-2 font-mono text-sm font-bold text-white ${done ? "bg-up" : "bg-[#c9251d]"}`}>
+            {left > 0 ? `${h} h ${m} min left` : "Deadline passed"}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

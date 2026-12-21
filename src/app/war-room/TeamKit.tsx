@@ -1,0 +1,252 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import TeamCrest from "@/app/TeamCrest";
+import { KIT_SIZES, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import type { KitPlayer, KitSummary } from "@/lib/team-kit";
+import { saveKitRow, submitKit } from "./kit-actions";
+
+// Team kit (Nikhil, 21 Dec 2026): the name on each jersey is the player's FATHER's name. Owners check what players
+// gave on the registration form and fix it; the League sends the full list to the kit maker. Sizes on the maker's
+// 28–44 chart (from S–4XL on the form, see src/lib/team-kit.ts). No shorts.
+const CATS = { A: "Category A", B: "Category B", L: "Legend" } as const;
+const HOW = { owner: "Owner", retained: "Retained", bought: "Bought" } as const;
+const SIZE_ROWS = ["28", "30", "32", "34", "36", "38", "40", "42", "44"];
+const TSHIRT: [string, number[]][] = [
+  ["Length", [22, 23, 24, 25, 26, 27, 28, 29, 30]],
+  ["Chest", [14.5, 15.5, 16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5]],
+  ["Bottom", [14.5, 15.5, 16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5]],
+  ["Arm hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11]],
+  ["Shoulder", [10.5, 11.5, 12.5, 13.5, 14.5, 15.5, 16.5, 17.5, 18.5]],
+  ["Sleeve, half", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11]],
+  ["Sleeve, full", [19.5, 20.5, 21, 22, 23, 24, 25, 25, 26]],
+];
+const LOWER: [string, number[]][] = [
+  ["Length", [28, 30, 32, 34, 36, 38, 40, 42, 44]],
+  ["Waist", [21.5, 22.5, 23.5, 24.5, 25.5, 26.5, 27.5, 28.5, 29.5]],
+  ["Thighs", [11, 11.5, 12, 12.5, 13, 13.5, 14.5, 15.5, 16.5]],
+  ["Bottom hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10, 10]],
+  ["Rise", [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15]],
+];
+const sizeLabel = (s: string) => s;
+
+type Props = {
+  team: string;
+  logo: string | null;
+  players: KitPlayer[] | null;
+  submittedAt: string | null;
+  canEdit: boolean;
+  league: { teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null };
+};
+
+function csv(rows: (string | number)[][], file: string) {
+  const body = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: file });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "Number", "T-shirt", "Sleeves", "Lower"];
+const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower];
+
+function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
+  return (
+    <div className="min-w-0">
+      <h4 className="font-display text-base uppercase tracking-wide">{title}</h4>
+      <div className="mt-2 overflow-x-auto rounded-[10px] border border-line">
+        <table className="w-full text-center text-[0.8rem] tabular-nums">
+          <thead className="bg-wash">
+            <tr><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Size</th>{SIZE_ROWS.map((s) => <th key={s} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{s}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map(([n, v]) => (
+              <tr key={n} className="border-t border-line even:bg-[#f6f9fe]"><td className="whitespace-nowrap px-2 py-1.5 text-left font-medium">{n}</td>{v.map((x, i) => <td key={i} className="px-1.5 py-1.5">{x}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdit, league }: Props) {
+  const [rows, setRows] = useState<KitPlayer[]>(players ?? []);
+  const [state, setState] = useState<Record<string, "saving" | "saved" | string>>({});
+  const [submittedAt, setSubmittedAt] = useState(sub0);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const latest = useRef(rows);
+  useEffect(() => { latest.current = rows; }, [rows]);
+
+  const checked = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const p of rows) if (p.number) n.set(p.number, (n.get(p.number) ?? 0) + 1);
+    return rows.map((p) => ({ ...p, problems: kitProblems(p, !!p.number && (n.get(p.number) ?? 0) > 1) }));
+  }, [rows]);
+  const ready = checked.filter((p) => isReady(p.problems)).length;
+  const toFix = checked.filter((p) => !isReady(p.problems)).length;
+
+  function edit(reg: string, field: keyof KitRow, value: string) {
+    if (!canEdit) return;
+    const v = field === "name" ? cleanName(value) : field === "number" ? cleanNumber(value) : value;
+    setRows((rs) => rs.map((p) => (p.reg === reg ? { ...p, [field]: v } : p)));
+    setState((s) => ({ ...s, [reg]: "saving" }));
+    clearTimeout(timers.current[reg]);
+    timers.current[reg] = setTimeout(() => {
+      const p = latest.current.find((x) => x.reg === reg);
+      if (!p) return;
+      saveKitRow(team, reg, { name: p.name.trim(), number: p.number, tshirt: p.tshirt, sleeves: p.sleeves, lower: p.lower })
+        .then((r) => setState((s) => ({ ...s, [reg]: r.error ?? "saved" })))
+        .catch(() => setState((s) => ({ ...s, [reg]: "Not saved: check your connection" })));
+    }, 700);
+  }
+
+  const input = "h-10 w-full rounded-[8px] border border-line bg-white px-2.5 text-sm disabled:bg-transparent disabled:opacity-100";
+  const totals = (k: "tshirt" | "lower") => [...KIT_SIZES].map((s) => league.sizes[k][s] ?? 0);
+  const leagueDone = league.teams.reduce((a, t) => a + t.ready, 0);
+  const leagueAll = league.teams.reduce((a, t) => a + t.total, 0);
+
+  return (
+    <div className="mx-auto max-w-[1100px] space-y-6">
+      <header className="flex items-center gap-3 sm:gap-4">
+        <TeamCrest name={team} logoUrl={logo} size={60} />
+        <div className="min-w-0">
+          <h1 className="text-[1.8rem] leading-none sm:text-[2.6rem]">Team kit</h1>
+          <p className="mt-1.5 text-sm text-muted">{team} · jersey names, numbers and sizes</p>
+        </div>
+      </header>
+
+      {players && (
+        <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="label-mono">Step 1 · your squad</p>
+              <h2 className="mt-1 font-display text-2xl uppercase">Father’s names, numbers and sizes</h2>
+              <p className="mt-1 text-sm text-muted">
+                This season each jersey carries the player’s <b className="text-ink">father’s name</b>. We’ve filled in what each player gave when they registered, with sizes converted to the maker’s chart below. Check every row and fix anything that’s wrong.{canEdit ? " Changes save as you type." : ""}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="font-display text-4xl leading-none tabular-nums">{ready} <span className="text-base text-muted">of {rows.length} ready</span></p>
+              <div className="ml-auto mt-2 h-2 w-48 overflow-hidden rounded-full bg-wash"><div className="h-full bg-up" style={{ width: `${rows.length ? (ready / rows.length) * 100 : 0}%` }} /></div>
+              <p className="mt-1.5 text-xs text-muted">{submittedAt ? `Submitted ${new Date(submittedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "Not submitted yet"}</p>
+            </div>
+          </div>
+
+          <div className="mt-5 hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_70px_100px_90px_100px] gap-2 border-b border-line pb-2 font-mono text-[0.7rem] uppercase tracking-wide text-faint md:grid">
+            <span>Player</span><span>Father’s name (on jersey)</span><span>No.</span><span>T-shirt</span><span>Sleeves</span><span>Lower</span>
+          </div>
+          <ul className="divide-y divide-line">
+            {checked.map((p, i) => {
+              const st = state[p.reg];
+              const bad = !isReady(p.problems);
+              return (
+                <li key={p.reg} className="py-3">
+                  <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_70px_100px_90px_100px] md:items-center">
+                    <div className="col-span-2 min-w-0 md:col-span-1">
+                      <p className="font-semibold leading-tight"><span className="mr-1.5 font-mono text-xs text-faint">{i + 1}</span>{p.player}</p>
+                      <p className="mt-0.5 text-[0.78rem] text-muted">{CATS[p.cat]} · {HOW[p.how]}</p>
+                    </div>
+                    <label className="col-span-2 md:col-span-1">
+                      <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Father’s name (on jersey)</span>
+                      <input className={`${input} uppercase tracking-wide`} value={p.name} disabled={!canEdit} placeholder="Father’s name" onChange={(e) => edit(p.reg, "name", e.target.value)} />
+                    </label>
+                    <label>
+                      <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Number</span>
+                      <input className={input} inputMode="numeric" value={p.number} disabled={!canEdit} placeholder="No." onChange={(e) => edit(p.reg, "number", e.target.value)} />
+                    </label>
+                    {(["tshirt", "sleeves", "lower"] as const).map((k) => (
+                      <label key={k}>
+                        <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">{k === "tshirt" ? "T-shirt" : k === "sleeves" ? "Sleeves" : "Lower"}</span>
+                        <select className={input} value={p[k]} disabled={!canEdit} onChange={(e) => edit(p.reg, k, e.target.value)}>
+                          {k !== "sleeves" && <option value="">Choose</option>}
+                          {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s)}</option>)}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                  {(p.problems.length > 0 || st) && (
+                    <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem]">
+                      {p.problems.map((x) => <span key={x} className={x.startsWith("Above") ? "text-gold" : "font-medium text-red-deep"}>{bad || x.startsWith("Above") ? "● " : ""}{x}</span>)}
+                      {(p.form.tshirt || p.form.lower) && <span className="text-faint">Form: T-shirt {p.form.tshirt ?? "–"}, lower {p.form.lower ?? "–"}</span>}
+                      {st === "saving" ? <span className="text-faint">Saving…</span> : st === "saved" ? <span className="text-up">Saved</span> : st ? <span className="font-medium text-red-deep">{st}</span> : null}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {canEdit && (
+              <button type="button" disabled={pending} onClick={() => start(async () => { setMsg(null); const r = await submitKit(team); if (r.error) setMsg(r.error); else { setSubmittedAt(r.at ?? null); setMsg("Submitted to the League. You can still make changes until the League closes the list."); } })}
+                className="h-11 rounded-full bg-red-deep px-5 text-sm font-semibold text-white disabled:opacity-60">
+                {submittedAt ? "Submit again" : "Submit to the League"}
+              </button>
+            )}
+            <button type="button" onClick={() => csv([HEAD, ...rows.map((p) => line(team, p))], `${team} - team kit.csv`)} className="h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">Download (Excel)</button>
+            <span className="text-[0.8rem] text-muted">{toFix ? `${toFix} to fix before you submit.` : "All rows ready."} Each number once per team.</span>
+          </div>
+          {msg && <p className="mt-2 text-sm font-medium">{msg}</p>}
+        </section>
+      )}
+
+      <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
+        <p className="label-mono">Step 2 · check the fit</p>
+        <h2 className="mt-1 font-display text-2xl uppercase">Size chart</h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted">From the kit maker. All measurements are in inches, with the garment laid flat: chest is across the front, armpit to armpit.</p>
+        <div className="mt-4 grid gap-5 lg:grid-cols-2">
+          <Chart title="T-shirt" rows={TSHIRT} />
+          <Chart title="Lower" rows={LOWER} />
+        </div>
+        <div className="mt-4 grid gap-3 text-[0.85rem] sm:grid-cols-2">
+          <p className="rounded-[10px] bg-tile px-3.5 py-2.5"><b>From the form:</b> XS = 34, S = 36, M = 38, L = 40, XL = 42, 2XL = 44.</p>
+          <p className="rounded-[10px] bg-tile px-3.5 py-2.5"><b>3XL and 4XL</b> are above the chart. Keep them: the League settles these with the maker. Between two sizes? Take the larger one.</p>
+        </div>
+      </section>
+
+      <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="label-mono">All twelve franchises</p>
+            <h2 className="mt-1 font-display text-2xl uppercase">League kit list</h2>
+            <p className="mt-1 text-sm text-muted">Each franchise’s progress, and the sizes across the league.</p>
+          </div>
+          <p className="font-display text-4xl leading-none tabular-nums">{leagueDone} <span className="text-base text-muted">of {leagueAll} ready</span></p>
+        </div>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-wash font-mono text-[0.7rem] uppercase tracking-wide"><tr><th className="px-3 py-2 text-left">Franchise</th><th className="px-3 py-2 text-left">Ready</th><th className="px-3 py-2 text-right">Players</th><th className="px-3 py-2 text-left">Status</th></tr></thead>
+            <tbody>
+              {league.teams.map((t) => (
+                <tr key={t.team} className="border-t border-line even:bg-[#f6f9fe]">
+                  <td className="px-3 py-2 font-medium">{t.team}</td>
+                  <td className="px-3 py-2"><div className="h-2 w-28 overflow-hidden rounded-full bg-wash sm:w-48"><div className="h-full bg-up" style={{ width: `${t.total ? (t.ready / t.total) * 100 : 0}%` }} /></div></td>
+                  <td className="px-3 py-2 text-right tabular-nums">{t.ready} / {t.total}</td>
+                  <td className="px-3 py-2">{t.submittedAt ? <span className="rounded-full bg-[#e3f1e8] px-2 py-0.5 font-mono text-[0.7rem] text-up">Submitted</span> : <span className="rounded-full bg-[#fbf3df] px-2 py-0.5 font-mono text-[0.7rem] text-gold">Not submitted</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h4 className="mt-6 font-display text-base uppercase tracking-wide">Sizes across the league</h4>
+        <div className="mt-2 overflow-x-auto rounded-[10px] border border-line">
+          <table className="w-full text-center text-[0.8rem] tabular-nums">
+            <thead className="bg-wash"><tr><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Size</th>{KIT_SIZES.map((s) => <th key={s} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{s}</th>)}<th className="px-2 py-1.5 font-mono text-[0.75rem]">Total</th></tr></thead>
+            <tbody>
+              {(["tshirt", "lower"] as const).map((k) => (
+                <tr key={k} className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">{k === "tshirt" ? "T-shirt" : "Lower"}</td>{totals(k).map((n, i) => <td key={i} className="px-1.5 py-1.5">{n || "–"}</td>)}<td className="px-2 py-1.5 font-semibold">{totals(k).reduce((a, b) => a + b, 0)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {league.rows && (
+          <button type="button" onClick={() => csv([HEAD, ...league.rows!.map((p) => line(p.team, p))], "SLL-2 team kit - all franchises.csv")} className="mt-4 h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">
+            Download the full list for the kit maker (Excel)
+          </button>
+        )}
+      </section>
+    </div>
+  );
+}

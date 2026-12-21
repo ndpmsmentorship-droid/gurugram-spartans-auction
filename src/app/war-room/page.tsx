@@ -17,6 +17,7 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 import { SLL2_RULES } from "@/lib/auction/rules";
 import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadMySquad } from "@/lib/my-squad";
+import { loadTeamKit, loadLeagueKit } from "@/lib/team-kit";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
@@ -162,12 +163,19 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   // My squad (20 Dec 2026): players' phones and emails, so only for the team's own login, or an admin.
   const ownSquad = LEAGUE === "sdll" && (profile.role === "admin" || (profile.role === "owner" && mine.owner_profile_id === profile.id));
   const squad = ownSquad ? await loadMySquad(mine.name) : null;
+  // Team kit (21 Dec 2026): the team's own login or an admin edits its list; everyone sees each franchise's progress
+  // and the league's size totals; the full list (all franchises, for the kit maker) only for an admin.
+  const [ownKit, leagueKit] = LEAGUE === "sdll" && seesCircle ? await Promise.all([ownSquad ? loadTeamKit(mine.name) : null, loadLeagueKit(profile.role === "admin")]) : [null, null];
+  const kit = leagueKit
+    ? { team: mine.name, logo: mine.logo_url ?? null, players: ownKit?.players ?? null, submittedAt: ownKit?.submittedAt ?? null, canEdit: !!ownKit, league: leagueKit }
+    : null;
   return (
     <OwnerPortal
       squad={{ squad, logo: mine.logo_url ?? null, teamName: mine.name }}
+      kit={kit}
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
-      tab={(["squad", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
+      tab={(["squad", "kit", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

@@ -11,15 +11,17 @@ import SealedBid from "./SealedBid";
 import TenderButton from "./TenderButton";
 import RivalTeams from "./RivalTeams";
 import MySquad from "./MySquad";
+import TeamKit from "./TeamKit";
 import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "squad" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
+export type PortalTab = "squad" | "kit" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "squad", label: "My squad", short: "Squad" },
+  { key: "kit", label: "Team kit", short: "Kit" },
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Final pool", short: "Pool" },
   { key: "spi", label: "SPI", short: "SPI" },
@@ -38,6 +40,7 @@ export default function OwnerPortal({
   plan,
   circle,
   squad,
+  kit,
   spiSrc,
 }: {
   tab: PortalTab;
@@ -45,6 +48,8 @@ export default function OwnerPortal({
   plan: { seasonId: string; profileId: string; team: PlanTeam; players: PoolPlayer[]; leagueName?: string };
   circle: { teams: CircleTeam[] | null; myTeam: string; logos: Record<string, string | null>; recs: CircleRecs };
   squad: React.ComponentProps<typeof MySquad>;
+  // Team kit (21 Dec 2026): null for a login that is not a franchise or admin.
+  kit: React.ComponentProps<typeof TeamKit> | null;
   // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
   spiSrc: string;
 }) {
@@ -119,6 +124,9 @@ export default function OwnerPortal({
       <div className="px-3 py-5 sm:px-6">
         <div hidden={tab !== "squad"}>
           <MySquad {...squad} />
+        </div>
+        <div hidden={tab !== "kit"}>
+          {kit ? <TeamKit {...kit} /> : <p className="mx-auto max-w-[900px] py-16 text-center text-muted">The team kit list is for franchise owners.</p>}
         </div>
         <div hidden={tab !== "plan"}>
           <OwnerPlan {...plan} />

@@ -5,6 +5,7 @@ import TeamCrest from "@/app/TeamCrest";
 import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, submitKit } from "./kit-actions";
+import { markSent } from "@/app/admin/kit-links/actions";
 
 // Team kit (Nikhil, 21 Dec 2026): the name on each jersey is the player's FATHER's name. Owners check what players
 // gave on the registration form and fix it; the League sends the full list to the kit maker. Sizes on the maker's
@@ -149,7 +150,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
                         <span>{CATS[p.cat]} · {HOW[p.how]}</span>
                         {p.ok && <span className="rounded-full bg-[#e3f1e8] px-2 py-0.5 font-mono text-[0.68rem] text-up">Player OK’d</span>}
                         {wa && (wa[p.reg]
-                          ? <a href={wa[p.reg]} target="_blank" rel="noreferrer" className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[0.72rem] font-semibold text-white hover:opacity-90">WhatsApp</a>
+                          ? <a href={wa[p.reg]} target="_blank" rel="noreferrer" onClick={() => { markSent(p.reg).then((r) => { if (r.error) setMsg(`${p.player}: send not recorded (${r.error})`); }).catch(() => setMsg(`${p.player}: send not recorded`)); }} className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[0.72rem] font-semibold text-white hover:opacity-90">WhatsApp</a>
                           : <span className="text-faint">No mobile</span>)}
                       </p>
                     </div>

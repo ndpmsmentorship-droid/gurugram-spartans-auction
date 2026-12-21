@@ -78,7 +78,7 @@ export async function loadTeamKit(team: string): Promise<TeamKit | null> {
       tshirt: s?.tshirt != null ? toChart(s.tshirt) : toChart(r?.tshirt_size),
       sleeves: s?.sleeves ?? "Half",
       lower: s?.lower != null ? toChart(s.lower, "lower") : toChart(r?.lower_size, "lower"),
-      at: s?.at, by: s?.by,
+      at: s?.at, by: s?.by, ok: s?.ok,
       form: { tshirt: r?.tshirt_size ?? null, lower: r?.lower_size ?? null },
     };
   }).sort((a, b) => order[a.how] - order[b.how] || a.player.localeCompare(b.player));
@@ -115,4 +115,30 @@ export async function writeTeamKit(team: string, change: (k: { rows: Record<stri
 
 export async function squadRegs(team: string): Promise<Set<string>> {
   return new Set((await squads()).get(teamKey(team))?.members.map((m) => m.reg) ?? []);
+}
+
+// One player's kit row and team, for the player's own link (/kit/<reg>/<token>).
+export async function loadPlayerKit(reg: string): Promise<{ team: string; logo: string | null; p: KitPlayer } | null> {
+  for (const sq of (await squads()).values()) {
+    if (!sq.members.some((m) => m.reg === reg)) continue;
+    const k = await loadTeamKit(sq.team);
+    const p = k?.players.find((x) => x.reg === reg);
+    if (!k || !p) return null;
+    const sb = createAdminClient() as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    const { data } = await sb.from("teams").select("logo_url").eq("name", k.team).limit(1);
+    return { team: k.team, logo: data?.[0]?.logo_url ?? null, p };
+  }
+  return null;
+}
+
+// For the admin's WhatsApp buttons: each squad player's 10-digit mobile from their registration.
+export async function kitPhones(regs: string[]): Promise<Record<string, string>> {
+  const sb = createAdminClient() as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const { data } = await sb.from("registrations").select("id, phone").in("id", regs);
+  const out: Record<string, string> = {};
+  for (const r of (data ?? []) as { id: string; phone: string | null }[]) {
+    const d = (r.phone ?? "").replace(/\D/g, "").slice(-10);
+    if (d.length === 10) out[r.id] = d;
+  }
+  return out;
 }

@@ -36,6 +36,7 @@ type Props = {
   players: KitPlayer[] | null;
   submittedAt: string | null;
   canEdit: boolean;
+  wa?: Record<string, string> | null; // admin only: reg → WhatsApp link with the player's kit link
   league: { teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null };
 };
 
@@ -69,7 +70,7 @@ function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
   );
 }
 
-export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdit, league }: Props) {
+export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdit, league, wa }: Props) {
   const [rows, setRows] = useState<KitPlayer[]>(players ?? []);
   const [state, setState] = useState<Record<string, "saving" | "saved" | string>>({});
   const [submittedAt, setSubmittedAt] = useState(sub0);
@@ -144,7 +145,13 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
                   <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.4fr)_70px_100px_90px_100px] md:items-center">
                     <div className="col-span-2 min-w-0 md:col-span-1">
                       <p className="font-semibold leading-tight"><span className="mr-1.5 font-mono text-xs text-faint">{i + 1}</span>{p.player}</p>
-                      <p className="mt-0.5 text-[0.78rem] text-muted">{CATS[p.cat]} · {HOW[p.how]}</p>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.78rem] text-muted">
+                        <span>{CATS[p.cat]} · {HOW[p.how]}</span>
+                        {p.ok && <span className="rounded-full bg-[#e3f1e8] px-2 py-0.5 font-mono text-[0.68rem] text-up">Player OK’d</span>}
+                        {wa && (wa[p.reg]
+                          ? <a href={wa[p.reg]} target="_blank" rel="noreferrer" className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[0.72rem] font-semibold text-white hover:opacity-90">WhatsApp</a>
+                          : <span className="text-faint">No mobile</span>)}
+                      </p>
                     </div>
                     <label className="col-span-2 md:col-span-1">
                       <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Father’s name (on jersey)</span>

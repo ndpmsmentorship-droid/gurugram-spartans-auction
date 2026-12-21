@@ -19,7 +19,8 @@ export const toChart = (v: string | null | undefined, kind: "tshirt" | "lower" =
   return (kind === "lower" ? LOWER_LETTER : LETTER)[s] ?? ((KIT_SIZES as readonly string[]).includes(s) ? s : "");
 };
 
-export type KitRow = { name: string; number: string; tshirt: string; sleeves: string; lower: string; at?: string; by?: string };
+// ok = when the player opened their WhatsApp link and pressed OK on these sizes (Nikhil, 21 Dec 2026).
+export type KitRow = { name: string; number: string; tshirt: string; sleeves: string; lower: string; at?: string; by?: string; ok?: string };
 export const cleanName = (s: string) => s.replace(/[^A-Za-z .'-]/g, "").replace(/\s+/g, " ").trimStart().slice(0, 24).toUpperCase();
 export const cleanNumber = (s: string) => s.replace(/\D/g, "").slice(0, 3);
 

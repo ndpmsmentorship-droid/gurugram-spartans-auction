@@ -184,7 +184,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
               </button>
             )}
             <button type="button" onClick={() => csv([HEAD, ...rows.map((p) => line(team, p))], `${team} - team kit.csv`)} className="h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">Download (Excel)</button>
-            <span className="text-[0.8rem] text-muted">{toFix ? `${toFix} to fix before you submit.` : "All rows ready."} Each number once per team.</span>
+            <span className="text-[0.8rem] text-muted">{toFix ? `${toFix} to fix before you submit.` : "All rows ready."}</span>
           </div>
           {msg && <p className="mt-2 text-sm font-medium">{msg}</p>}
         </section>

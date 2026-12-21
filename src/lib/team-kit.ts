@@ -10,7 +10,7 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 // owners-private/kit/<team key>.json = { rows: { <reg>: KitRow }, submittedAt, submittedBy }. Names and sizes only.
 // Sizes: chart sizes 28 to 52; the maker's measurements (Downloads/SDLL/Jersey Suneja.pdf) run 28 to 44. The form asked
 // letters. Mapping (Nikhil, 21 Dec 2026): XS 34, S 36, M 38, L 40, XL 42, XXL 44, 3XL 46, 4XL 48, 5XL 50, 6XL 52. A size saved
-// earlier as "3XL"/"4XL" is read through the same mapping. No shorts.
+// earlier as "3XL"/"4XL" is read through the same mapping. Lowers use the waist mapping in kit-rules.ts (M 30 … 4XL 40). No shorts.
 import { type KitRow, toChart, cleanName, cleanNumber, kitProblems, isReady } from "@/lib/kit-rules";
 export * from "@/lib/kit-rules";
 export type KitPlayer = KitRow & { reg: string; player: string; cat: "A" | "B" | "L"; how: "owner" | "retained" | "bought"; form: { tshirt: string | null; lower: string | null } };
@@ -77,7 +77,7 @@ export async function loadTeamKit(team: string): Promise<TeamKit | null> {
       number: s?.number ?? cleanNumber(String(r?.jersey_number ?? "")),
       tshirt: s?.tshirt != null ? toChart(s.tshirt) : toChart(r?.tshirt_size),
       sleeves: s?.sleeves ?? "Half",
-      lower: s?.lower != null ? toChart(s.lower) : toChart(r?.lower_size),
+      lower: s?.lower != null ? toChart(s.lower, "lower") : toChart(r?.lower_size, "lower"),
       at: s?.at, by: s?.by,
       form: { tshirt: r?.tshirt_size ?? null, lower: r?.lower_size ?? null },
     };

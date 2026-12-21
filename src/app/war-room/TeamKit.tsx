@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, LETTER_OF, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, submitKit } from "./kit-actions";
 
@@ -28,7 +28,7 @@ const LOWER: [string, number[]][] = [
   ["Bottom hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10, 10]],
   ["Rise", [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15]],
 ];
-const sizeLabel = (s: string) => (LETTER_OF[s] ? `${s} (${LETTER_OF[s]})` : s);
+const sizeLabel = (s: string, lower = false) => { const l = (lower ? LOWER_LETTER_OF : LETTER_OF)[s]; return l ? `${s} (${l})` : s; };
 
 type Props = {
   team: string;
@@ -159,7 +159,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
                         <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">{k === "tshirt" ? "T-shirt" : k === "sleeves" ? "Sleeves" : "Lower"}</span>
                         <select className={input} value={p[k]} disabled={!canEdit} onChange={(e) => edit(p.reg, k, e.target.value)}>
                           {k !== "sleeves" && <option value="">Choose</option>}
-                          {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s)}</option>)}
+                          {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s, k === "lower")}</option>)}
                         </select>
                       </label>
                     ))}
@@ -204,11 +204,12 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
             <table className="w-full text-center text-[0.8rem] tabular-nums">
               <tbody>
                 <tr className="bg-wash"><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Letter</th>{SIZE_LETTERS.map(([l]) => <th key={l} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{l}</th>)}</tr>
-                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">Chart size</td>{SIZE_LETTERS.map(([l, n]) => <td key={l} className="px-1.5 py-1.5">{n}</td>)}</tr>
+                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">T-shirt</td>{SIZE_LETTERS.map(([l, n]) => <td key={l} className="px-1.5 py-1.5">{n}</td>)}</tr>
+                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">Lower (waist)</td>{SIZE_LETTERS.map(([l]) => <td key={l} className="px-1.5 py-1.5">{LOWER_SIZE_LETTERS.find(([x]) => x === l || (l === "XXL" && x === "2XL"))?.[1] ?? "–"}</td>)}</tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">Also XS = 34 and S = 36. The maker&rsquo;s measurements above run to 44; sizes 46 to 52 follow the same steps. Between two sizes? Take the larger one.</p>
+          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">T-shirts: also XS = 34 and S = 36. Lowers go by waist: M = 30 up to 4XL = 40. The maker&rsquo;s measurements above run to 44; sizes 46 to 52 follow the same steps. Between two sizes? Take the larger one.</p>
         </div>
       </section>
 

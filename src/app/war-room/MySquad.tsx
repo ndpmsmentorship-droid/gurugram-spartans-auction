@@ -65,7 +65,9 @@ export default function MySquad({ squad, logo, teamName }: { squad: Squad | null
                 {p.reel ? (
                   <a href={p.reel} target="_blank" rel="noopener noreferrer" aria-label={`Auction reel of ${p.name}`} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold hover:border-ink sm:w-32"><span aria-hidden>▶</span> Reel</a>
                 ) : (
-                  <span className="inline-flex h-10 items-center justify-center px-2 text-[0.8rem] sm:w-32 sm:px-0 text-muted">Reel coming soon</span>
+                  // No reel yet (and owners and retained players were never auctioned): no text at all (Nikhil, 21 Dec),
+                  // just the empty width so the buttons stay lined up on wide screens.
+                  <span aria-hidden className="hidden sm:inline-block sm:w-32" />
                 )}
               </div>
             )}

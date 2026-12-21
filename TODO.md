@@ -1,7 +1,7 @@
 # SDLL Portal — To-do
 
 Running list. New items go under the right heading; tick with `[x]` when done (move to Done at the bottom).
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 ## After the auction (20 Dec 2026)
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
@@ -10,6 +10,11 @@ Last updated: 2026-12-15
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login
+
+### Nikhil's list, 21 Dec 2026
+- [ ] 1. Money collection from players: who owes what (sold players' Rs 4,000 participation fee, see G3), who has paid, reminders; drafts to Nikhil first
+- [ ] 2. Emails with the final result to every player: selected (team, price) and unsold; drafts to Nikhil first, never to bouncing addresses. Also a public page with team profiles (owners, retained, bought players; no phones or emails)
+- [ ] 3. Detailed report of players neither sold nor rejected (unsold, never put up, under review, unpaid, profiling pending): who, category, status, why, next step
 - [ ] WhatsApp the My squad message to the two owners whose mail bounces
 - [ ] Player terms: ask the lawyer to add that team owners may receive a player's email (mobile is already there)
 - [ ] Squad players with no date of birth or email on file: collect them

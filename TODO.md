@@ -14,7 +14,8 @@ Last updated: 2026-12-21
 - [x] Trade (Nikhil, 21 Dec): Sathya Ram to Gurugram Gladiators, Sanjeev Ananthakrishnan to Punjab Royals Legends; straight swap, team spend unchanged. Hall sales kept as history (`released`), trade entries `via: "league trade"`; portal, admin tags, both reports updated
 - [x] Plan and War Zone tabs hidden (21 Dec)
 - [x] Match calendar tab LIVE (21 Dec): next match, months, weekend-by-weekend, .ics for phone calendars, directions. Owners see dates/slots only until owners-private/calendar.json = {"published": true}; admins see the stored fixtures
-- [ ] Calendar: enter the draw (fixtures table is an old draft without Bhiwadi, Jaipur, Haryana), then publish calendar.json
+- [x] Calendar: the 19 Dec draw and 42 league fixtures (from the live stream) loaded into the fixtures table 21 Dec; record in src/lib/schedule/sll2-draw-19dec.json; old draft backed up in owners-private/backups
+- [ ] Calendar: Nikhil to confirm the knockouts (stream showed SF A = Group A top v Group A runner-up Sun 14 Mar 8:00, SF B Sat 13 Mar 8:00, final Sun 14 Mar 3 PM; stored: 13 Mar 8:00 / 11:30 cross-group, final 14 Mar 11:30), then publish owners-private/calendar.json
 - [x] Selected Players Report PDF download on My squad (owners + admins, /api/reports/selected-players, file owners-private/reports/sll2-selected-players.pdf); re-upload after rebuilding the report
 - [x] Owners' portal 21 Dec: Secret bid button + sealed-bid overlay removed; Final pool tab hidden; new Unsold players tab (66, photos, SPI, figures, filters); Rivals tab opens with "Squad changes after the auction" (date/time, teams; from `changes` in the -final results: add an entry there for every future squad change)
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
@@ -78,7 +79,7 @@ Files: Downloads/SDLL/Auction night creatives (18 Dec 2026)/; edit source/build.
 - [ ] Zero check on the live board: right rules (15K/35K/20K, raises 5K/10K/5K, stop 75K, sealed to 1.5L, squad 18), purses less owners and retained, owners + retained in their teams, 0 sales, no live test lot, no Demo XI
 - [ ] Every team's phone signed in; sealed-bid page opens
 - [ ] Owners' deck downloaded on the hall laptop (offline copy)
-- [ ] Draw: operator enters each position as the envelope opens; publish the schedule (Delhi Giants rest weekend 1)
+- [x] Draw done on the night (19 Dec); fixtures loaded 21 Dec
 - [ ] Top-up: note the amount spent when a team asks (must be under 3,50,000, owners and retained counted)
 - [ ] No empty tables until the last lot finishes
 - [ ] Second person writes every sale on paper; compare with the screen at each break; back up after every lot

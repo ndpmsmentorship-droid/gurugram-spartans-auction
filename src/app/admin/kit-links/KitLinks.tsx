@@ -57,7 +57,7 @@ export default function KitLinks({ rows: rows0, teams }: { rows: LinkRow[]; team
       <div className="mt-5 flex flex-wrap gap-2">
         {teams.map((t) => {
           const left = count("todo", rows.filter((r) => r.team === t));
-          return <button key={t} type="button" onClick={() => setTeam(t)} className={`rounded-full border px-3 py-1.5 text-sm ${team === t ? "border-primary bg-primary text-white" : "border-border hover:border-primary"}`}>{t}{left ? <span className="ml-1 tabular-nums opacity-70">({left})</span> : " ✓"}</button>;
+          return <button key={t} type="button" onClick={() => setTeam(t)} className={`rounded-full border px-3 py-1.5 text-sm ${team === t ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>{t}{left ? <span className="ml-1 tabular-nums opacity-70">({left})</span> : " ✓"}</button>;
         })}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">

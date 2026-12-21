@@ -19,7 +19,10 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 // stay mounted, so switching tabs never loses live state.
 export type PortalTab = "squad" | "kit" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
-const TABS: { key: PortalTab; label: string; short: string }[] = [
+// Hidden after the auction (Nikhil, 21 Dec 2026): Plan and War Zone. Still mounted, so nothing else changes; a link to
+// either opens My squad. Take a key out of HIDDEN to bring its tab back.
+const HIDDEN = new Set<PortalTab>(["plan", "live"]);
+const ALL_TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "squad", label: "My squad", short: "Squad" },
   { key: "kit", label: "Team kit", short: "Kit" },
   { key: "plan", label: "Plan", short: "Plan" },
@@ -29,6 +32,7 @@ const TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "live", label: "War Zone", short: "War Zone" },
   { key: "rivals", label: "Rivals", short: "Rivals" },
 ];
+const TABS = ALL_TABS.filter((t) => !HIDDEN.has(t.key));
 
 function ping(kind: "tab" | "heartbeat", tab: PortalTab) {
   fetch("/spartansscout/api/owner-activity", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, tab }), keepalive: true }).catch(() => {});
@@ -53,7 +57,7 @@ export default function OwnerPortal({
   // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
   spiSrc: string;
 }) {
-  const [tab, setTab] = useState<PortalTab>(initial);
+  const [tab, setTab] = useState<PortalTab>(HIDDEN.has(initial) ? "squad" : initial);
   // The tabs live in the site masthead (Nav renders #owner-tabs-slot on owners' pages).
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   useEffect(() => setSlot(document.getElementById("owner-tabs-slot")), []);

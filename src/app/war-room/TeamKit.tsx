@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, LETTER_OF, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, submitKit } from "./kit-actions";
 
@@ -28,7 +28,7 @@ const LOWER: [string, number[]][] = [
   ["Bottom hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10, 10]],
   ["Rise", [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15]],
 ];
-const sizeLabel = (s: string) => s;
+const sizeLabel = (s: string) => (LETTER_OF[s] ? `${s} (${LETTER_OF[s]})` : s);
 
 type Props = {
   team: string;
@@ -166,7 +166,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
                   </div>
                   {(p.problems.length > 0 || st) && (
                     <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem]">
-                      {p.problems.map((x) => <span key={x} className={x.startsWith("Above") ? "text-gold" : "font-medium text-red-deep"}>{bad || x.startsWith("Above") ? "● " : ""}{x}</span>)}
+                      {p.problems.map((x) => <span key={x} className="font-medium text-red-deep">{bad ? "● " : ""}{x}</span>)}
                       {(p.form.tshirt || p.form.lower) && <span className="text-faint">Form: T-shirt {p.form.tshirt ?? "–"}, lower {p.form.lower ?? "–"}</span>}
                       {st === "saving" ? <span className="text-faint">Saving…</span> : st === "saved" ? <span className="text-up">Saved</span> : st ? <span className="font-medium text-red-deep">{st}</span> : null}
                     </p>
@@ -198,9 +198,17 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
           <Chart title="T-shirt" rows={TSHIRT} />
           <Chart title="Lower" rows={LOWER} />
         </div>
-        <div className="mt-4 grid gap-3 text-[0.85rem] sm:grid-cols-2">
-          <p className="rounded-[10px] bg-tile px-3.5 py-2.5"><b>From the form:</b> XS = 34, S = 36, M = 38, L = 40, XL = 42, 2XL = 44.</p>
-          <p className="rounded-[10px] bg-tile px-3.5 py-2.5"><b>3XL and 4XL</b> are above the chart. Keep them: the League settles these with the maker. Between two sizes? Take the larger one.</p>
+        <div className="mt-4 min-w-0">
+          <h4 className="font-display text-base uppercase tracking-wide">Letter size to chart size</h4>
+          <div className="mt-2 overflow-x-auto rounded-[10px] border border-line">
+            <table className="w-full text-center text-[0.8rem] tabular-nums">
+              <tbody>
+                <tr className="bg-wash"><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Letter</th>{SIZE_LETTERS.map(([l]) => <th key={l} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{l}</th>)}</tr>
+                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">Chart size</td>{SIZE_LETTERS.map(([l, n]) => <td key={l} className="px-1.5 py-1.5">{n}</td>)}</tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">Also XS = 34 and S = 36. The maker&rsquo;s measurements above run to 44; sizes 46 to 52 follow the same steps. Between two sizes? Take the larger one.</p>
         </div>
       </section>
 

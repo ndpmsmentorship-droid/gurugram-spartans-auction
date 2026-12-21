@@ -8,9 +8,9 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 // registration form), number, T-shirt size, sleeves and lower size, for the kit maker. Defaults come from the
 // registration; the team's owners correct them on the portal. One private file per team:
 // owners-private/kit/<team key>.json = { rows: { <reg>: KitRow }, submittedAt, submittedBy }. Names and sizes only.
-// Sizes: the maker's chart runs 28 to 44 (Downloads/SDLL/Jersey Suneja.pdf); the form asked S to 4XL. Mapping
-// (Nikhil, 21 Dec 2026, "use your mapping"): XS 34, S 36, M 38, L 40, XL 42, 2XL 44. 3XL and 4XL are above the chart
-// and kept as they are, flagged for the League to settle with the maker. No shorts.
+// Sizes: chart sizes 28 to 52; the maker's measurements (Downloads/SDLL/Jersey Suneja.pdf) run 28 to 44. The form asked
+// letters. Mapping (Nikhil, 21 Dec 2026): XS 34, S 36, M 38, L 40, XL 42, XXL 44, 3XL 46, 4XL 48, 5XL 50, 6XL 52. A size saved
+// earlier as "3XL"/"4XL" is read through the same mapping. No shorts.
 import { type KitRow, toChart, cleanName, cleanNumber, kitProblems, isReady } from "@/lib/kit-rules";
 export * from "@/lib/kit-rules";
 export type KitPlayer = KitRow & { reg: string; player: string; cat: "A" | "B" | "L"; how: "owner" | "retained" | "bought"; form: { tshirt: string | null; lower: string | null } };
@@ -75,9 +75,9 @@ export async function loadTeamKit(team: string): Promise<TeamKit | null> {
       reg: m.reg, cat: m.cat, how: m.how, player: tidy(r?.full_name ?? POOL[m.reg]?.name ?? ""),
       name: s?.name ?? cleanName(r?.jersey_name ?? ""),
       number: s?.number ?? cleanNumber(String(r?.jersey_number ?? "")),
-      tshirt: s?.tshirt ?? toChart(r?.tshirt_size),
+      tshirt: s?.tshirt != null ? toChart(s.tshirt) : toChart(r?.tshirt_size),
       sleeves: s?.sleeves ?? "Half",
-      lower: s?.lower ?? toChart(r?.lower_size),
+      lower: s?.lower != null ? toChart(s.lower) : toChart(r?.lower_size),
       at: s?.at, by: s?.by,
       form: { tshirt: r?.tshirt_size ?? null, lower: r?.lower_size ?? null },
     };

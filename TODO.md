@@ -8,6 +8,8 @@ Last updated: 2026-12-21
 - [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, point `FILE` in `final-results.ts` at the `-final.json` results, and reword the report's two notes
 - [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
 - [x] Gurugram Gladiators complete (Nikhil, 21 Dec): Yogesh Pushkarna added as a non-playing Legend, League exception (third Legend), at the Legends base price; 18 players, purse used up. In both saved results files (`via: "league exception"`), auction-outcome.json and the report PDF; backups in owners-private/backups/. Not mailed to anyone
+- [ ] ON HOLD (Nikhil, 21 Dec): swap Himmat Singh (Gurugram Gladiators, B) for an unsold B player; "Satya Ram" was sold (Sathya Ram to Punjab Royals Legends), only unsold Satya is Dhruv Satya. Nothing changed
+- [ ] Team kit tab on the owners' portal: each owner enters jersey name, number, T-shirt size, sleeves, lower size for their 18; league-wide list + size totals + Excel for the kit maker; size chart from Downloads/SDLL/Jersey Suneja.pdf (shorts chart empty). Mock-up sent 21 Dec, waiting for Nikhil's approval
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

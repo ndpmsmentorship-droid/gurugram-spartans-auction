@@ -18,7 +18,9 @@ export async function finalResults(): Promise<FinalResults | null> {
   try {
     const f = await privateFile(createAdminClient(), FILE);
     const j = f ? (JSON.parse(await f.text()) as FinalResults) : null;
-    if (j?.teams?.length && j.sales?.length) cache = { at: Date.now(), data: { teams: j.teams, sales: j.sales } };
+    // A sale the League later undid (a trade, 21 Dec 2026) stays in the file as history, marked `released`; the
+    // squads read the trade entry that replaced it (via "league trade").
+    if (j?.teams?.length && j.sales?.length) cache = { at: Date.now(), data: { teams: j.teams, sales: j.sales.filter((s) => !(s as { released?: boolean }).released) } };
   } catch {
     /* keep the last copy read */
   }

@@ -16,6 +16,7 @@ export type SquadPlayer = {
   how: "owner" | "retained" | "bought"; price: number | null; photo: string | null;
   phone: string | null; email: string | null; reel: string | null;
   hold: boolean; // place not confirmed by the League yet: listed, not counted, no contact details
+  note: string | null; // a League change after the night (21 Dec 2026): a trade or an exception, shown in place of "Bought"
 };
 export type MySquad = { team: string; count: number; spent: number; left: number; purse: number; players: SquadPlayer[] };
 
@@ -72,13 +73,15 @@ export async function loadMySquad(team: string): Promise<MySquad | null> {
   const res = await finalResults();
   const tot = res?.teams.find((t) => key(t.name) === key(team));
   if (!res || !tot) return null;
-  type Base = Pick<SquadPlayer, "reg" | "cat" | "how" | "price" | "hold">;
+  type Base = Pick<SquadPlayer, "reg" | "cat" | "how" | "price" | "hold"> & { note?: string | null };
   const base: Base[] = Object.entries(POOL)
     .filter(([, p]) => !p.auction && key(p.team) === key(team))
     .map(([reg, p]) => ({ reg, cat: cat(p.cat), how: p.how === "owner" ? ("owner" as const) : ("retained" as const), price: SLL2_RULES.base[p.cat as keyof typeof SLL2_RULES.base] ?? null, hold: !!p.hold }));
   for (const s of res.sales) {
     const reg = s.team === tot.id ? REG_OF_HALL.get(s.pid) : undefined;
-    if (reg) base.push({ reg, cat: cat(s.cat ?? POOL[reg].cat), how: "bought", price: s.price, hold: false });
+    const x = s as typeof s & { via?: string; fromTeam?: string; origPrice?: number; nonPlaying?: boolean };
+    const note = x.via === "league trade" ? `Traded from ${x.fromTeam ?? "another franchise"}` : x.via === "league exception" ? `League exception${x.nonPlaying ? " · non-playing" : ""}` : null;
+    if (reg) base.push({ reg, cat: cat(s.cat ?? POOL[reg].cat), how: "bought", price: x.via === "league trade" ? x.origPrice ?? s.price : s.price, hold: false, note });
   }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sb = createAdminClient() as any;
@@ -100,7 +103,7 @@ export async function loadMySquad(team: string): Promise<MySquad | null> {
       const phone = (r?.phone ?? "").replace(/\D/g, "").slice(-10);
       const mail = (r?.email ?? "").trim();
       return {
-        ...b, name: tidy(r?.full_name ?? p.name), role: p.role && p.role !== "No Stats" ? p.role : null, keeper: !!p.keeper,
+        ...b, note: b.note ?? null, name: tidy(r?.full_name ?? p.name), role: p.role && p.role !== "No Stats" ? p.role : null, keeper: !!p.keeper,
         band: bandOf(r?.dob ?? dobs.get(r?.master_id ?? "") ?? null, r?.master_id ?? null), photo: pics.get(b.reg) ?? null,
         phone: !b.hold && phone.length === 10 ? phone : null, email: !b.hold && mail.includes("@") ? mail : null,
         reel: b.hold ? null : clips.get(b.reg) ?? null,

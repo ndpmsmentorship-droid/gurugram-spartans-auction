@@ -9,7 +9,7 @@ import type { MySquad as Squad, SquadPlayer } from "@/lib/my-squad";
 // My squad (Nikhil, 20 Dec 2026): the final squad after the auction, with WhatsApp, email and auction reel per player.
 const CATS = { A: "Category A", B: "Category B", L: "Legend" } as const;
 const FILTERS = ["All", "Category A", "Category B", "Legend", "Under 35", "35–39", "40+"] as const;
-const how = (p: SquadPlayer) => (p.how === "bought" ? `Bought · ${inr(p.price ?? 0)}` : p.how === "owner" ? "Owner" : "Retained");
+const how = (p: SquadPlayer) => (p.note ? (p.note.startsWith("Traded") ? `${p.note} · bought for ${inr(p.price ?? 0)}` : `${p.note} · ${inr(p.price ?? 0)}`) : p.how === "bought" ? `Bought · ${inr(p.price ?? 0)}` : p.how === "owner" ? "Owner" : "Retained");
 const fits = (p: SquadPlayer, f: string) => f === "All" || CATS[p.cat] === f || p.band === f;
 
 export default function MySquad({ squad, logo, teamName }: { squad: Squad | null; logo: string | null; teamName: string }) {

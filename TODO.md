@@ -11,6 +11,9 @@ Last updated: 2026-12-21
 - [ ] ON HOLD (Nikhil, 21 Dec): swap Himmat Singh (Gurugram Gladiators, B) for an unsold B player; "Satya Ram" was sold (Sathya Ram to Punjab Royals Legends), only unsold Satya is Dhruv Satya. Nothing changed
 - [x] Team kit tab LIVE on the owners' portal (21 Dec, commit 7922161): father's name on jersey (from registration), number, T-shirt/sleeves/lower on the maker's 28-44 chart (XS 34, S 36, M 38, L 40, XL 42, 2XL 44; 3XL/4XL flagged), no shorts. Saves to owners-private/kit/<team>.json; owners see others' progress + size totals only; admin gets the full list as CSV for the maker
 - [ ] Team kit: open it once signed in as an owner and save one row (not tested signed in); tell owners about it (Nikhil to approve any mail); confirm 3XL/4XL and the size mapping with the maker; set a closing date; Kanishk Sheel (Gladiators) has no kit details
+- [x] Trade (Nikhil, 21 Dec): Sathya Ram to Gurugram Gladiators, Sanjeev Ananthakrishnan to Punjab Royals Legends; straight swap, team spend unchanged. Hall sales kept as history (`released`), trade entries `via: "league trade"`; portal, admin tags, both reports updated
+- [x] Plan and War Zone tabs hidden (21 Dec)
+- [ ] Match calendar tab on the owners' portal: mock-up sent 21 Dec, waiting for approval; stored fixtures are an old draft (no Bhiwadi/Jaipur/Haryana): enter the draw first
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

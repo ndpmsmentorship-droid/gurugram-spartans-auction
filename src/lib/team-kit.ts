@@ -85,14 +85,8 @@ export async function loadTeamKit(team: string): Promise<TeamKit | null> {
   return { team: sq.team, players, submittedAt: kit.submittedAt ?? null };
 }
 
-const dupes = (ps: KitRow[]) => {
-  const n = new Map<string, number>();
-  for (const p of ps) if (p.number) n.set(p.number, (n.get(p.number) ?? 0) + 1);
-  return (p: KitRow) => !!p.number && (n.get(p.number) ?? 0) > 1;
-};
 export function withProblems(k: TeamKit) {
-  const twice = dupes(k.players);
-  return k.players.map((p) => ({ ...p, problems: kitProblems(p, twice(p)) }));
+  return k.players.map((p) => ({ ...p, problems: kitProblems(p) }));
 }
 
 // Every franchise: progress for everyone; the full rows only for an admin (the kit maker's list).

@@ -14,12 +14,12 @@ export type KitRow = { name: string; number: string; tshirt: string; sleeves: st
 export const cleanName = (s: string) => s.replace(/[^A-Za-z .'-]/g, "").replace(/\s+/g, " ").trimStart().slice(0, 24).toUpperCase();
 export const cleanNumber = (s: string) => s.replace(/\D/g, "").slice(0, 3);
 
-export function kitProblems(p: KitRow, sameNumber: boolean): string[] {
+// Two players in a team may wear the same number (Nikhil, 21 Dec 2026), so a repeated number is not a problem.
+export function kitProblems(p: KitRow): string[] {
   const out: string[] = [];
   if (!p.name.trim()) out.push("Father’s name missing");
   else if (p.name.replace(/[^A-Z]/gi, "").length < 3) out.push("Initials only: check the name");
   if (!p.number) out.push("Number missing");
-  else if (sameNumber) out.push("Number used twice in this team");
   if (!p.tshirt) out.push("T-shirt size missing");
   if (!p.lower) out.push("Lower size missing");
   if (p.tshirt === "3XL" || p.tshirt === "4XL" || p.lower === "3XL" || p.lower === "4XL") out.push("Above the chart: the League confirms with the maker");

@@ -79,11 +79,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
   const latest = useRef(rows);
   useEffect(() => { latest.current = rows; }, [rows]);
 
-  const checked = useMemo(() => {
-    const n = new Map<string, number>();
-    for (const p of rows) if (p.number) n.set(p.number, (n.get(p.number) ?? 0) + 1);
-    return rows.map((p) => ({ ...p, problems: kitProblems(p, !!p.number && (n.get(p.number) ?? 0) > 1) }));
-  }, [rows]);
+  const checked = useMemo(() => rows.map((p) => ({ ...p, problems: kitProblems(p) })), [rows]);
   const ready = checked.filter((p) => isReady(p.problems)).length;
   const toFix = checked.filter((p) => !isReady(p.problems)).length;
 

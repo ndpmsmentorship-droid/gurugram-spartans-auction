@@ -7,8 +7,7 @@ import OwnerPlan, { type PlanTeam, type PoolPlayer } from "./OwnerPlan";
 import LivePool from "./LivePool";
 import AIChat from "./AIChat";
 import OwnersCircle from "./OwnersCircle";
-import SealedBid from "./SealedBid";
-import TenderButton from "./TenderButton";
+import UnsoldPlayers from "./UnsoldPlayers";
 import RivalTeams from "./RivalTeams";
 import MySquad from "./MySquad";
 import TeamKit from "./TeamKit";
@@ -18,15 +17,17 @@ import type { CircleTeam, CircleRecs } from "@/lib/owners-directory";
 // One page for the whole auction: plan the squad, watch the pool fill up, run
 // auction night — so owners learn the War Room while they plan. All three
 // stay mounted, so switching tabs never loses live state.
-export type PortalTab = "squad" | "kit" | "calendar" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
+export type PortalTab = "squad" | "kit" | "calendar" | "unsold" | "plan" | "pool" | "spi" | "owners" | "live" | "rivals";
 // short: the label on phones, where the tabs share the masthead's second row with the library button.
 // Hidden after the auction (Nikhil, 21 Dec 2026): Plan and War Zone. Still mounted, so nothing else changes; a link to
 // either opens My squad. Take a key out of HIDDEN to bring its tab back.
-const HIDDEN = new Set<PortalTab>(["plan", "live"]);
+// Final pool hidden too (21 Dec 2026): the Unsold tab replaces it.
+const HIDDEN = new Set<PortalTab>(["plan", "live", "pool"]);
 const ALL_TABS: { key: PortalTab; label: string; short: string }[] = [
   { key: "squad", label: "My squad", short: "Squad" },
   { key: "kit", label: "Team kit", short: "Kit" },
   { key: "calendar", label: "Calendar", short: "Calendar" },
+  { key: "unsold", label: "Unsold players", short: "Unsold" },
   { key: "plan", label: "Plan", short: "Plan" },
   { key: "pool", label: "Final pool", short: "Pool" },
   { key: "spi", label: "SPI", short: "SPI" },
@@ -48,6 +49,8 @@ export default function OwnerPortal({
   squad,
   kit,
   calendar,
+  unsold,
+  changes,
   spiSrc,
 }: {
   tab: PortalTab;
@@ -59,6 +62,8 @@ export default function OwnerPortal({
   kit: React.ComponentProps<typeof TeamKit> | null;
   // Match calendar (21 Dec 2026).
   calendar: React.ComponentProps<typeof MatchCalendar> | null;
+  unsold: React.ComponentProps<typeof UnsoldPlayers>["players"];
+  changes: React.ComponentProps<typeof RivalTeams>["changes"];
   // playfulventures.co.in/spi with the owners' day pass (no name + mobile screen), Nikhil 13 Dec 2026
   spiSrc: string;
 }) {
@@ -111,8 +116,7 @@ export default function OwnerPortal({
             ))}
             {/* Bright pink (Nikhil, 4 Dec 2026). The ball library, signed in with full access (/api/library → ndpms.in), and the SLL-2 rule
                 book (Nikhil, 27 Nov 2026). The library shows a "Back to your Plan" button. */}
-            {/* Secret bid: always in the bar, live only while the operator has a sealed tender open (Nikhil, 17 Dec 2026). */}
-            <TenderButton team={plan.team.id} />
+            {/* Secret bid button removed after the auction (Nikhil, 21 Dec 2026). */}
             <a href={`/spartansscout/api/library?tab=${tab}`} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.8rem] font-medium text-white/65 transition hover:text-white sm:px-4 sm:text-sm">
               <span aria-hidden>▶</span>
               <span className="hidden sm:inline">Ball Library</span>
@@ -140,11 +144,15 @@ export default function OwnerPortal({
         <div hidden={tab !== "calendar"}>
           {calendar ? <MatchCalendar {...calendar} /> : <p className="mx-auto max-w-[900px] py-16 text-center text-muted">The match calendar is coming soon.</p>}
         </div>
+        <div hidden={tab !== "unsold"}>
+          <UnsoldPlayers players={unsold} />
+        </div>
         <div hidden={tab !== "plan"}>
           <OwnerPlan {...plan} />
         </div>
         <div hidden={tab !== "pool"}>
-          <LivePool />
+          {/* Hidden after the auction (21 Dec 2026); mounted only if opened, so it never polls. */}
+          {tab === "pool" && <LivePool />}
         </div>
         <div hidden={tab !== "spi"}>
           {/* Loaded only once the tab is opened (heavy page). */}
@@ -167,12 +175,11 @@ export default function OwnerPortal({
         </div>
         <div hidden={tab !== "rivals"}>
           {/* Every franchise's buys as they happen (19 Dec 2026). Mounted only while open: it polls the hall. */}
-          {tab === "rivals" && <RivalTeams teams={warRoom.teams} players={warRoom.players} myTeamId={warRoom.myTeamId} />}
+          {tab === "rivals" && <RivalTeams teams={warRoom.teams} players={warRoom.players} myTeamId={warRoom.myTeamId} changes={changes} />}
         </div>
       </div>
 
-      {/* The sealed final figure (rule 12.3) comes up over any tab when this franchise is in the tender. */}
-      {!warRoom.canRecord && <SealedBid />}
+      {/* Sealed-bid overlay removed after the auction (21 Dec 2026). */}
 
       <AIChat snapshot={() => snapshot.current?.() ?? ""} />
     </main>

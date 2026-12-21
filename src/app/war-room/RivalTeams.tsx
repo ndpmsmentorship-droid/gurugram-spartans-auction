@@ -6,6 +6,7 @@ import { PlayerPhoto } from "@/app/register/PlayerCard";
 import { getHall, onHallChange, type HallView } from "@/lib/hall-client";
 import { inr } from "@/lib/auction/rules";
 import type { WRPlayer, WRTeam } from "./WarRoom";
+import type { SquadChange } from "@/lib/auction/final-results";
 
 // Rival teams (19 Dec 2026): every franchise's buys as they happen, newest first, straight from the auction hall.
 // A league-wide strip of the latest buys, then one card per team: what it has left, the most it can bid now under
@@ -25,7 +26,56 @@ function ago(at: number | null, now: number) {
   return new Date(at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 }
 
-export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam[]; players: WRPlayer[]; myTeamId: string }) {
+// Squad changes after the auction (Nikhil, 21 Dec 2026): the top of the tab, each with its date and time and the
+// franchises it touches; the franchise's own changes are marked. Source: `changes` in the saved results.
+export function SquadChanges({ changes, teams, myTeamId }: { changes: SquadChange[]; teams: WRTeam[]; myTeamId: string }) {
+  const k = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+  const byHall = (name: string) => teams.find((t) => k(t.name) === k(name)); // the page passes team names
+  const list = [...changes].sort((a, b) => b.at.localeCompare(a.at));
+  return (
+    <section className="mt-5 rounded-[16px] border-2 border-red-deep/70 bg-surface p-4 sm:p-5" aria-labelledby="squad-changes">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="squad-changes" className="font-display text-xl uppercase sm:text-2xl">Squad changes after the auction</h2>
+        <p className="text-xs text-muted">{list.length ? `${list.length} change${list.length === 1 ? "" : "s"} · newest first` : "None yet"}</p>
+      </div>
+      <p className="mt-1 max-w-3xl text-sm text-muted">This section is for <b className="text-ink">any change to a franchise&rsquo;s squad</b> after the auction of 19 December: trades, additions, releases and League decisions, with the date and time each was made. Squads below already include them.</p>
+      {list.length === 0 ? (
+        <p className="mt-3 rounded-[10px] bg-wash px-3 py-2.5 text-sm text-muted">No squad has changed since the auction.</p>
+      ) : (
+        <ol className="mt-3 divide-y divide-line overflow-hidden rounded-[12px] border border-line">
+          {list.map((c) => {
+            const ts = c.teams.map(byHall).filter(Boolean) as WRTeam[];
+            const mine = ts.some((t) => t.id === myTeamId);
+            const when = new Date(c.at);
+            return (
+              <li key={c.at + c.title} className={`grid gap-x-4 gap-y-1.5 p-3 sm:grid-cols-[130px_1fr] ${mine ? "bg-[#fdeceb]" : "bg-white"}`}>
+                <div className="font-mono text-xs text-muted">
+                  <b className="block text-[0.82rem] text-ink">{when.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" })}</b>
+                  {when.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" })} IST
+                </div>
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-2 font-semibold leading-tight">
+                    <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-wide text-white">{c.kind}</span>
+                    {c.title}
+                    {mine && <span className="rounded-full bg-red-deep px-2 py-0.5 font-mono text-[0.62rem] uppercase text-white">Your squad</span>}
+                  </p>
+                  <p className="mt-1 text-[0.85rem] text-muted">{c.detail}</p>
+                  {ts.length > 0 && (
+                    <p className="mt-1.5 flex flex-wrap gap-3 text-[0.78rem]">
+                      {ts.map((t) => <span key={t.id} className="inline-flex items-center gap-1.5"><TeamCrest name={t.name} logoUrl={t.logo_url} size={20} />{t.name}</span>)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+export default function RivalTeams({ teams, players, myTeamId, changes = [] }: { teams: WRTeam[]; players: WRPlayer[]; myTeamId: string; changes?: SquadChange[] }) {
   const [hall, setHall] = useState<HallView>(null);
   const [tried, setTried] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -104,6 +154,8 @@ export default function RivalTeams({ teams, players, myTeamId }: { teams: WRTeam
         </div>
         <p className="text-xs tabular-nums text-muted">{buys.length} bought{hall?.final ? "" : " so far"}</p>
       </div>
+
+      <SquadChanges changes={changes} teams={teams} myTeamId={myTeamId} />
 
       {/* the latest buys across the league */}
       <section className="mt-5 rounded-[16px] border border-[#0b1630] bg-[#0b1630] p-3.5 text-white sm:p-4">

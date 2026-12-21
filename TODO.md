@@ -16,6 +16,7 @@ Last updated: 2026-12-21
 - [x] Match calendar tab LIVE (21 Dec): next match, months, weekend-by-weekend, .ics for phone calendars, directions. Owners see dates/slots only until owners-private/calendar.json = {"published": true}; admins see the stored fixtures
 - [ ] Calendar: enter the draw (fixtures table is an old draft without Bhiwadi, Jaipur, Haryana), then publish calendar.json
 - [x] Selected Players Report PDF download on My squad (owners + admins, /api/reports/selected-players, file owners-private/reports/sll2-selected-players.pdf); re-upload after rebuilding the report
+- [x] Owners' portal 21 Dec: Secret bid button + sealed-bid overlay removed; Final pool tab hidden; new Unsold players tab (66, photos, SPI, figures, filters); Rivals tab opens with "Squad changes after the auction" (date/time, teams; from `changes` in the -final results: add an entry there for every future squad change)
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links
 - [x] /admin: auction outcome tag on every registration
 - [ ] Open My squad once on the live site with a real login

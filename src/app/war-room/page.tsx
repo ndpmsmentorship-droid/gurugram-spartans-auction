@@ -19,6 +19,8 @@ import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadMySquad } from "@/lib/my-squad";
 import { loadTeamKit, loadLeagueKit } from "@/lib/team-kit";
 import { loadMatchCalendar } from "@/lib/match-calendar";
+import { loadUnsold } from "@/lib/unsold";
+import { finalResults } from "@/lib/auction/final-results";
 import { loadOwnersDirectory, loadRecommendations } from "@/lib/owners-directory";
 
 export const metadata: Metadata = { title: "Owners’ portal" };
@@ -174,10 +176,12 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     <OwnerPortal
       squad={{ squad, logo: mine.logo_url ?? null, teamName: mine.name }}
       kit={kit}
+      unsold={LEAGUE === "sdll" ? await loadUnsold() : null}
+      changes={LEAGUE === "sdll" ? await finalResults().then((r) => (r?.changes ?? []).map((c) => ({ ...c, teams: c.teams.map((id) => r!.teams.find((t) => t.id === id)?.name ?? id) }))) : []}
       calendar={LEAGUE === "sdll" ? { cal: await loadMatchCalendar(profile.role === "admin"), myTeamId: mine.id, myTeam: mine.name, logo: mine.logo_url ?? null, isAdmin: profile.role === "admin" } : null}
       circle={{ teams: circleTeams, myTeam: mine.name, logos, recs: circleRecs }}
       spiSrc={`https://playfulventures.co.in/spi?owners=${spiPass()}`}
-      tab={(["squad", "kit", "calendar", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
+      tab={(["squad", "kit", "calendar", "unsold", "plan", "pool", "spi", "owners", "live", "rivals"] as PortalTab[]).includes(tab as PortalTab) ? (tab as PortalTab) : "squad"}
       warRoom={{
         league: LEAGUE,
         leagueName: LEAGUE_NAME[LEAGUE],

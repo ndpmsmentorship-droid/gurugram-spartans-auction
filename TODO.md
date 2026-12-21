@@ -17,6 +17,8 @@ Last updated: 2026-12-21
 - [x] Calendar: the 19 Dec draw and 42 league fixtures (from the live stream) loaded into the fixtures table 21 Dec; record in src/lib/schedule/sll2-draw-19dec.json; old draft backed up in owners-private/backups
 - [x] Lucknow Strikers 2 Sundays (Nikhil, 21 Dec): LS v DG to Sun 7 Feb 8:00 (BRF v GMCC to Sat 6 Feb 3 PM); LS v JB to Sun 21 Feb 3 PM (HH v GMCC to Sat 20 Feb 8:00). Live on the calendar
 - [x] No note to the teams (Nikhil, 21 Dec): the updated schedule is published on the owners' calendar, that's the notice
+- [x] Owners mailed 21 Dec (league mailer notice, 12 teams, 33 owners; Mandeep Sangwan and Gaurav Sethi skipped, bouncing): new portal pages; Team kit deadline Tue 22 Dec 11:59 PM (also a highlighted banner on the Team kit page)
+- [ ] Players not in the pool (26 not recommended + rejected): "not recommended" mail, draft with Nikhil
 - [x] Calendar PUBLISHED to owners 21 Dec (owners-private/calendar.json): stored knockouts kept (Nikhil): SF 13 Mar 8:00 Winner A v Runner-up B, 11:30 Winner B v Runner-up A; final 14 Mar 11:30
 - [x] Selected Players Report PDF download on My squad (owners + admins, /api/reports/selected-players, file owners-private/reports/sll2-selected-players.pdf); re-upload after rebuilding the report
 - [x] Owners' portal 21 Dec: Secret bid button + sealed-bid overlay removed; Final pool tab hidden; new Unsold players tab (66, photos, SPI, figures, filters); Rivals tab opens with "Squad changes after the auction" (date/time, teams; from `changes` in the -final results: add an entry there for every future squad change)

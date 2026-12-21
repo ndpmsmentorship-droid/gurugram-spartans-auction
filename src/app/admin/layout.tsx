@@ -14,7 +14,7 @@ export default async function AdminLayout({
 
   return (
     <div className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
-      <nav className="mb-6 flex gap-4 border-b border-border pb-3 text-sm">
+      <nav className="mb-6 flex flex-wrap gap-x-4 gap-y-2 border-b border-border pb-3 text-sm">
         <Link href="/admin/auction" className="font-medium hover:text-primary">
           Auction Console
         </Link>
@@ -35,6 +35,9 @@ export default async function AdminLayout({
         </Link>
         <Link href="/admin/schedule" className="font-medium hover:text-primary">
           Schedule
+        </Link>
+        <Link href="/admin/kit-links" className="font-medium hover:text-primary">
+          Kit links
         </Link>
       </nav>
       {children}

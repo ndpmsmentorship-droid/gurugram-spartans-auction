@@ -18,7 +18,7 @@ import { SLL2_RULES } from "@/lib/auction/rules";
 import { logOwnerActivity } from "@/lib/owner-activity";
 import { loadMySquad } from "@/lib/my-squad";
 import { loadTeamKit, loadLeagueKit, kitPhones } from "@/lib/team-kit";
-import { kitLink } from "@/lib/kit-link";
+import { kitWhatsApp } from "@/lib/kit-link";
 import { loadMatchCalendar } from "@/lib/match-calendar";
 import { loadUnsold } from "@/lib/unsold";
 import { finalResults } from "@/lib/auction/final-results";
@@ -176,12 +176,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
   if (profile.role === "admin" && ownKit) {
     const phones = await kitPhones(ownKit.players.map((p) => p.reg));
     wa = {};
-    for (const p of ownKit.players) {
-      if (!phones[p.reg]) continue;
-      const first = p.player.split(" ")[0];
-      const text = `Hi ${first}, Nikhil here from SLL. Please check your Season 2 kit for ${ownKit.team}: the name on your jersey, your number and your sizes. If all is right, just tap OK on this page: ${kitLink(p.reg)}`;
-      wa[p.reg] = `https://wa.me/91${phones[p.reg]}?text=${encodeURIComponent(text)}`;
-    }
+    for (const p of ownKit.players) if (phones[p.reg]) wa[p.reg] = kitWhatsApp(p.reg, p.player, ownKit.team, phones[p.reg]);
   }
   const kit = leagueKit
     ? { team: mine.name, logo: mine.logo_url ?? null, players: ownKit?.players ?? null, submittedAt: ownKit?.submittedAt ?? null, canEdit: !!ownKit, league: leagueKit, wa }

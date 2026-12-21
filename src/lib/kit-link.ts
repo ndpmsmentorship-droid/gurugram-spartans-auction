@@ -11,3 +11,11 @@ export function kitTokenOk(reg: string, tok: string) {
   const a = Buffer.from(kitToken(reg)), b = Buffer.from(String(tok));
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+// The WhatsApp chat link with the ready message (Nikhil, 21 Dec 2026). Opens on whoever's phone taps it (Nikhil or
+// his team member), so the message names the League office, not a person.
+export function kitWhatsApp(reg: string, player: string, team: string, phone10: string) {
+  const first = player.split(" ")[0];
+  const text = `Hi ${first}, this is the SLL League office. Please check your Season 2 kit for ${team}: the name on your jersey, your number and your sizes. If all is right, just tap OK on this page: ${kitLink(reg)}`;
+  return `https://wa.me/91${phone10}?text=${encodeURIComponent(text)}`;
+}

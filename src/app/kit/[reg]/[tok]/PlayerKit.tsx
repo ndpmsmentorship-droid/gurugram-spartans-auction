@@ -2,14 +2,14 @@
 
 import { useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, SLEEVES } from "@/lib/kit-rules";
+import { cleanName, KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, SLEEVES } from "@/lib/kit-rules";
 import { confirmKit } from "./actions";
 
-type Sizes = { tshirt: string; sleeves: string; lower: string };
+type Sizes = { name: string; tshirt: string; sleeves: string; lower: string };
 const label = (s: string, map: Record<string, string>) => (map[s] ? `${s} (${map[s]})` : s);
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
-export default function PlayerKit(props: { reg: string; tok: string; team: string; logo: string | null; player: string; name: string; number: string; sizes: Sizes; ok: string | null }) {
+export default function PlayerKit(props: { reg: string; tok: string; team: string; logo: string | null; player: string; number: string; sizes: Sizes; ok: string | null }) {
   const [s, setS] = useState<Sizes>(props.sizes);
   const [ok, setOk] = useState(props.ok);
   const [err, setErr] = useState<string | null>(null);
@@ -30,16 +30,16 @@ export default function PlayerKit(props: { reg: string; tok: string; team: strin
 
       <section className="mt-6 rounded-[16px] border border-line bg-surface p-4 sm:p-5">
         <div className="grid grid-cols-[1fr_auto] gap-3">
-          <div>
-            <p className="text-[0.75rem] text-muted">Name on your jersey (your father’s name)</p>
-            <p className="font-display text-xl uppercase tracking-wide">{props.name || "–"}</p>
-          </div>
+          <label className="min-w-0">
+            <span className="mb-1 block text-sm font-medium">Name on your jersey (your father’s name)</span>
+            <input className={`${sel} uppercase tracking-wide`} value={s.name} maxLength={24} autoComplete="off" placeholder="Father’s name" onChange={(e) => set("name", cleanName(e.target.value))} />
+          </label>
           <div className="text-right">
             <p className="text-[0.75rem] text-muted">Number</p>
-            <p className="font-display text-xl tabular-nums">{props.number || "–"}</p>
+            <p className="mt-2 font-display text-xl tabular-nums">{props.number || "–"}</p>
           </div>
         </div>
-        <p className="mt-2 text-[0.8rem] text-muted">Name or number wrong? Tell your franchise owner; they set these.</p>
+        <p className="mt-2 text-[0.8rem] text-muted">You can correct the name here. Number wrong? Tell your franchise owner.</p>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           <label className="col-span-2 sm:col-span-1">
@@ -66,7 +66,7 @@ export default function PlayerKit(props: { reg: string; tok: string; team: strin
         <p className="mt-2 text-[0.8rem] text-muted">T-shirt: M = 38, L = 40, XL = 42, XXL = 44. Lower (waist): M = 30, L = 32, XL = 34, 2XL = 36.</p>
 
         {ok ? (
-          <p role="status" className="mt-5 rounded-[12px] bg-[#e3f1e8] px-4 py-3 text-center font-semibold text-up">Thank you! We’ve recorded your sizes ({when(ok)}).</p>
+          <p role="status" className="mt-5 rounded-[12px] bg-[#e3f1e8] px-4 py-3 text-center font-semibold text-up">Thank you! We’ve recorded your kit details ({when(ok)}).</p>
         ) : (
           <button
             type="button" disabled={pending}
@@ -81,7 +81,7 @@ export default function PlayerKit(props: { reg: string; tok: string; team: strin
           </button>
         )}
         {err && <p className="mt-2 text-center text-sm font-medium text-red-deep">{err}</p>}
-        {ok && <p className="mt-2 text-center text-[0.8rem] text-muted">Change a size above if you need to, then press OK again.</p>}
+        {ok && <p className="mt-2 text-center text-[0.8rem] text-muted">Change anything above if you need to, then press OK again.</p>}
       </section>
     </main>
   );

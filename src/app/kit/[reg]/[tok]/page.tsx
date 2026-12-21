@@ -30,8 +30,8 @@ export default async function Page({ params }: { params: Promise<{ reg: string; 
   return (
     <PlayerKit
       reg={reg} tok={tok} team={k.team} logo={k.logo}
-      player={p.player} name={p.name} number={p.number}
-      sizes={{ tshirt: p.tshirt, sleeves: p.sleeves, lower: p.lower }}
+      player={p.player} number={p.number}
+      sizes={{ name: p.name, tshirt: p.tshirt, sleeves: p.sleeves, lower: p.lower }}
       ok={p.ok ?? null}
     />
   );

@@ -33,10 +33,10 @@ export async function saveKitRow(team: string, reg: string, row: { name: string;
   };
   const at = new Date().toISOString();
   try {
-    // Keep the player's OK only while the sizes they confirmed are unchanged.
+    // Keep the player's OK only while the name and sizes they confirmed are unchanged.
     await writeTeamKit(team, (k) => {
       const prev = k.rows[reg];
-      const same = prev?.ok && prev.tshirt === clean.tshirt && prev.lower === clean.lower && prev.sleeves === clean.sleeves;
+      const same = prev?.ok && prev.name === clean.name && prev.tshirt === clean.tshirt && prev.lower === clean.lower && prev.sleeves === clean.sleeves;
       k.rows[reg] = { ...clean, at, by: ok.who, ...(same ? { ok: prev.ok } : {}) };
     });
   } catch (e) {

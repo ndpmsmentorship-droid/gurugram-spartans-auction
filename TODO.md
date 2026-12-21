@@ -5,7 +5,7 @@ Last updated: 2026-12-21
 
 ## After the auction (20 Dec 2026)
 - [x] Auction held 19 Dec: 155 sold, 67 unsold; results saved privately; official report PDF made
-- [ ] Goa Monks: Wasim Ahmed and the 7th Category A place are ON HOLD (Nikhil, 20 Dec, after first allowing an exception). Portal shows 17 + one on hold; to confirm: remove `"hold": true` in `sll2-pool.json`, point `FILE` in `final-results.ts` at the `-final.json` results, and reword the report's two notes
+- [x] Goa Monks complete (Nikhil, 21 Dec): Wasim Ahmed confirmed, 18 players, 7 Category A by exception. Hold removed in sll2-pool.json, portal reads the -final.json results, report notes reworded
 - [x] Owners' portal: My squad tab (WhatsApp, email, reel per player), opens first; owners mailed 20 Dec
 - [x] Gurugram Gladiators complete (Nikhil, 21 Dec): Yogesh Pushkarna added as a non-playing Legend, League exception (third Legend), at the Legends base price; 18 players, purse used up. In both saved results files (`via: "league exception"`), auction-outcome.json and the report PDF; backups in owners-private/backups/. Not mailed to anyone
 - [ ] ON HOLD (Nikhil, 21 Dec): swap Himmat Singh (Gurugram Gladiators, B) for an unsold B player; "Satya Ram" was sold (Sathya Ram to Punjab Royals Legends), only unsold Satya is Dhruv Satya. Nothing changed

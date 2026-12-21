@@ -6,7 +6,9 @@ import type { HallSale, HallTeam } from "@/lib/hall";
 // The SLL-2 auction is over (19 Dec 2026). The hall laptop is off, and its live copy counts only while it runs
 // (src/lib/hall.ts), so the portal reads the saved record of the night instead: every sale and each team's totals,
 // exactly as the hall had them, with no links. One private file: owners-private/auction-results-2026-12-19.json.
-const FILE = "auction-results-2026-12-19.json";
+// The "-final" copy has the League's changes after the night (its `adjustments`): Wasim Ahmed confirmed with Goa Monks
+// (Nikhil, 21 Dec 2026, a seventh Category A player by exception) and Yogesh Pushkarna with Gurugram Gladiators.
+const FILE = "auction-results-2026-12-19-final.json";
 export type FinalResults = { teams: Omit<HallTeam, "tender" | "local">[]; sales: HallSale[] };
 let cache: { at: number; data: FinalResults } | null = null;
 

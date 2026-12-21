@@ -94,7 +94,7 @@ export async function GET(req: Request) {
           }
         : null,
       // Every franchise as the hall counts it: retained players and owners included, top-up included in the purse.
-      // Goa Monks' 18th place (Wasim Ahmed) is on hold with the League (20 Dec 2026), so it counts 17, as in the hall.
+      // Goa Monks' 18th place (Wasim Ahmed) was on hold 20 Dec 2026 and confirmed 21 Dec: the saved results count 18.
       teams: hall.teams
         .map((t) => ({ team_id: portalTeamOf(t.name)?.id ?? null, count: t.count, spent: t.spent, purse: t.purse ?? null, A: t.A ?? 0, B: t.B ?? 0, L: t.L ?? 0, u35: t.u35 ?? 0 }))
         .filter((t) => t.team_id),

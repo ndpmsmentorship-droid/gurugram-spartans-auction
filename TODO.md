@@ -15,7 +15,7 @@ Last updated: 2026-12-21
 - [x] Plan and War Zone tabs hidden (21 Dec)
 - [x] Match calendar tab LIVE (21 Dec): next match, months, weekend-by-weekend, .ics for phone calendars, directions. Owners see dates/slots only until owners-private/calendar.json = {"published": true}; admins see the stored fixtures
 - [x] Calendar: the 19 Dec draw and 42 league fixtures (from the live stream) loaded into the fixtures table 21 Dec; record in src/lib/schedule/sll2-draw-19dec.json; old draft backed up in owners-private/backups
-- [ ] Calendar: Nikhil to confirm the knockouts (stream showed SF A = Group A top v Group A runner-up Sun 14 Mar 8:00, SF B Sat 13 Mar 8:00, final Sun 14 Mar 3 PM; stored: 13 Mar 8:00 / 11:30 cross-group, final 14 Mar 11:30), then publish owners-private/calendar.json
+- [x] Calendar PUBLISHED to owners 21 Dec (owners-private/calendar.json): stored knockouts kept (Nikhil): SF 13 Mar 8:00 Winner A v Runner-up B, 11:30 Winner B v Runner-up A; final 14 Mar 11:30
 - [x] Selected Players Report PDF download on My squad (owners + admins, /api/reports/selected-players, file owners-private/reports/sll2-selected-players.pdf); re-upload after rebuilding the report
 - [x] Owners' portal 21 Dec: Secret bid button + sealed-bid overlay removed; Final pool tab hidden; new Unsold players tab (66, photos, SPI, figures, filters); Rivals tab opens with "Squad changes after the auction" (date/time, teams; from `changes` in the -final results: add an entry there for every future squad change)
 - [ ] Reels show on My squad when the file name has the player's full name; fix odd ones in `owners-private/reels.json` links

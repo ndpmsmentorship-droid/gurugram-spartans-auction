@@ -24,6 +24,7 @@ const LABELS: Record<string, string> = {
   "/admin/teams": "Teams",
   "/admin/players": "Players",
   "/admin/schedule": "Schedule Admin",
+  "/admin/kit-links": "Kit links",
   "/players": "Players",
   "/team": "Team",
   "/jersey": "Jersey",

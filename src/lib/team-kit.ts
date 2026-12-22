@@ -8,7 +8,7 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 // registration form), number, T-shirt size, sleeves and lower size, for the kit maker. Defaults come from the
 // registration; the team's owners correct them on the portal. One private file per team:
 // owners-private/kit/<team key>.json = { rows: { <reg>: KitRow }, extras: ExtraRow[], submittedAt, submittedBy }. Names and sizes only.
-// Sizes: chart sizes 28 to 54; the maker's measurements (Downloads/SDLL/Jersey Suneja.pdf) run 28 to 44. The form asked
+// Sizes: chart sizes 28 to 54; the maker's measurements (Downloads/SDLL/Team kit/Jersey Suneja.pdf) run 28 to 44. The form asked
 // letters. Mapping (Nikhil, 21 Dec 2026): XS 34, S 36, M 38, L 40, XL 42, XXL 44, 3XL 46, 4XL 48, 5XL 50, 6XL 52. A size saved
 // earlier as "3XL"/"4XL" is read through the same mapping. Lowers use the waist mapping in kit-rules.ts (M 30 … 4XL 40). No shorts.
 import { type KitRow, type ExtraRow, cleanExtra, toChart, cleanName, cleanNumber, kitProblems, isReady } from "@/lib/kit-rules";

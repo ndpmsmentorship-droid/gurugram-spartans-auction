@@ -88,7 +88,8 @@ for (const t of teams) {
 }
 
 if (rows.length) {
-  const out = path.join(os.homedir(), "Downloads", "SDLL", "Teams & Owners", "SLL-2 owner logins.csv");
+  const out = path.join(os.homedir(), "Downloads", "SDLL", "Teams & Owners", "Logins (private)", "SLL-2 owner logins.csv");
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   const fresh = !fs.existsSync(out);
   fs.appendFileSync(out, (fresh ? "Team,Username,Password\n" : "") + rows.join("\n") + "\n", { mode: 0o600 });
   console.log(`\n${rows.length} new login(s) → ${out}`);

@@ -51,7 +51,7 @@ function csv(rows: (string | number)[][], file: string) {
 }
 const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "Number", "T-shirt", "Sleeves", "Lower", "Quantity"];
 const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower, 1];
-const xline = (team: string, e: ExtraRow) => [team, "Extra kit", "Extra kit", e.name, e.number, e.tshirt, e.sleeves, e.lower, e.qty];
+const xline = (team: string, e: ExtraRow) => [team, "Extra kit", "Extra kit", e.name, e.number, e.tshirt, e.sleeves, e.lower || "Not needed", e.qty];
 const newId = () => Math.random().toString(36).slice(2, 10);
 
 function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
@@ -214,7 +214,7 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="max-w-2xl">
                 <h3 className="font-display text-lg uppercase">Extra kits</h3>
-                <p className="mt-0.5 text-[0.85rem] text-muted">Want more sets than your squad’s? Add an entry for each. Name and number are optional; sizes start at XL.</p>
+                <p className="mt-0.5 text-[0.85rem] text-muted">Want more sets than your squad’s? Add an entry for each. Name and number are optional; sizes start at XL. Don’t want the lower? Choose “Not needed”.</p>
               </div>
               <p className="text-sm text-muted">{exQty ? <><b className="text-ink">{exQty}</b> extra set{exQty === 1 ? "" : "s"}</> : "None added"}</p>
             </div>
@@ -239,6 +239,7 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
                           <label key={k}>
                             <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">{k === "tshirt" ? "T-shirt" : k === "sleeves" ? "Sleeves" : "Lower"}</span>
                             <select className={input} value={e[k]} disabled={!canEdit} onChange={(ev) => editExtra(e.id, k, ev.target.value)}>
+                              {k === "lower" && <option value="">Not needed</option>}
                               {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s, k === "lower")}</option>)}
                             </select>
                           </label>

@@ -40,7 +40,8 @@ export const isReady = (probs: string[]) => probs.length === 0;
 
 
 // Extra kits (Nikhil, 22 Dec 2026): a franchise may order more sets beyond its 18. Each entry: name and number (both
-// optional), sizes, sleeves and how many. Sizes default to XL (T-shirt 42, lower waist 34); every piece is ordered.
+// optional), sizes, sleeves and how many. Sizes default to XL (T-shirt 42, lower waist 34). The lower may be "Not needed"
+// (saved as ""); the T-shirt is always ordered (Nikhil, 22 Dec 2026).
 export const MAX_EXTRAS = 40;
 export const MAX_QTY = 20;
 export const EXTRA_TSHIRT = "42"; // XL
@@ -55,7 +56,7 @@ export function cleanExtra(e: Partial<ExtraRow>): ExtraRow {
     number: cleanNumber(String(e.number ?? "")),
     tshirt: sizes.includes(String(e.tshirt)) ? String(e.tshirt) : EXTRA_TSHIRT,
     sleeves: (SLEEVES as readonly string[]).includes(String(e.sleeves)) ? String(e.sleeves) : "Half",
-    lower: sizes.includes(String(e.lower)) ? String(e.lower) : EXTRA_LOWER,
+    lower: e.lower === "" ? "" : sizes.includes(String(e.lower)) ? String(e.lower) : EXTRA_LOWER,
     qty: Number.isFinite(q) && q >= 1 ? Math.min(q, MAX_QTY) : 1,
   };
 }

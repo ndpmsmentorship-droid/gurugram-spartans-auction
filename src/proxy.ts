@@ -16,6 +16,7 @@ const PUBLIC_PATHS = [
   "/api/hall/push", // the auction hall sends its state here; checks its own HALL_PUSH_SECRET (18 Dec 2026)
   "/api/hall/queue", // the hall collects owners' secret-bid figures here; same secret (19 Dec 2026)
   "/bigscreen", // the big screen's steady link; it only forwards to the hall, which checks the screen key (19 Dec 2026)
+  "/api/kit-links", // the League admin (playfulventures.co.in) reads the kit-link list; checks the service key (22 Dec 2026)
   "/kit", // a player's own kit link (/kit/<reg>/<token>); the page checks the token (21 Dec 2026)
   "/api/hall/screen", // where the hall's internet link is now (its origin only) (19 Dec 2026)
   ...(LEAGUE === "uscl" ? [] : ["/auction", "/squad"]), // live board, squad display

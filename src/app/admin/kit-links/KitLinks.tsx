@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { clearSent, markSent } from "./actions";
 
-export type LinkRow = { reg: string; player: string; team: string; how: string; sizes: string; wa: string | null; ok: string | null; sent: { at: string; by: string } | null };
+export type { LinkRow } from "@/lib/kit-link-rows";
+import type { LinkRow } from "@/lib/kit-link-rows";
 type Show = "todo" | "waiting" | "ok" | "all";
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 

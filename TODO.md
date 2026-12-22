@@ -14,6 +14,7 @@ Last updated: 2026-12-21
 - [x] Player kit links (21 Dec, commit 54b55b7): /kit/<reg>/<token>, player checks sizes and presses OK ("Player OK'd" badge); admin sees a WhatsApp button per player on Team kit (?team= to switch). Nikhil sends from his phone, paced
 - [x] Admin > Kit links (/admin/kit-links, 21 Dec, commit 9b7c270): all squads, WhatsApp button per player, sent / waiting / OK'd; sends logged in owners-private/kit-whatsapp-sent.json
 - [ ] Kit links: Nikhil's team member needs a login (admin = full access); not yet tested signed in
+- [ ] Kit-maker list: apply OFF-PORTAL overrides by hand when exporting (do NOT put on the portal yet, Nikhil 22 Dec): Ayush Soni (Tokyo Drifters) jersey 52, waist 38
 - [ ] Team kit: open it once signed in as an owner and save one row (not tested signed in); tell owners about it (Nikhil to approve any mail); lower waist mapping done; T-shirt mapping still to confirm with the maker; Kanishk Sheel (Gladiators) has no kit details
 - [x] Trade (Nikhil, 21 Dec): Sathya Ram to Gurugram Gladiators, Sanjeev Ananthakrishnan to Punjab Royals Legends; straight swap, team spend unchanged. Hall sales kept as history (`released`), trade entries `via: "league trade"`; portal, admin tags, both reports updated
 - [x] Plan and War Zone tabs hidden (21 Dec)

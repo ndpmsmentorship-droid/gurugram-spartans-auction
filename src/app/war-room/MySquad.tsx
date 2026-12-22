@@ -48,7 +48,7 @@ export default function MySquad({ squad, logo, teamName }: { squad: Squad | null
               <PlayerPhoto src={p.photo} name={p.name} className="h-16 w-[52px] shrink-0 rounded-[10px]" sizes="52px" />
               <div className="min-w-0">
                 <p className="font-semibold leading-tight">{p.name}</p>
-                <p className="mt-0.5 text-[0.8rem] text-muted">{[CATS[p.cat], p.band, p.keeper ? "Wicket-keeper" : p.role].filter(Boolean).join(" · ")}</p>
+                <p className="mt-0.5 text-[0.8rem] text-muted">{[CATS[p.cat], p.band && p.ageEx ? `${p.band} · Exception` : p.band, p.keeper ? "Wicket-keeper" : p.role].filter(Boolean).join(" · ")}</p>
                 <p className="mt-0.5 text-[0.8rem] font-medium">{p.hold ? <span className="text-red-deep">On hold: the League will confirm</span> : how(p)}</p>
                 {p.email && <p className="mt-0.5 break-all text-[0.8rem] text-muted">{p.email}</p>}
               </div>

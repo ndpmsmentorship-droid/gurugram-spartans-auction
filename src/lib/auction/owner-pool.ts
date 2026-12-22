@@ -34,7 +34,18 @@ export const AGE_CUTOFF = "2027-07-31";
 export const LEGEND_AGE_CUTOFF = "2027-07-31";
 // League decisions on one player's age bracket, whatever his date of birth gives (keyed by player_master id).
 // Dr. Shobhit Sharma plays in the 40+ bracket (Nikhil, 8-9 Dec 2026). The same map is in playful-site src/lib/age.ts.
-export const AGE_BAND_OVERRIDE: Record<string, AgeBand> = { "945561f0-27f2-45c1-bb41-ad30df36254c": "40+" };
+// League exception (Nikhil, 22 Dec 2026): a team may hold at most 6 players aged 35–39; where a squad had more, its
+// oldest 35–39 players play as 40+. Bhiwadi: Rahul Kumar, Arvind Kumar · Delhi Giants: Sachin Kumar, Sunir Bhalla ·
+// Goa Monks: Somya Vardhan Azad · Gurugram: Sathya Ram · Tokyo: Karamvir Singh Lall. They show "40+ · Exception".
+export const AGE_EXCEPTION = new Set([
+  "997f09fd-5962-4057-ae94-331bb9ae3433", "95e18401-3f93-4604-94a4-8823df616c70", "6c7b27b1-2394-4c23-891a-3cb5df2f3d7c",
+  "d67490b4-864d-4b9b-abf6-322fe9f5d21e", "065f8686-8ed6-4a25-9731-1da586957d50", "ec8947b4-231f-4234-aaab-2048f402eea1",
+  "1b331036-f6c7-4b20-8d6c-9160b0578fbb",
+]);
+export const AGE_BAND_OVERRIDE: Record<string, AgeBand> = {
+  "945561f0-27f2-45c1-bb41-ad30df36254c": "40+",
+  ...Object.fromEntries([...AGE_EXCEPTION].map((id) => [id, "40+" as AgeBand])),
+};
 export const LEGEND_MIN_AGE = 55;
 export const RETAIN_MIN_AGE = 35; // minimum age on AGE_CUTOFF for a retained player
 export type PoolEntry = {

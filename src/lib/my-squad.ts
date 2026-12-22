@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { privateFile } from "@/lib/owners-private";
 import { finalResults } from "@/lib/auction/final-results";
 import { hallPhotos } from "@/lib/hall-photos";
-import { AGE_BAND_OVERRIDE, AGE_CUTOFF, type AgeBand } from "@/lib/auction/owner-pool";
+import { AGE_BAND_OVERRIDE, AGE_CUTOFF, AGE_EXCEPTION, type AgeBand } from "@/lib/auction/owner-pool";
 import { SLL2_RULES } from "@/lib/auction/rules";
 import { matchReels, parseFolder } from "@/lib/reel-match";
 import sll2Pool from "@/lib/auction/sll2-pool.json";
@@ -12,7 +12,7 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 // so owners can reach their players. The caller (war-room/page.tsx) asks only for the signed-in owner's own team, or
 // for an admin: one team's phone numbers and emails never reach another team's browser. Nothing here is in git.
 export type SquadPlayer = {
-  reg: string; name: string; cat: "A" | "B" | "L"; role: string | null; keeper: boolean; band: AgeBand | null;
+  reg: string; name: string; cat: "A" | "B" | "L"; role: string | null; keeper: boolean; band: AgeBand | null; ageEx?: boolean; // league age exception: plays as 40+ (no age shown)
   how: "owner" | "retained" | "bought"; price: number | null; photo: string | null;
   phone: string | null; email: string | null; reel: string | null;
   hold: boolean; // place not confirmed by the League yet: listed, not counted, no contact details
@@ -104,7 +104,7 @@ export async function loadMySquad(team: string): Promise<MySquad | null> {
       const mail = (r?.email ?? "").trim();
       return {
         ...b, note: b.note ?? null, name: tidy(r?.full_name ?? p.name), role: p.role && p.role !== "No Stats" ? p.role : null, keeper: !!p.keeper,
-        band: bandOf(r?.dob ?? dobs.get(r?.master_id ?? "") ?? null, r?.master_id ?? null), photo: pics.get(b.reg) ?? null,
+        band: bandOf(r?.dob ?? dobs.get(r?.master_id ?? "") ?? null, r?.master_id ?? null), ageEx: AGE_EXCEPTION.has(r?.master_id ?? ""), photo: pics.get(b.reg) ?? null,
         phone: !b.hold && phone.length === 10 ? phone : null, email: !b.hold && mail.includes("@") ? mail : null,
         reel: b.hold ? null : clips.get(b.reg) ?? null,
       };

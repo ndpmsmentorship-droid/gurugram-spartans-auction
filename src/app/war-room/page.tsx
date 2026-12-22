@@ -179,7 +179,7 @@ export default async function WarRoomPage({ searchParams }: { searchParams: Prom
     for (const p of ownKit.players) if (phones[p.reg]) wa[p.reg] = kitWhatsApp(p.reg, p.player, ownKit.team, phones[p.reg]);
   }
   const kit = leagueKit
-    ? { team: mine.name, logo: mine.logo_url ?? null, players: ownKit?.players ?? null, submittedAt: ownKit?.submittedAt ?? null, canEdit: !!ownKit, league: leagueKit, wa }
+    ? { team: mine.name, logo: mine.logo_url ?? null, players: ownKit?.players ?? null, extras: ownKit?.extras ?? [], submittedAt: ownKit?.submittedAt ?? null, canEdit: !!ownKit, league: leagueKit, wa }
     : null;
   return (
     <OwnerPortal

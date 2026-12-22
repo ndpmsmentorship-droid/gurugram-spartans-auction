@@ -7,15 +7,16 @@ import sll2Pool from "@/lib/auction/sll2-pool.json";
 // Team kit (Nikhil, 21 Dec 2026): each franchise's 18 with the name on the jersey (their FATHER's name, asked on the
 // registration form), number, T-shirt size, sleeves and lower size, for the kit maker. Defaults come from the
 // registration; the team's owners correct them on the portal. One private file per team:
-// owners-private/kit/<team key>.json = { rows: { <reg>: KitRow }, submittedAt, submittedBy }. Names and sizes only.
-// Sizes: chart sizes 28 to 52; the maker's measurements (Downloads/SDLL/Jersey Suneja.pdf) run 28 to 44. The form asked
+// owners-private/kit/<team key>.json = { rows: { <reg>: KitRow }, extras: ExtraRow[], submittedAt, submittedBy }. Names and sizes only.
+// Sizes: chart sizes 28 to 54; the maker's measurements (Downloads/SDLL/Jersey Suneja.pdf) run 28 to 44. The form asked
 // letters. Mapping (Nikhil, 21 Dec 2026): XS 34, S 36, M 38, L 40, XL 42, XXL 44, 3XL 46, 4XL 48, 5XL 50, 6XL 52. A size saved
 // earlier as "3XL"/"4XL" is read through the same mapping. Lowers use the waist mapping in kit-rules.ts (M 30 … 4XL 40). No shorts.
-import { type KitRow, toChart, cleanName, cleanNumber, kitProblems, isReady } from "@/lib/kit-rules";
+import { type KitRow, type ExtraRow, cleanExtra, toChart, cleanName, cleanNumber, kitProblems, isReady } from "@/lib/kit-rules";
 export * from "@/lib/kit-rules";
 export type KitPlayer = KitRow & { reg: string; player: string; cat: "A" | "B" | "L"; how: "owner" | "retained" | "bought"; form: { tshirt: string | null; lower: string | null } };
-export type TeamKit = { team: string; players: KitPlayer[]; submittedAt: string | null };
-export type KitSummary = { team: string; ready: number; total: number; submittedAt: string | null };
+export type TeamKit = { team: string; players: KitPlayer[]; extras: ExtraRow[]; submittedAt: string | null };
+export type KitSummary = { team: string; ready: number; total: number; extras: number; submittedAt: string | null };
+type Saved = { rows: Record<string, KitRow>; extras?: ExtraRow[]; submittedAt: string | null; submittedBy?: string };
 
 type P = { hid: string; name: string; cat: string; auction: boolean; team?: string; how?: string; hold?: boolean };
 const POOL = (sll2Pool as { players: Record<string, P> }).players;
@@ -48,7 +49,7 @@ async function squads(): Promise<Map<string, { team: string; members: { reg: str
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function saved(sb: any, team: string): Promise<{ rows: Record<string, KitRow>; submittedAt: string | null; submittedBy?: string }> {
+async function saved(sb: any, team: string): Promise<Saved> {
   try {
     const f = await privateFile(sb, `kit/${teamKey(team)}.json`);
     if (f) return JSON.parse(await f.text());
@@ -82,7 +83,7 @@ export async function loadTeamKit(team: string): Promise<TeamKit | null> {
       form: { tshirt: r?.tshirt_size ?? null, lower: r?.lower_size ?? null },
     };
   }).sort((a, b) => order[a.how] - order[b.how] || a.player.localeCompare(b.player));
-  return { team: sq.team, players, submittedAt: kit.submittedAt ?? null };
+  return { team: sq.team, players, extras: (kit.extras ?? []).map(cleanExtra), submittedAt: kit.submittedAt ?? null };
 }
 
 export function withProblems(k: TeamKit) {
@@ -90,7 +91,7 @@ export function withProblems(k: TeamKit) {
 }
 
 // Every franchise: progress for everyone; the full rows only for an admin (the kit maker's list).
-export async function loadLeagueKit(full: boolean): Promise<{ teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null }> {
+export async function loadLeagueKit(full: boolean): Promise<{ teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null; extras: (ExtraRow & { team: string })[] | null }> {
   const keys = [...(await squads()).values()].map((s) => s.team).sort();
   const kits = (await Promise.all(keys.map((t) => loadTeamKit(t)))).filter(Boolean) as TeamKit[];
   const tshirt: Record<string, number> = {}, lower: Record<string, number> = {};
@@ -98,14 +99,20 @@ export async function loadLeagueKit(full: boolean): Promise<{ teams: KitSummary[
     if (p.tshirt) tshirt[p.tshirt] = (tshirt[p.tshirt] ?? 0) + 1;
     if (p.lower) lower[p.lower] = (lower[p.lower] ?? 0) + 1;
   }
+  // Extra kits count in the size totals, as many times as ordered.
+  for (const k of kits) for (const e of k.extras) {
+    if (e.tshirt) tshirt[e.tshirt] = (tshirt[e.tshirt] ?? 0) + e.qty;
+    if (e.lower) lower[e.lower] = (lower[e.lower] ?? 0) + e.qty;
+  }
   return {
-    teams: kits.map((k) => ({ team: k.team, ready: withProblems(k).filter((p) => isReady(p.problems)).length, total: k.players.length, submittedAt: k.submittedAt })),
+    teams: kits.map((k) => ({ team: k.team, ready: withProblems(k).filter((p) => isReady(p.problems)).length, total: k.players.length, extras: k.extras.reduce((a, e) => a + e.qty, 0), submittedAt: k.submittedAt })),
     sizes: { tshirt, lower },
     rows: full ? kits.flatMap((k) => k.players.map((p) => ({ ...p, team: k.team }))) : null,
+    extras: full ? kits.flatMap((k) => k.extras.map((e) => ({ ...e, team: k.team }))) : null,
   };
 }
 
-export async function writeTeamKit(team: string, change: (k: { rows: Record<string, KitRow>; submittedAt: string | null; submittedBy?: string }) => void) {
+export async function writeTeamKit(team: string, change: (k: Saved) => void) {
   const sb = createAdminClient() as any; // eslint-disable-line @typescript-eslint/no-explicit-any
   const k = await saved(sb, team);
   change(k);

@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, MAX_EXTRAS, MAX_QTY, cleanFor, extraProblems, type ExtraRow, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
-import { saveKitRow, submitKit } from "./kit-actions";
+import { saveKitRow, saveKitExtras, submitKit } from "./kit-actions";
 import { markSent } from "@/app/admin/kit-links/actions";
 
 // Team kit (Nikhil, 21 Dec 2026): the name on each jersey is the player's FATHER's name. Owners check what players
@@ -35,10 +35,11 @@ type Props = {
   team: string;
   logo: string | null;
   players: KitPlayer[] | null;
+  extras: ExtraRow[]; // extra sets the franchise orders beyond its squad
   submittedAt: string | null;
   canEdit: boolean;
   wa?: Record<string, string> | null; // admin only: reg → WhatsApp link with the player's kit link
-  league: { teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null };
+  league: { teams: KitSummary[]; sizes: { tshirt: Record<string, number>; lower: Record<string, number> }; rows: (KitPlayer & { team: string })[] | null; extras: (ExtraRow & { team: string })[] | null };
 };
 
 function csv(rows: (string | number)[][], file: string) {
@@ -48,8 +49,10 @@ function csv(rows: (string | number)[][], file: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "Number", "T-shirt", "Sleeves", "Lower"];
-const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower];
+const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "Number", "T-shirt", "Sleeves", "Lower", "Quantity"];
+const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower, 1];
+const xline = (team: string, e: ExtraRow) => [team, `Extra: ${e.for}`, "Extra kit", e.name, e.number, e.tshirt || "Not needed", e.sleeves, e.lower || "Not needed", e.qty];
+const newId = () => Math.random().toString(36).slice(2, 10);
 
 function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
   return (
@@ -71,7 +74,7 @@ function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
   );
 }
 
-export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdit, league, wa }: Props) {
+export default function TeamKit({ team, logo, players, extras: ex0, submittedAt: sub0, canEdit, league, wa }: Props) {
   const [rows, setRows] = useState<KitPlayer[]>(players ?? []);
   const [state, setState] = useState<Record<string, "saving" | "saved" | string>>({});
   const [submittedAt, setSubmittedAt] = useState(sub0);
@@ -80,10 +83,35 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const latest = useRef(rows);
   useEffect(() => { latest.current = rows; }, [rows]);
+  const [extras, setExtras] = useState<ExtraRow[]>(ex0 ?? []);
+  const [exState, setExState] = useState<"saving" | "saved" | string | null>(null);
+  const exTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const exLatest = useRef(extras);
+  useEffect(() => { exLatest.current = extras; }, [extras]);
+  const exChecked = useMemo(() => extras.map((e) => ({ ...e, problems: extraProblems(e) })), [extras]);
+  const exBad = exChecked.filter((e) => e.problems.length).length;
+  const exQty = extras.reduce((a, e) => a + e.qty, 0);
+
+  function saveExtras(next: ExtraRow[], now = false) {
+    if (!canEdit) return;
+    setExtras(next);
+    exLatest.current = next;
+    setExState("saving");
+    clearTimeout(exTimer.current);
+    exTimer.current = setTimeout(() => {
+      saveKitExtras(team, exLatest.current)
+        .then((r) => setExState(r.error ?? "saved"))
+        .catch(() => setExState("Not saved: check your connection"));
+    }, now ? 0 : 700);
+  }
+  function editExtra(id: string, field: keyof ExtraRow, value: string) {
+    const v = field === "name" ? cleanName(value) : field === "number" ? cleanNumber(value) : field === "for" ? cleanFor(value) : value;
+    saveExtras(exLatest.current.map((e) => (e.id === id ? { ...e, [field]: field === "qty" ? Math.max(1, Math.min(MAX_QTY, Number(v) || 1)) : v } : e)));
+  }
 
   const checked = useMemo(() => rows.map((p) => ({ ...p, problems: kitProblems(p) })), [rows]);
   const ready = checked.filter((p) => isReady(p.problems)).length;
-  const toFix = checked.filter((p) => !isReady(p.problems)).length;
+  const toFix = checked.filter((p) => !isReady(p.problems)).length + exBad;
 
   function edit(reg: string, field: keyof KitRow, value: string) {
     if (!canEdit) return;
@@ -184,6 +212,71 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
             })}
           </ul>
 
+          <div className="mt-6 rounded-[12px] border border-line bg-tile p-3 sm:p-4">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="max-w-2xl">
+                <h3 className="font-display text-lg uppercase">Extra kits</h3>
+                <p className="mt-0.5 text-[0.85rem] text-muted">Want more sets than your squad’s, for family, support staff or spares? Add an entry for each. Name and number are optional; leave a size blank if that piece isn’t needed.</p>
+              </div>
+              <p className="text-sm text-muted">{exQty ? <><b className="text-ink">{exQty}</b> extra set{exQty === 1 ? "" : "s"}</> : "None added"}</p>
+            </div>
+            {exChecked.length > 0 && (
+              <>
+                <div className="mt-3 hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1.3fr)_64px_96px_84px_96px_64px_32px] gap-2 border-b border-line pb-2 font-mono text-[0.7rem] uppercase tracking-wide text-faint md:grid">
+                  <span>For</span><span>Name on jersey</span><span>No.</span><span>T-shirt</span><span>Sleeves</span><span>Lower</span><span>Qty</span><span />
+                </div>
+                <ul className="divide-y divide-line">
+                  {exChecked.map((e) => (
+                    <li key={e.id} className="py-2.5">
+                      <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.3fr)_64px_96px_84px_96px_64px_32px] md:items-center">
+                        <label className="col-span-2 md:col-span-1">
+                          <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">For (who)</span>
+                          <input className={input} value={e.for} disabled={!canEdit} placeholder="e.g. Owner’s son, coach" onChange={(ev) => editExtra(e.id, "for", ev.target.value)} />
+                        </label>
+                        <label className="col-span-2 md:col-span-1">
+                          <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Name on jersey</span>
+                          <input className={`${input} uppercase tracking-wide`} value={e.name} disabled={!canEdit} placeholder="Optional" onChange={(ev) => editExtra(e.id, "name", ev.target.value)} />
+                        </label>
+                        <label>
+                          <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Number</span>
+                          <input className={input} inputMode="numeric" value={e.number} disabled={!canEdit} placeholder="No." onChange={(ev) => editExtra(e.id, "number", ev.target.value)} />
+                        </label>
+                        {(["tshirt", "sleeves", "lower"] as const).map((k) => (
+                          <label key={k}>
+                            <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">{k === "tshirt" ? "T-shirt" : k === "sleeves" ? "Sleeves" : "Lower"}</span>
+                            <select className={input} value={e[k]} disabled={!canEdit} onChange={(ev) => editExtra(e.id, k, ev.target.value)}>
+                              {k !== "sleeves" && <option value="">Not needed</option>}
+                              {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s, k === "lower")}</option>)}
+                            </select>
+                          </label>
+                        ))}
+                        <label>
+                          <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Quantity</span>
+                          <select className={input} value={e.qty} disabled={!canEdit} onChange={(ev) => editExtra(e.id, "qty", ev.target.value)}>
+                            {Array.from({ length: MAX_QTY }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                        </label>
+                        {canEdit && (
+                          <button type="button" aria-label="Remove this extra kit" title="Remove" onClick={() => saveExtras(exLatest.current.filter((x) => x.id !== e.id), true)} className="h-10 rounded-[8px] text-lg text-muted hover:text-red-deep">×</button>
+                        )}
+                      </div>
+                      {e.problems.length > 0 && <p className="mt-1 flex flex-wrap gap-x-3 text-[0.78rem] font-medium text-red-deep">{e.problems.map((x) => <span key={x}>● {x}</span>)}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {canEdit && (
+                <button type="button" disabled={extras.length >= MAX_EXTRAS} onClick={() => saveExtras([...exLatest.current, { id: newId(), for: "", name: "", number: "", tshirt: "", sleeves: "Half", lower: "", qty: 1 }], true)}
+                  className="h-10 rounded-full border border-line bg-white px-4 text-sm font-semibold hover:border-ink disabled:opacity-50">
+                  + Add an extra kit
+                </button>
+              )}
+              {exState === "saving" ? <span className="text-[0.8rem] text-faint">Saving…</span> : exState === "saved" ? <span className="text-[0.8rem] text-up">Saved</span> : exState ? <span className="text-[0.8rem] font-medium text-red-deep">{exState}</span> : null}
+            </div>
+          </div>
+
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {canEdit && (
               <button type="button" disabled={pending} onClick={() => start(async () => { setMsg(null); const r = await submitKit(team); if (r.error) setMsg(r.error); else { setSubmittedAt(r.at ?? null); setMsg("Submitted to the League. You can still make changes until the League closes the list."); } })}
@@ -191,7 +284,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
                 {submittedAt ? "Submit again" : "Submit to the League"}
               </button>
             )}
-            <button type="button" onClick={() => csv([HEAD, ...rows.map((p) => line(team, p))], `${team} - team kit.csv`)} className="h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">Download (Excel)</button>
+            <button type="button" onClick={() => csv([HEAD, ...rows.map((p) => line(team, p)), ...extras.map((e) => xline(team, e))], `${team} - team kit.csv`)} className="h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">Download (Excel)</button>
             <span className="text-[0.8rem] text-muted">{toFix ? `${toFix} to fix before you submit.` : "All rows ready."}</span>
           </div>
           {msg && <p className="mt-2 text-sm font-medium">{msg}</p>}
@@ -217,7 +310,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
               </tbody>
             </table>
           </div>
-          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">T-shirts: also XS = 34 and S = 36. Lowers go by waist: M = 30 up to 4XL = 40. The maker&rsquo;s measurements above run to 44; sizes 46 to 52 follow the same steps. Between two sizes? Take the larger one.</p>
+          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">T-shirts: also XS = 34 and S = 36. Lowers go by waist: M = 30 up to 4XL = 40. The maker&rsquo;s measurements above run to 44; sizes 46 to 54 follow the same steps. Between two sizes? Take the larger one.</p>
         </div>
       </section>
 
@@ -226,19 +319,20 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
           <div>
             <p className="label-mono">All twelve franchises</p>
             <h2 className="mt-1 font-display text-2xl uppercase">League kit list</h2>
-            <p className="mt-1 text-sm text-muted">Each franchise’s progress, and the sizes across the league.</p>
+            <p className="mt-1 text-sm text-muted">Each franchise’s progress, and the sizes across the league (extra kits included).</p>
           </div>
           <p className="font-display text-4xl leading-none tabular-nums">{leagueDone} <span className="text-base text-muted">of {leagueAll} ready</span></p>
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-wash font-mono text-[0.7rem] uppercase tracking-wide"><tr><th className="px-3 py-2 text-left">Franchise</th><th className="px-3 py-2 text-left">Ready</th><th className="px-3 py-2 text-right">Players</th><th className="px-3 py-2 text-left">Status</th></tr></thead>
+            <thead className="bg-wash font-mono text-[0.7rem] uppercase tracking-wide"><tr><th className="px-3 py-2 text-left">Franchise</th><th className="px-3 py-2 text-left">Ready</th><th className="px-3 py-2 text-right">Players</th><th className="px-3 py-2 text-right">Extra kits</th><th className="px-3 py-2 text-left">Status</th></tr></thead>
             <tbody>
               {league.teams.map((t) => (
                 <tr key={t.team} className="border-t border-line even:bg-[#f6f9fe]">
                   <td className="px-3 py-2 font-medium">{t.team}</td>
                   <td className="px-3 py-2"><div className="h-2 w-28 overflow-hidden rounded-full bg-wash sm:w-48"><div className="h-full bg-up" style={{ width: `${t.total ? (t.ready / t.total) * 100 : 0}%` }} /></div></td>
                   <td className="px-3 py-2 text-right tabular-nums">{t.ready} / {t.total}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{t.extras || "–"}</td>
                   <td className="px-3 py-2">{t.submittedAt ? <span className="rounded-full bg-[#e3f1e8] px-2 py-0.5 font-mono text-[0.7rem] text-up">Submitted</span> : <span className="rounded-full bg-[#fbf3df] px-2 py-0.5 font-mono text-[0.7rem] text-gold">Not submitted</span>}</td>
                 </tr>
               ))}
@@ -257,7 +351,7 @@ export default function TeamKit({ team, logo, players, submittedAt: sub0, canEdi
           </table>
         </div>
         {league.rows && (
-          <button type="button" onClick={() => csv([HEAD, ...league.rows!.map((p) => line(p.team, p))], "SLL-2 team kit - all franchises.csv")} className="mt-4 h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">
+          <button type="button" onClick={() => csv([HEAD, ...league.rows!.map((p) => line(p.team, p)), ...(league.extras ?? []).map((e) => xline(e.team, e))], "SLL-2 team kit - all franchises.csv")} className="mt-4 h-11 rounded-full border border-line px-5 text-sm font-semibold hover:border-ink">
             Download the full list for the kit maker (Excel)
           </button>
         )}

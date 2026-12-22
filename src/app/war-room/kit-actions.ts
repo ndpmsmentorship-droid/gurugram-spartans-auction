@@ -3,7 +3,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentProfile } from "@/lib/auth";
 import { getAuctionSeasonId, OWNER_DIVISIONS } from "@/lib/auction/target";
-import { KIT_SIZES, SLEEVES, MAX_EXTRAS, cleanName, cleanNumber, cleanExtra, extraProblems, squadRegs, teamKey, writeTeamKit, loadTeamKit, withProblems, isReady, type ExtraRow } from "@/lib/team-kit";
+import { KIT_SIZES, SLEEVES, MAX_EXTRAS, cleanName, cleanNumber, cleanExtra, squadRegs, teamKey, writeTeamKit, loadTeamKit, withProblems, isReady, type ExtraRow } from "@/lib/team-kit";
 
 // Team kit (21 Dec 2026). Server Functions are reachable by a direct POST, so each one checks the caller: an admin,
 // or the franchise login that owns this team. A player must be in that team's squad.
@@ -52,8 +52,6 @@ export async function submitKit(team: string): Promise<{ error?: string; at?: st
   if (!kit) return { error: "No squad found." };
   const left = withProblems(kit).filter((p) => !isReady(p.problems)).length;
   if (left) return { error: `${left} player${left === 1 ? "" : "s"} still need${left === 1 ? "s" : ""} a fix before you submit.` };
-  const xl = kit.extras.filter((e) => extraProblems(e).length).length;
-  if (xl) return { error: `${xl} extra kit${xl === 1 ? "" : "s"} still need${xl === 1 ? "s" : ""} a fix before you submit.` };
   const at = new Date().toISOString();
   // Save every row as shown, so the League's copy no longer depends on the registration defaults.
   await writeTeamKit(team, (k) => {
@@ -69,7 +67,7 @@ export async function saveKitExtras(team: string, extras: Partial<ExtraRow>[]): 
   if ("error" in ok) return ok;
   if (!Array.isArray(extras)) return { error: "Not saved." };
   if (extras.length > MAX_EXTRAS) return { error: `At most ${MAX_EXTRAS} extra entries: raise the quantity on one instead.` };
-  const clean = extras.map((e) => { const c = cleanExtra(e); return { ...c, name: c.name.trim(), for: c.for.trim() }; });
+  const clean = extras.map((e) => { const c = cleanExtra(e); return { ...c, name: c.name.trim() }; });
   const at = new Date().toISOString();
   try {
     await writeTeamKit(team, (k) => { k.extras = clean; });

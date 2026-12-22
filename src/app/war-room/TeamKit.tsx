@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, MAX_EXTRAS, MAX_QTY, cleanFor, extraProblems, type ExtraRow, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, MAX_EXTRAS, MAX_QTY, EXTRA_TSHIRT, EXTRA_LOWER, type ExtraRow, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, saveKitExtras, submitKit } from "./kit-actions";
 import { markSent } from "@/app/admin/kit-links/actions";
@@ -51,7 +51,7 @@ function csv(rows: (string | number)[][], file: string) {
 }
 const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "Number", "T-shirt", "Sleeves", "Lower", "Quantity"];
 const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower, 1];
-const xline = (team: string, e: ExtraRow) => [team, `Extra: ${e.for}`, "Extra kit", e.name, e.number, e.tshirt || "Not needed", e.sleeves, e.lower || "Not needed", e.qty];
+const xline = (team: string, e: ExtraRow) => [team, "Extra kit", "Extra kit", e.name, e.number, e.tshirt, e.sleeves, e.lower, e.qty];
 const newId = () => Math.random().toString(36).slice(2, 10);
 
 function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
@@ -88,8 +88,6 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
   const exTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const exLatest = useRef(extras);
   useEffect(() => { exLatest.current = extras; }, [extras]);
-  const exChecked = useMemo(() => extras.map((e) => ({ ...e, problems: extraProblems(e) })), [extras]);
-  const exBad = exChecked.filter((e) => e.problems.length).length;
   const exQty = extras.reduce((a, e) => a + e.qty, 0);
 
   function saveExtras(next: ExtraRow[], now = false) {
@@ -105,13 +103,13 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
     }, now ? 0 : 700);
   }
   function editExtra(id: string, field: keyof ExtraRow, value: string) {
-    const v = field === "name" ? cleanName(value) : field === "number" ? cleanNumber(value) : field === "for" ? cleanFor(value) : value;
+    const v = field === "name" ? cleanName(value) : field === "number" ? cleanNumber(value) : value;
     saveExtras(exLatest.current.map((e) => (e.id === id ? { ...e, [field]: field === "qty" ? Math.max(1, Math.min(MAX_QTY, Number(v) || 1)) : v } : e)));
   }
 
   const checked = useMemo(() => rows.map((p) => ({ ...p, problems: kitProblems(p) })), [rows]);
   const ready = checked.filter((p) => isReady(p.problems)).length;
-  const toFix = checked.filter((p) => !isReady(p.problems)).length + exBad;
+  const toFix = checked.filter((p) => !isReady(p.problems)).length;
 
   function edit(reg: string, field: keyof KitRow, value: string) {
     if (!canEdit) return;
@@ -216,23 +214,19 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="max-w-2xl">
                 <h3 className="font-display text-lg uppercase">Extra kits</h3>
-                <p className="mt-0.5 text-[0.85rem] text-muted">Want more sets than your squad’s, for family, support staff or spares? Add an entry for each. Name and number are optional; leave a size blank if that piece isn’t needed.</p>
+                <p className="mt-0.5 text-[0.85rem] text-muted">Want more sets than your squad’s? Add an entry for each. Name and number are optional; sizes start at XL.</p>
               </div>
               <p className="text-sm text-muted">{exQty ? <><b className="text-ink">{exQty}</b> extra set{exQty === 1 ? "" : "s"}</> : "None added"}</p>
             </div>
-            {exChecked.length > 0 && (
+            {extras.length > 0 && (
               <>
-                <div className="mt-3 hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1.3fr)_64px_96px_84px_96px_64px_32px] gap-2 border-b border-line pb-2 font-mono text-[0.7rem] uppercase tracking-wide text-faint md:grid">
-                  <span>For</span><span>Name on jersey</span><span>No.</span><span>T-shirt</span><span>Sleeves</span><span>Lower</span><span>Qty</span><span />
+                <div className="mt-3 hidden grid-cols-[minmax(0,1.6fr)_64px_96px_84px_96px_64px_32px] gap-2 border-b border-line pb-2 font-mono text-[0.7rem] uppercase tracking-wide text-faint md:grid">
+                  <span>Name on jersey</span><span>No.</span><span>T-shirt</span><span>Sleeves</span><span>Lower</span><span>Qty</span><span />
                 </div>
                 <ul className="divide-y divide-line">
-                  {exChecked.map((e) => (
+                  {extras.map((e) => (
                     <li key={e.id} className="py-2.5">
-                      <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.3fr)_64px_96px_84px_96px_64px_32px] md:items-center">
-                        <label className="col-span-2 md:col-span-1">
-                          <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">For (who)</span>
-                          <input className={input} value={e.for} disabled={!canEdit} placeholder="e.g. Owner’s son, coach" onChange={(ev) => editExtra(e.id, "for", ev.target.value)} />
-                        </label>
+                      <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1.6fr)_64px_96px_84px_96px_64px_32px] md:items-center">
                         <label className="col-span-2 md:col-span-1">
                           <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">Name on jersey</span>
                           <input className={`${input} uppercase tracking-wide`} value={e.name} disabled={!canEdit} placeholder="Optional" onChange={(ev) => editExtra(e.id, "name", ev.target.value)} />
@@ -245,7 +239,6 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
                           <label key={k}>
                             <span className="mb-1 block text-[0.72rem] text-muted md:sr-only">{k === "tshirt" ? "T-shirt" : k === "sleeves" ? "Sleeves" : "Lower"}</span>
                             <select className={input} value={e[k]} disabled={!canEdit} onChange={(ev) => editExtra(e.id, k, ev.target.value)}>
-                              {k !== "sleeves" && <option value="">Not needed</option>}
                               {(k === "sleeves" ? SLEEVES : KIT_SIZES).map((s) => <option key={s} value={s}>{k === "sleeves" ? s : sizeLabel(s, k === "lower")}</option>)}
                             </select>
                           </label>
@@ -260,7 +253,6 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
                           <button type="button" aria-label="Remove this extra kit" title="Remove" onClick={() => saveExtras(exLatest.current.filter((x) => x.id !== e.id), true)} className="h-10 rounded-[8px] text-lg text-muted hover:text-red-deep">×</button>
                         )}
                       </div>
-                      {e.problems.length > 0 && <p className="mt-1 flex flex-wrap gap-x-3 text-[0.78rem] font-medium text-red-deep">{e.problems.map((x) => <span key={x}>● {x}</span>)}</p>}
                     </li>
                   ))}
                 </ul>
@@ -268,7 +260,7 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
             )}
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {canEdit && (
-                <button type="button" disabled={extras.length >= MAX_EXTRAS} onClick={() => saveExtras([...exLatest.current, { id: newId(), for: "", name: "", number: "", tshirt: "", sleeves: "Half", lower: "", qty: 1 }], true)}
+                <button type="button" disabled={extras.length >= MAX_EXTRAS} onClick={() => saveExtras([...exLatest.current, { id: newId(), name: "", number: "", tshirt: EXTRA_TSHIRT, sleeves: "Half", lower: EXTRA_LOWER, qty: 1 }], true)}
                   className="h-10 rounded-full border border-line bg-white px-4 text-sm font-semibold hover:border-ink disabled:opacity-50">
                   + Add an extra kit
                 </button>

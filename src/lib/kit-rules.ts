@@ -39,29 +39,23 @@ export function kitProblems(p: KitRow): string[] {
 export const isReady = (probs: string[]) => probs.length === 0;
 
 
-// Extra kits (Nikhil, 22 Dec 2026): a franchise may order more sets beyond its 18 (family, staff, spares). Each entry says
-// who it is for, the name and number (both optional), sizes and how many. A blank size = that piece is not wanted.
+// Extra kits (Nikhil, 22 Dec 2026): a franchise may order more sets beyond its 18. Each entry: name and number (both
+// optional), sizes, sleeves and how many. Sizes default to XL (T-shirt 42, lower waist 34); every piece is ordered.
 export const MAX_EXTRAS = 40;
 export const MAX_QTY = 20;
-export type ExtraRow = { id: string; for: string; name: string; number: string; tshirt: string; sleeves: string; lower: string; qty: number };
-export const cleanFor = (s: string) => s.replace(/[<>]/g, "").replace(/\s+/g, " ").trimStart().slice(0, 40);
+export const EXTRA_TSHIRT = "42"; // XL
+export const EXTRA_LOWER = "34"; // XL by waist
+export type ExtraRow = { id: string; name: string; number: string; tshirt: string; sleeves: string; lower: string; qty: number };
 export function cleanExtra(e: Partial<ExtraRow>): ExtraRow {
   const sizes = KIT_SIZES as readonly string[];
   const q = Math.floor(Number(e.qty));
   return {
     id: String(e.id ?? "").replace(/[^a-z0-9]/gi, "").slice(0, 16) || Math.random().toString(36).slice(2, 10),
-    for: cleanFor(String(e.for ?? "")),
     name: cleanName(String(e.name ?? "")),
     number: cleanNumber(String(e.number ?? "")),
-    tshirt: sizes.includes(String(e.tshirt)) ? String(e.tshirt) : "",
+    tshirt: sizes.includes(String(e.tshirt)) ? String(e.tshirt) : EXTRA_TSHIRT,
     sleeves: (SLEEVES as readonly string[]).includes(String(e.sleeves)) ? String(e.sleeves) : "Half",
-    lower: sizes.includes(String(e.lower)) ? String(e.lower) : "",
+    lower: sizes.includes(String(e.lower)) ? String(e.lower) : EXTRA_LOWER,
     qty: Number.isFinite(q) && q >= 1 ? Math.min(q, MAX_QTY) : 1,
   };
-}
-export function extraProblems(e: ExtraRow): string[] {
-  const out: string[] = [];
-  if (!e.for.trim()) out.push("Say who it is for");
-  if (!e.tshirt && !e.lower) out.push("Choose a T-shirt or lower size");
-  return out;
 }

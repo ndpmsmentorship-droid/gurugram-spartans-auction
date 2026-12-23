@@ -19,6 +19,7 @@ Last updated: 2026-12-21
 - [x] 23 Dec: franchise-fee reminder SENT to all 12 teams' owners (signed Kanishk Sheel, cc Nikhil): pay in full by 31 Dec 2026, else the team's top-ranked non-owner-where-needed player (SPI) misses match 1, plus one more match per further 10 days late. Log owners-private/fee-reminder/sent.json. Not mailed (bouncing): Gaurav Sethi (Gurugram), Mandeep Sangwan (Haryana)
 - [ ] Record what each team has paid (no payment records anywhere yet); enforce the late-fee match ban from 1 Jan; rule book 3.5 does not yet name this penalty (ask Nikhil)
 - [x] 23 Dec: kit REMINDER sent to 77 players with no OK yet (133 had OK'd); 5 not reachable; players first mailed on 23 Dec left out. Log owners-private/kit-remind/sent.json (mailer kinds=kitcheck&round=remind)
+- [x] 23 Dec: OWNERS mailed each team's list of players still to OK the kit (66 players, 19 of them owners, marked "(owner)"; bouncing players marked "email not reaching us"). Log owners-private/kit-remind/owners-sent.json. Not mailed (bouncing): Gaurav Sethi, Mandeep Sangwan
 - [ ] After Thu 24 Dec: collect player kit OKs; re-check who is still unconfirmed
 - [ ] Get DOBs for Deepak Begraj (ACCI) and Kanishk Sheel (Gurugram): if either is 35–39 their team has 7 and the oldest 35–39 moves to 40+ too
 - [ ] Kit links: Nikhil's team member needs a login (admin = full access); not yet tested signed in

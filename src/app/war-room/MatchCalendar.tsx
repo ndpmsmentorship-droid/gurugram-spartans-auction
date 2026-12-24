@@ -97,6 +97,12 @@ export default function MatchCalendar({ cal, myTeamId, myTeam, logo, isAdmin }: 
             {mine.length > 0 && cal.published && (
               <button type="button" onClick={() => ics(myTeam, mine)} className="h-10 rounded-full bg-accent px-4 text-sm font-semibold text-white">Add all our matches to my phone calendar</button>
             )}
+            {cal.published && (
+              <a href={`/spartansscout/api/reports/calendar?team=${encodeURIComponent(myTeam)}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-ink hover:bg-white/90">
+                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+                Download PDF
+              </a>
+            )}
             <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full border border-white/35 px-4 text-sm font-semibold">Directions</a>
           </div>
         </div>

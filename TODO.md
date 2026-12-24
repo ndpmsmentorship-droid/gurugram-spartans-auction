@@ -21,6 +21,7 @@ Last updated: 2026-12-21
 - [x] 23 Dec: kit REMINDER sent to 77 players with no OK yet (133 had OK'd); 5 not reachable; players first mailed on 23 Dec left out. Log owners-private/kit-remind/sent.json (mailer kinds=kitcheck&round=remind)
 - [x] 23 Dec: OWNERS mailed each team's list of players still to OK the kit (66 players, 19 of them owners, marked "(owner)"; bouncing players marked "email not reaching us"). Log owners-private/kit-remind/owners-sent.json. Not mailed (bouncing): Gaurav Sethi, Mandeep Sangwan
 - [x] 23 Dec: Ajay Kumar (Bhiwadi) taken off the bounce list on Nikhil's word (owners re-confirmed the same work address) and his kit mail sent; no bounce after 90 s. If it bounces again, ask Bhiwadi for a personal email
+- [x] 24 Dec: My Squad names link to each player's CricHeroes profile (216/216 have one). Calendar tab has "Download PDF": one-page A4 per team (our matches + all fixtures). Re-run scripts/calendar-pdf.mts after ANY fixture or result change
 - [ ] After Thu 24 Dec: collect player kit OKs; re-check who is still unconfirmed
 - [ ] Get DOBs for Deepak Begraj (ACCI) and Kanishk Sheel (Gurugram): if either is 35–39 their team has 7 and the oldest 35–39 moves to 40+ too
 - [ ] Kit links: Nikhil's team member needs a login (admin = full access); not yet tested signed in

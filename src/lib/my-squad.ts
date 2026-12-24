@@ -15,6 +15,7 @@ export type SquadPlayer = {
   reg: string; name: string; cat: "A" | "B" | "L"; role: string | null; keeper: boolean; band: AgeBand | null; ageEx?: boolean; // league age exception: plays as 40+ (no age shown)
   how: "owner" | "retained" | "bought"; price: number | null; photo: string | null;
   phone: string | null; email: string | null; reel: string | null;
+  ch: string | null; // public CricHeroes profile (cricheroes.com/.in or chshare.link only): the name links to it (Nikhil, 24 Dec 2026)
   hold: boolean; // place not confirmed by the League yet: listed, not counted, no contact details
   note: string | null; // a League change after the night (21 Dec 2026): a trade or an exception, shown in place of "Bought"
 };
@@ -23,6 +24,18 @@ export type MySquad = { team: string; count: number; spent: number; left: number
 type P = { hid: string; name: string; cat: string; u35: boolean; auction: boolean; role?: string | null; keeper?: boolean; team?: string; how?: string; hold?: boolean };
 const POOL = (sll2Pool as { players: Record<string, P> }).players;
 const REG_OF_HALL = new Map(Object.entries(POOL).map(([reg, v]) => [v.hid, reg]));
+// The master record's link first (kept up to date), then the one typed on the registration form.
+const chUrl = (...xs: (string | null | undefined)[]) => {
+  for (const x of xs) {
+    const t = (x ?? "").trim();
+    if (!t) continue;
+    try {
+      const h = new URL(/^https?:\/\//i.test(t) ? t : `https://${t}`);
+      if (/(^|\.)(cricheroes\.(com|in)|chshare\.link)$/i.test(h.hostname)) return `https://${h.hostname}${h.pathname}${h.search}`;
+    } catch {}
+  }
+  return null;
+};
 const key = (s: string | null | undefined) => (s ?? "").toLowerCase().replace(/[^a-z]/g, "");
 const cat = (c: string) => (c === "Special" || c === "L" ? "L" : c === "A" ? "A" : "B") as "A" | "B" | "L";
 // Names as typed in the form: capitals fixed, a date of birth typed after the name dropped.
@@ -87,15 +100,16 @@ export async function loadMySquad(team: string): Promise<MySquad | null> {
   const sb = createAdminClient() as any;
   const ids = base.map((b) => b.reg);
   const [{ data }, pics, clips] = await Promise.all([
-    sb.from("registrations").select("id, full_name, phone, email, dob, master_id").in("id", ids),
+    sb.from("registrations").select("id, full_name, phone, email, dob, master_id, cricheroes_link").in("id", ids),
     hallPhotos(sb, ids),
     reels(sb),
   ]);
-  type Row = { id: string; full_name: string; phone: string | null; email: string | null; dob: string | null; master_id: string | null };
+  type Row = { id: string; full_name: string; phone: string | null; email: string | null; dob: string | null; master_id: string | null; cricheroes_link: string | null };
   const rows = new Map(((data ?? []) as Row[]).map((r) => [r.id, r]));
-  const noDob = [...rows.values()].filter((r) => !r.dob && r.master_id).map((r) => r.master_id);
-  const { data: ms } = noDob.length ? await sb.from("player_master").select("id, dob").in("id", noDob) : { data: [] };
-  const dobs = new Map(((ms ?? []) as { id: string; dob: string | null }[]).map((m) => [m.id, m.dob]));
+  const mids = [...rows.values()].map((r) => r.master_id).filter(Boolean);
+  const { data: ms } = mids.length ? await sb.from("player_master").select("id, dob, cricheroes_link").in("id", mids) : { data: [] };
+  const masters = new Map(((ms ?? []) as { id: string; dob: string | null; cricheroes_link: string | null }[]).map((m) => [m.id, m]));
+  const dobs = new Map([...masters.values()].map((m) => [m.id, m.dob]));
   const order = { owner: 0, retained: 1, bought: 2 };
   const players = base
     .map((b): SquadPlayer => {
@@ -107,6 +121,7 @@ export async function loadMySquad(team: string): Promise<MySquad | null> {
         band: bandOf(r?.dob ?? dobs.get(r?.master_id ?? "") ?? null, r?.master_id ?? null), ageEx: AGE_EXCEPTION.has(r?.master_id ?? ""), photo: pics.get(b.reg) ?? null,
         phone: !b.hold && phone.length === 10 ? phone : null, email: !b.hold && mail.includes("@") ? mail : null,
         reel: b.hold ? null : clips.get(b.reg) ?? null,
+        ch: chUrl(masters.get(r?.master_id ?? "")?.cricheroes_link, r?.cricheroes_link),
       };
     })
     .sort((a, b) => Number(a.hold) - Number(b.hold) || order[a.how] - order[b.how] || (b.price ?? 0) - (a.price ?? 0) || a.name.localeCompare(b.name));

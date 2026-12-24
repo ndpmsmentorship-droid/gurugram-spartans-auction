@@ -31,7 +31,7 @@ export default function MySquad({ squad, logo, teamName }: { squad: Squad | null
         <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
         Selected Players Report (PDF)
       </a>
-      <p className="mt-4 max-w-2xl text-sm text-muted">Contact your players directly. Phone numbers and emails here are for your franchise only: please don&rsquo;t pass them on.</p>
+      <p className="mt-4 max-w-2xl text-sm text-muted">Tap a name to open the player&rsquo;s CricHeroes profile. Contact your players directly. Phone numbers and emails here are for your franchise only: please don&rsquo;t pass them on.</p>
 
       <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter the squad">
         {FILTERS.filter((x) => n(x) > 0).map((x) => (
@@ -47,7 +47,14 @@ export default function MySquad({ squad, logo, teamName }: { squad: Squad | null
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <PlayerPhoto src={p.photo} name={p.name} className="h-16 w-[52px] shrink-0 rounded-[10px]" sizes="52px" />
               <div className="min-w-0">
-                <p className="font-semibold leading-tight">{p.name}</p>
+                <p className="font-semibold leading-tight">
+                  {p.ch ? (
+                    <a href={p.ch} target="_blank" rel="noopener noreferrer" title={`${p.name} on CricHeroes`} className="underline decoration-line decoration-2 underline-offset-[3px] hover:text-red hover:decoration-red">
+                      {p.name}
+                      <svg aria-hidden viewBox="0 0 24 24" className="ml-1 inline h-3 w-3 align-[-1px] opacity-60" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                    </a>
+                  ) : p.name}
+                </p>
                 <p className="mt-0.5 text-[0.8rem] text-muted">{[CATS[p.cat], p.band && p.ageEx ? `${p.band} · Exception` : p.band, p.keeper ? "Wicket-keeper" : p.role].filter(Boolean).join(" · ")}</p>
                 <p className="mt-0.5 text-[0.8rem] font-medium">{p.hold ? <span className="text-red-deep">On hold: the League will confirm</span> : how(p)}</p>
                 {p.email && <p className="mt-0.5 break-all text-[0.8rem] text-muted">{p.email}</p>}

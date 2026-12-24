@@ -55,7 +55,7 @@ function page(team: { id: string; name: string; logo: string | null } | null) {
       ${fs.map((f) => `<div class="fx${isMine(f) ? " me" : ""}"><span class="fd">${d(f.date, { weekday: "short" })} ${time(f.slot).replace(":00", "")}</span>
         <span class="ft">${crest(f.home, 14)}${esc(f.home.name)} <i>v</i> ${crest(f.away, 14)}${esc(f.away.name)}</span><span class="fn">M${f.no}</span></div>`).join("")}</div>`;
   }).join("");
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${team ? esc(team.name) + " · " : ""}SLL-2 match calendar</title><style>
 @font-face{font-family:Oswald;src:url(${font("oswald.woff2")})}
 @font-face{font-family:Jost;src:url(${font("jost.woff2")})}
 @font-face{font-family:Mono;src:url(${font("jetbrainsmono.woff2")})}

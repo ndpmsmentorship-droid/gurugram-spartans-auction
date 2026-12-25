@@ -2,11 +2,11 @@
 
 import { useState, useTransition } from "react";
 import TeamCrest from "@/app/TeamCrest";
-import { cleanName, KIT_SIZES, LETTER_OF, LOWER_LETTER_OF, SLEEVES } from "@/lib/kit-rules";
+import { cleanName, fitWarning, KIT_SIZES, SLEEVES, sizeOption } from "@/lib/kit-rules";
+import SizeGuide from "@/app/kit/SizeGuide";
 import { confirmKit } from "./actions";
 
 type Sizes = { name: string; tshirt: string; sleeves: string; lower: string };
-const label = (s: string, map: Record<string, string>) => (map[s] ? `${s} (${map[s]})` : s);
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
 export default function PlayerKit(props: { reg: string; tok: string; team: string; logo: string | null; player: string; number: string; sizes: Sizes; ok: string | null }) {
@@ -46,7 +46,7 @@ export default function PlayerKit(props: { reg: string; tok: string; team: strin
             <span className="mb-1 block text-sm font-medium">T-shirt size</span>
             <select className={sel} value={s.tshirt} onChange={(e) => set("tshirt", e.target.value)}>
               <option value="">Choose</option>
-              {KIT_SIZES.map((x) => <option key={x} value={x}>{label(x, LETTER_OF)}</option>)}
+              {KIT_SIZES.map((x) => <option key={x} value={x}>{sizeOption(x, "tshirt")}</option>)}
             </select>
           </label>
           <label className="col-span-2 sm:col-span-1">
@@ -56,14 +56,18 @@ export default function PlayerKit(props: { reg: string; tok: string; team: strin
             </select>
           </label>
           <label className="col-span-2">
-            <span className="mb-1 block text-sm font-medium">Lower size (waist)</span>
+            <span className="mb-1 block text-sm font-medium">Lower size</span>
             <select className={sel} value={s.lower} onChange={(e) => set("lower", e.target.value)}>
               <option value="">Choose</option>
-              {KIT_SIZES.map((x) => <option key={x} value={x}>{label(x, LOWER_LETTER_OF)}</option>)}
+              {KIT_SIZES.map((x) => <option key={x} value={x}>{sizeOption(x, "lower")}</option>)}
             </select>
           </label>
         </div>
-        <p className="mt-2 text-[0.8rem] text-muted">T-shirt: M = 38, L = 40, XL = 42, XXL = 44. Lower (waist): M = 30, L = 32, XL = 34, 2XL = 36.</p>
+        {fitWarning(s.tshirt, s.lower) && <p role="alert" className="mt-3 rounded-[10px] bg-[#fbf3df] px-3 py-2 text-[0.85rem] font-medium text-gold">⚠ {fitWarning(s.tshirt, s.lower)}</p>}
+        <details className="mt-3 rounded-[12px] border border-line p-3" open={!!fitWarning(s.tshirt, s.lower)}>
+          <summary className="cursor-pointer text-sm font-semibold">Not sure of your size? Open the size guide</summary>
+          <div className="mt-3"><SizeGuide compact /></div>
+        </details>
 
         {ok ? (
           <p role="status" className="mt-5 rounded-[12px] bg-[#e3f1e8] px-4 py-3 text-center font-semibold text-up">Thank you! We’ve recorded your kit details ({when(ok)}).</p>

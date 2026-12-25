@@ -60,3 +60,23 @@ export function cleanExtra(e: Partial<ExtraRow>): ExtraRow {
     qty: Number.isFinite(q) && q >= 1 ? Math.min(q, MAX_QTY) : 1,
   };
 }
+
+// Size labels, letter first (Nikhil, 26 Dec 2026). Players read the maker's lower number as their waist in inches and
+// picked 40 or 42 (4XL/5XL) with an L T-shirt; the number is the maker's size code (for a lower it equals the length).
+// So every list shows "L · 32", and a lower two or more sizes away from the T-shirt gets a warning. Lower 28 and 42–46,
+// and T-shirt 54, follow the maker's steps (two per size); they are labels only, nothing is converted with them.
+export const T_LETTER: Record<string, string> = { "34": "XS", "36": "S", "38": "M", "40": "L", "42": "XL", "44": "2XL", "46": "3XL", "48": "4XL", "50": "5XL", "52": "6XL", "54": "7XL" };
+export const LOWER_CODE_LETTER: Record<string, string> = { "28": "S", "30": "M", "32": "L", "34": "XL", "36": "2XL", "38": "3XL", "40": "4XL", "42": "5XL", "44": "6XL", "46": "7XL" };
+export const sizeOption = (code: string, kind: "tshirt" | "lower") => {
+  const l = (kind === "lower" ? LOWER_CODE_LETTER : T_LETTER)[code];
+  return l ? `${l} · ${code}` : code;
+};
+// The same letter as the T-shirt, or one smaller, is the usual fit. Two or more apart: ask the player to check.
+export function fitWarning(tshirt: string, lower: string): string | null {
+  if (!tshirt || !lower) return null;
+  const gap = (Number(lower) - (Number(tshirt) - 8)) / 2;
+  const t = T_LETTER[tshirt] ?? tshirt, lo = LOWER_CODE_LETTER[lower] ?? lower;
+  if (gap >= 2) return `Lower ${lo} is ${gap} sizes bigger than your ${t} T-shirt. The lower number is the maker’s size code, not your waist in inches. Most players take the same letter as their T-shirt, or one smaller.`;
+  if (gap <= -3) return `Lower ${lo} is ${-gap} sizes smaller than your ${t} T-shirt. Please check it’s right.`;
+  return null;
+}

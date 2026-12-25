@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import SizeGuide from "@/app/kit/SizeGuide";
 import TeamCrest from "@/app/TeamCrest";
-import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, MAX_EXTRAS, MAX_QTY, EXTRA_TSHIRT, EXTRA_LOWER, type ExtraRow, LETTER_OF, LOWER_LETTER_OF, LOWER_SIZE_LETTERS, SIZE_LETTERS, SLEEVES, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
+import { KIT_DEADLINE, KIT_DEADLINE_TEXT, KIT_SIZES, MAX_EXTRAS, MAX_QTY, EXTRA_TSHIRT, EXTRA_LOWER, type ExtraRow, SLEEVES, sizeOption, fitWarning, cleanName, cleanNumber, kitProblems, isReady, type KitRow } from "@/lib/kit-rules";
 import type { KitPlayer, KitSummary } from "@/lib/team-kit";
 import { saveKitRow, saveKitExtras, submitKit } from "./kit-actions";
 import { markSent } from "@/app/admin/kit-links/actions";
@@ -12,24 +13,7 @@ import { markSent } from "@/app/admin/kit-links/actions";
 // 28–44 chart (from S–4XL on the form, see src/lib/team-kit.ts). No shorts.
 const CATS = { A: "Category A", B: "Category B", L: "Legend" } as const;
 const HOW = { owner: "Owner", retained: "Retained", bought: "Bought" } as const;
-const SIZE_ROWS = ["28", "30", "32", "34", "36", "38", "40", "42", "44"];
-const TSHIRT: [string, number[]][] = [
-  ["Length", [22, 23, 24, 25, 26, 27, 28, 29, 30]],
-  ["Chest", [14.5, 15.5, 16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5]],
-  ["Bottom", [14.5, 15.5, 16.5, 17.5, 18.5, 19.5, 20.5, 21.5, 22.5]],
-  ["Arm hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11]],
-  ["Shoulder", [10.5, 11.5, 12.5, 13.5, 14.5, 15.5, 16.5, 17.5, 18.5]],
-  ["Sleeve, half", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11]],
-  ["Sleeve, full", [19.5, 20.5, 21, 22, 23, 24, 25, 25, 26]],
-];
-const LOWER: [string, number[]][] = [
-  ["Length", [28, 30, 32, 34, 36, 38, 40, 42, 44]],
-  ["Waist", [21.5, 22.5, 23.5, 24.5, 25.5, 26.5, 27.5, 28.5, 29.5]],
-  ["Thighs", [11, 11.5, 12, 12.5, 13, 13.5, 14.5, 15.5, 16.5]],
-  ["Bottom hole", [7, 7.5, 8, 8.5, 9, 9.5, 10, 10, 10]],
-  ["Rise", [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15]],
-];
-const sizeLabel = (s: string, lower = false) => { const l = (lower ? LOWER_LETTER_OF : LETTER_OF)[s]; return l ? `${s} (${l})` : s; };
+const sizeLabel = (s: string, lower = false) => sizeOption(s, lower ? "lower" : "tshirt");
 
 type Props = {
   team: string;
@@ -53,26 +37,6 @@ const HEAD = ["Franchise", "Player", "Category", "Father's name (on jersey)", "N
 const line = (team: string, p: KitPlayer) => [team, p.player, CATS[p.cat], p.name, p.number, p.tshirt, p.sleeves, p.lower, 1];
 const xline = (team: string, e: ExtraRow) => [team, "Extra kit", "Extra kit", e.name, e.number, e.tshirt, e.sleeves, e.lower || "Not needed", e.qty];
 const newId = () => Math.random().toString(36).slice(2, 10);
-
-function Chart({ title, rows }: { title: string; rows: [string, number[]][] }) {
-  return (
-    <div className="min-w-0">
-      <h4 className="font-display text-base uppercase tracking-wide">{title}</h4>
-      <div className="mt-2 overflow-x-auto rounded-[10px] border border-line">
-        <table className="w-full text-center text-[0.8rem] tabular-nums">
-          <thead className="bg-wash">
-            <tr><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Size</th>{SIZE_ROWS.map((s) => <th key={s} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{s}</th>)}</tr>
-          </thead>
-          <tbody>
-            {rows.map(([n, v]) => (
-              <tr key={n} className="border-t border-line even:bg-[#f6f9fe]"><td className="whitespace-nowrap px-2 py-1.5 text-left font-medium">{n}</td>{v.map((x, i) => <td key={i} className="px-1.5 py-1.5">{x}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
 
 export default function TeamKit({ team, logo, players, extras: ex0, submittedAt: sub0, canEdit, league, wa }: Props) {
   const [rows, setRows] = useState<KitPlayer[]>(players ?? []);
@@ -198,6 +162,7 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
                       </label>
                     ))}
                   </div>
+                  {fitWarning(p.tshirt, p.lower) && <p className="mt-1.5 rounded-[8px] bg-[#fbf3df] px-2.5 py-1.5 text-[0.78rem] font-medium text-gold">⚠ {fitWarning(p.tshirt, p.lower)}</p>}
                   {(p.problems.length > 0 || st) && (
                     <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.78rem]">
                       {p.problems.map((x) => <span key={x} className="font-medium text-red-deep">{bad ? "● " : ""}{x}</span>)}
@@ -286,25 +251,8 @@ export default function TeamKit({ team, logo, players, extras: ex0, submittedAt:
 
       <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
         <p className="label-mono">Step 2 · check the fit</p>
-        <h2 className="mt-1 font-display text-2xl uppercase">Size chart</h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted">From the kit maker. All measurements are in inches, with the garment laid flat: chest is across the front, armpit to armpit.</p>
-        <div className="mt-4 grid gap-5 lg:grid-cols-2">
-          <Chart title="T-shirt" rows={TSHIRT} />
-          <Chart title="Lower" rows={LOWER} />
-        </div>
-        <div className="mt-4 min-w-0">
-          <h4 className="font-display text-base uppercase tracking-wide">Letter size to chart size</h4>
-          <div className="mt-2 overflow-x-auto rounded-[10px] border border-line">
-            <table className="w-full text-center text-[0.8rem] tabular-nums">
-              <tbody>
-                <tr className="bg-wash"><th className="px-2 py-1.5 text-left font-mono text-[0.7rem] uppercase">Letter</th>{SIZE_LETTERS.map(([l]) => <th key={l} className="px-1.5 py-1.5 font-mono text-[0.75rem]">{l}</th>)}</tr>
-                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">T-shirt</td>{SIZE_LETTERS.map(([l, n]) => <td key={l} className="px-1.5 py-1.5">{n}</td>)}</tr>
-                <tr className="border-t border-line"><td className="px-2 py-1.5 text-left font-medium">Lower (waist)</td>{SIZE_LETTERS.map(([l]) => <td key={l} className="px-1.5 py-1.5">{LOWER_SIZE_LETTERS.find(([x]) => x === l || (l === "XXL" && x === "2XL"))?.[1] ?? "–"}</td>)}</tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 rounded-[10px] bg-tile px-3.5 py-2.5 text-[0.85rem]">T-shirts: also XS = 34 and S = 36. Lowers go by waist: M = 30 up to 4XL = 40. The maker&rsquo;s measurements above run to 44; sizes 46 to 54 follow the same steps. Between two sizes? Take the larger one.</p>
-        </div>
+        <h2 className="mt-1 font-display text-2xl uppercase">Which size?</h2>
+        <div className="mt-3"><SizeGuide /></div>
       </section>
 
       <section className="rounded-[16px] border border-line bg-surface p-4 sm:p-6">
